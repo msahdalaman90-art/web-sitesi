@@ -294,3 +294,20 @@ a:hover{color:var(--gold-d)}
 .tpanel+.tpanel{margin-top:40px}
 .results{margin:0 0 14px;color:var(--gold-d);font-size:15px;font-weight:500}
 @media(max-width:960px){.faqpage{grid-template-columns:minmax(0,1fr)}.tabs{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;padding:10px}.tabs h3{display:none}.tabs button{width:auto;flex:none;white-space:nowrap}.tabs small{display:none}}
+
+/* Sözlük */
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.letters a,.letters span{display:inline-grid;place-items:center;min-width:38px;height:38px;border:1px solid var(--line);background:#fff;font:400 17px Marcellus,Georgia,serif;color:var(--navy);text-decoration:none}
+.letters a:hover{border-color:var(--gold-m);color:var(--gold-d)}
+.letters span{color:#c3c0b8;background:transparent}
+.glossary{padding-block:clamp(36px,5vw,64px)}
+.harf{display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px 32px;padding:28px 0;border-top:1px solid var(--line)}
+.harf[hidden]{display:none}
+.harf h2{font-size:48px;line-height:1;color:var(--gold-m)}
+.harf dl{margin:0;display:grid;gap:20px}
+.term[hidden]{display:none}
+.term dt{font:400 21px/1.3 Marcellus,Georgia,serif;color:var(--navy)}
+.term dd{margin:6px 0 0;color:var(--grey);max-width:72ch}
+.term .rel{display:inline-block;margin-left:4px;font-size:14.5px;font-weight:500;color:var(--gold-d)}
+.term:target dt{background:var(--gold-l)}
+@media(max-width:600px){.harf{grid-template-columns:minmax(0,1fr)}.harf h2{font-size:36px}}

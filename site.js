@@ -7,7 +7,7 @@
     instagram: "https://instagram.com/",              // Instagram profil adresiniz
     youtube: "https://youtube.com/",                  // YouTube kanal adresiniz
     formAdresi: "",                                   // Formspree adresi, örn: https://formspree.io/f/abcdwxyz
-    gaKimligi: ""                                     // Google Analytics 4 ölçüm kimliği, örn: G-XXXXXXXXXX
+    gaKimligi: "G-6MS9NFVGGN"                                   // Google Analytics 4 ölçüm kimliği, örn: G-XXXXXXXXXX
   };
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -105,6 +105,18 @@
       bos.hidden = !!total;
     });
     show(aktif);
+  }
+
+  /* Sözlük araması */
+  const sa = $("#sozluk-ara");
+  if (sa) {
+    const terms = $$(".term"), secs = $$(".harf"), res = $("#soz-sonuc"), bos = $("#soz-bos");
+    sa.addEventListener("input", () => {
+      const q = low(sa.value.trim()); let n = 0;
+      terms.forEach(t => { const ok = !q || low(t.textContent).includes(q); t.hidden = !ok; if (ok) n++; mark($("dt", t), q); });
+      secs.forEach(s => { s.hidden = !$$(".term", s).some(t => !t.hidden); });
+      res.hidden = !q || !n; res.textContent = n + " terim bulundu"; bos.hidden = !q || !!n;
+    });
   }
 
   /* İletişim formu */

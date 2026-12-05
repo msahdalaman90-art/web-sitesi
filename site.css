@@ -3,8 +3,9 @@
    gövde beyaz ve fildişi, altın ince detaylarda. */
 :root{color-scheme:light;--deep:#0a1020;--deep2:#121b2f;--navy:#0c2442;--gold:#d4c2a6;--gold-m:#b99a68;--gold-d:#8a6a36;--gold-l:#f1e9dc;--ivory:#f8f6f1;--ink:#1c2430;--grey:#59616d;--line:#e6e1d8;--wa:#1f9d55}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.7 "DM Sans",Arial,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:96px;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.7 "DM Sans",Arial,sans-serif;overflow-x:hidden;overflow-x:clip;max-width:100vw}
+body.menu-acik{overflow:hidden}
 h1,h2,h3,h4{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.14;letter-spacing:-.005em;text-wrap:balance;margin:0}
 img{max-width:100%;display:block}
 a{color:var(--navy)}
@@ -54,8 +55,11 @@ a:hover{color:var(--gold-d)}
 .mbtn{display:none;align-self:center;background:none;border:1px solid rgb(212 194 166/.6);color:#fff;border-radius:2px;min-height:44px;padding:0 14px;font:500 15px "DM Sans",sans-serif;cursor:pointer}
 @media(max-width:1100px){
  .mbtn{display:inline-flex;align-items:center}
- .menu{display:none;width:100%;flex-direction:column;padding-bottom:14px}
+ .hdr .wrap{flex-wrap:nowrap;align-items:center;min-height:68px}
+ .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--deep);padding:4px max(5vw,16px) 20px;border-bottom:2px solid var(--gold);box-shadow:0 24px 40px -12px rgb(0 0 0/.5)}
  .menu.open{display:flex}
+ .menu>a,.dd>button{min-height:50px}
+ .dd>button{flex:none}
  .menu>a,.dd>button{width:100%;padding:13px 0;border-top:1px solid rgb(255 255 255/.12);border-bottom:0;justify-content:space-between}
  .dd{flex-direction:column}
  .panel{position:static;border-radius:4px;box-shadow:none;padding:16px 18px;margin-bottom:10px}
@@ -311,3 +315,4 @@ a:hover{color:var(--gold-d)}
 .term .rel{display:inline-block;margin-left:4px;font-size:14.5px;font-weight:500;color:var(--gold-d)}
 .term:target dt{background:var(--gold-l)}
 @media(max-width:600px){.harf{grid-template-columns:minmax(0,1fr)}.harf h2{font-size:36px}}
+body.menu-acik .cookie,body.menu-acik .wafloat{display:none}

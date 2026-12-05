@@ -34,7 +34,9 @@
   /* Menü */
   const menu = $("#menu"), mbtn = $("#mbtn");
   const closeDd = except => $$(".dd.open").forEach(d => { if (d !== except) { d.classList.remove("open"); $("button", d).setAttribute("aria-expanded", "false"); } });
-  if (mbtn) mbtn.addEventListener("click", () => { const o = menu.classList.toggle("open"); mbtn.setAttribute("aria-expanded", o); });
+  const setMenu = o => { menu.classList.toggle("open", o); mbtn.setAttribute("aria-expanded", o); mbtn.textContent = o ? "Kapat" : "Menü"; document.body.classList.toggle("menu-acik", o); };
+  if (mbtn) mbtn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  window.addEventListener("resize", () => { if (window.innerWidth > 1100 && menu && menu.classList.contains("open")) setMenu(false); });
   $$(".dd>button").forEach(b => b.addEventListener("click", e => {
     e.stopPropagation();
     const d = b.parentElement, o = !d.classList.contains("open");
@@ -42,7 +44,7 @@
   }));
   document.addEventListener("click", e => { if (!e.target.closest(".dd")) closeDd(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeDd(); });
-  if (menu) menu.addEventListener("click", e => { if (e.target.closest("a")) { menu.classList.remove("open"); mbtn && mbtn.setAttribute("aria-expanded", "false"); closeDd(); } });
+  if (menu) menu.addEventListener("click", e => { if (e.target.closest("a")) { if (mbtn) setMenu(false); closeDd(); } });
 
   /* Soru arama ve vurgulama */
   const mark = (el, q) => {

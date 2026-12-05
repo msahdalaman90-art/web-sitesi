@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Mehmet Şahdalaman Medikal Estetik</title>
+<meta name="description" content="Botoks, dolgu ve sıvı yüz germe hakkında Ankara'dan bir aile hekiminin bilgilendirme yazıları, videoları ve sık sorulan sorular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Marcellus&display=swap" rel="stylesheet">
+<!--
+  DÜZENLEME REHBERİ
+  - Adınız, telefonunuz, form adresi: en alttaki <script> içinde AYARLAR bölümü.
+  - Sık sorulan sorular: <script> içinde SSS listesi (her tedavi için ayrı).
+  - Videolar ve blog yazıları: <script> içinde VIDEOLAR ve YAZILAR listeleri.
+  - Fotoğraflar: img/hero.jpg (üst görsel) ve img/doktor.jpg (portre) dosyalarını ekleyin.
+-->
+<style>
+/* VOICE  sakin, güven veren, zarif; satış dili yok
+   IDEA   bir hekimin muayenehane broşürü: lacivert kapak, ince çizgili simgeler, temiz beyaz iç sayfalar
+   PICTURE üstte koyu lacivert kapak görseli, altında çizgi simgeli tedavi şeridi
+   COLOUR lacivert #0b2d5b, petrol yeşili #0f5552, beyaz, açık gri #f4f6f9
+   TYPE   Marcellus (başlıklar) + DM Sans (metin)
+   LAYOUT kapak tam genişlik ortalı başlık; bölümler 1180px içinde; telefonda alt alta */
+:root{color-scheme:light;--navy:#0b2d5b;--navy2:#09234a;--teal:#0f5552;--ink:#1d2733;--grey:#5e6875;--light:#f4f6f9;--line:#dfe4eb;--wa:#1f9d55}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.65 "DM Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #6fb7b3;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,7vw,96px)}
+.sec-title{font-size:clamp(32px,4.2vw,48px);color:var(--navy);margin-bottom:14px}
+.sec-lead{color:var(--grey);max-width:62ch;margin:0 0 34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:3px;background:var(--teal);color:#fff;font:500 15px/1 "DM Sans",Arial,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#0c4644}
+.btn.ghost{background:transparent;border:1px solid rgb(255 255 255/.6)}
+.btn.ghost:hover{background:rgb(255 255 255/.1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{position:sticky;top:0;z-index:20;background:var(--navy2);color:#fff}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;min-height:68px;flex-wrap:wrap}
+.logo{color:#fff;text-decoration:none;text-align:center;line-height:1.15;padding-block:10px}
+.logo b{display:block;font:400 19px/1.1 Marcellus,Georgia,serif;letter-spacing:.04em}
+.logo span{font-size:12px;opacity:.75;letter-spacing:.02em}
+.menu{display:flex;flex-wrap:wrap;gap:0 24px;font-size:15px;font-weight:500}
+.menu a{color:#fff;text-decoration:none;padding:12px 0;opacity:.88}
+.menu a:hover{opacity:1;color:#9fd3cf}
+.mbtn{display:none;background:none;border:1px solid rgb(255 255 255/.4);color:#fff;border-radius:3px;min-height:44px;padding:0 14px;font:500 15px "DM Sans",sans-serif}
+@media(max-width:860px){.mbtn{display:inline-flex;align-items:center}.menu{display:none;width:100%;flex-direction:column;padding-bottom:10px}.menu.open{display:flex}.menu a{padding:10px 0;border-top:1px solid rgb(255 255 255/.12)}}
+</style>
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#ust"><b data-ad>Dr. Mehmet Şahdalaman</b><span>Aile hekimi, medikal estetik</span></a>
+    <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav class="menu" id="menu" aria-label="Ana menü">
+      <a href="#ust">Anasayfa</a><a href="#hakkimda">Hakkımda</a><a href="#uygulamalar">Uygulamalar</a><a href="#videolar">Videolar</a><a href="#sss">Sık sorulan sorular</a><a href="#blog">Blog</a><a href="#iletisim">Bana ulaşın</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;color:#fff;text-align:center;background:linear-gradient(180deg,rgb(9 35 74/.78),rgb(9 35 74/.88)),var(--hero,none) center/cover,radial-gradient(120% 90% at 50% 0%,#36475e 0%,#1b2a3f 55%,#0f1c2e 100%);min-height:min(78vh,640px);display:grid;place-items:center}
+.hero .wrap{padding-block:90px}
+.hero h1{font-size:clamp(36px,5.6vw,62px);max-width:18ch;margin:0 auto 18px}
+.hero p{max-width:60ch;margin:0 auto 28px;font-size:clamp(16px,1.6vw,18px);opacity:.9}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hero svg{position:absolute;right:max(4vw,10px);bottom:0;width:min(34vw,360px);height:auto;opacity:.16;pointer-events:none}
+@media(max-width:700px){.hero svg{display:none}}
+</style>
+<section class="hero" id="ust" aria-labelledby="h1">
+  <svg viewBox="0 0 300 380" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M170 20c-60 0-100 44-100 108 0 30 8 52 4 70-3 14-24 30-20 44 3 10 18 8 20 16 2 9-6 16 0 24 6 7 18 2 20 12 3 16-2 40 20 52 24 14 64 8 92-14"/><path d="M128 120c14-8 30-8 42 0M196 120c10-6 22-6 30 0"/><path d="M136 140c10 6 22 6 30 0"/><path d="M110 76c30-10 70-12 106-2M112 90c28-8 64-9 98-1" stroke-dasharray="4 6"/><path d="M150 236c10 6 26 6 38 0M152 236c12-8 24-8 36 0"/></svg>
+  <div class="wrap">
+    <h1 id="h1">Botoks, dolgu ve sıvı yüz germe hakkında doğru ve tarafsız bilgi</h1>
+    <p>Karar vermeden önce işlemlerin ne yaptığını, sınırlarını ve risklerini bilmeniz için yazılar, videolar ve sık sorulan sorular. Ankara'dan bir aile hekiminin bilgilendirme sayfası.</p>
+    <div class="acts"><a class="btn" href="#sss">Sık sorulan sorular</a><a class="btn ghost" href="#blog">Yazıları okuyun</a></div>
+  </div>
+</section>
+
+<style>
+.strip{background:var(--navy);color:#fff}
+.strip ul{list-style:none;margin:0 auto;padding:clamp(20px,3vw,36px) max(5vw,16px);max-width:1180px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip li+li{border-left:1px solid rgb(255 255 255/.16)}
+.strip a{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 10px;color:#fff;text-decoration:none;text-align:center}
+.strip svg{width:52px;height:52px}
+.strip span{font:400 clamp(17px,1.8vw,21px)/1.2 Marcellus,Georgia,serif}
+.strip a:hover span{color:#9fd3cf}
+@media(max-width:640px){.strip ul{grid-template-columns:repeat(2,minmax(0,1fr))}.strip li:nth-child(3){border-left:0}.strip li:nth-child(n+3){border-top:1px solid rgb(255 255 255/.16)}}
+</style>
+<nav class="strip" aria-label="Konular">
+  <ul>
+    <li><a href="#sss" data-tab="botoks"><svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><path d="M14 30c0-12 5-22 13-22s12 9 12 20c0 8-2 13-5 16-3 2-6 3-8 3-6 0-12-6-12-17z"/><path d="M18 17h18M17 21h20M19 25h16" stroke-dasharray="2 3"/><path d="M40 6l6 6M43 9l-8 8"/></svg><span>Botoks</span></a></li>
+    <li><a href="#sss" data-tab="dolgu"><svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><path d="M8 27c6-6 12-9 18-5 6-4 12-1 18 5-6 8-12 11-18 11S14 35 8 27z"/><path d="M8 27h36"/><path d="M38 8l-6 10M34 6l8 4"/><circle cx="26" cy="31" r="1"/></svg><span>Dolgu</span></a></li>
+    <li><a href="#sss" data-tab="sivi"><svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><path d="M20 6c-7 4-10 12-10 21 0 10 6 19 16 19s16-9 16-19c0-9-3-17-10-21"/><path d="M16 30l6-8M36 30l-6-8M26 40V30" /><path d="M22 22l-1 3 3-1M30 22l1 3-3-1M26 30l-2 2 2 2"/></svg><span>Sıvı yüz germe</span></a></li>
+    <li><a href="#videolar"><svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><rect x="6" y="12" width="40" height="28" rx="3"/><path d="M22 20v12l10-6z"/></svg><span>Videolar</span></a></li>
+  </ul>
+</nav>
+
+<style>
+.about .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.portrait{aspect-ratio:4/5;background:linear-gradient(160deg,#e9edf3,#cfd8e4);border-radius:2px;display:grid;place-items:center;color:var(--grey);font-size:14px;overflow:hidden;position:relative}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about h2{font-size:clamp(34px,4.4vw,50px);color:var(--navy);margin-bottom:6px}
+.about .role{color:var(--teal);font-weight:500;margin:0 0 20px}
+.about p{color:var(--grey);margin:0 0 14px;max-width:64ch}
+.creds{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.creds li{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.creds b{display:block;color:var(--navy);font-weight:500}
+.note{font-size:13.5px;color:var(--grey);font-style:italic}
+@media(max-width:760px){.about .grid{grid-template-columns:minmax(0,1fr)}.portrait{max-width:360px}.creds{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about band" id="hakkimda" aria-labelledby="h-about">
+  <div class="wrap grid">
+    <div class="portrait"><span>Fotoğrafınız: img/doktor.jpg</span><img src="img/doktor.jpg" alt="Dr. Mehmet Şahdalaman" onerror="this.remove()"></div>
+    <div>
+      <h2 id="h-about" data-ad>Dr. Mehmet Şahdalaman</h2>
+      <p class="role">Aile hekimi, medikal estetik sertifikalı hekim, Ankara</p>
+      <p>Tıp fakültesinden mezun olduktan sonra aile hekimi olarak çalışmaya başladım. Medikal estetik eğitimlerimi tamamlayarak bu alanda sertifika aldım ve eğitimlerle kendimi güncel tutmaya devam ediyorum.</p>
+      <p>Muayenemde en sık duyduğum cümle "internette her yerde başka bir şey yazıyor" oluyor. Bu sayfayı, botoks, dolgu ve sıvı yüz germe hakkında merak ettiklerinizi açık ve tarafsız bir dille anlatmak için hazırladım. Burada fiyat ya da kampanya bulamazsınız; yalnızca karar vermenize yardımcı olacak bilgi bulursunuz.</p>
+      <ul class="creds">
+        <li><b>Mezuniyet</b>Tıp fakültesi, yıl</li>
+        <li><b>Görev</b>Aile hekimi, Ankara</li>
+        <li><b>Sertifika</b>Medikal estetik uygulama sertifikası</li>
+        <li><b>İlgi alanları</b>Botoks, dolgu, sıvı yüz germe</li>
+      </ul>
+      <p class="note" style="margin-top:16px">Bu bölümdeki bilgiler örnektir; kendi özgeçmişinizle değiştirin.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.apps{background:var(--navy);color:#fff;text-align:center}
+.apps .sec-title{color:#fff}
+.apps .sec-lead{color:rgb(255 255 255/.78);margin-inline:auto}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;text-align:left}
+.card{background:#fff;color:var(--ink);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card .img{aspect-ratio:16/10;background:var(--g);position:relative}
+.card .img svg{position:absolute;inset:0;margin:auto;width:42%;height:auto;opacity:.55}
+.card .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:24px;color:var(--navy)}
+.card p{margin:0;color:var(--grey);font-size:15.5px}
+.card dl{margin:4px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14.5px}
+.card dt{color:var(--navy);font-weight:500}
+.card dd{margin:0;color:var(--grey)}
+.card a{margin-top:auto;padding-top:8px;font-weight:500;text-decoration:none}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="apps band" id="uygulamalar" aria-labelledby="h-apps">
+  <div class="wrap">
+    <h2 class="sec-title" id="h-apps">Medikal estetik uygulamaları</h2>
+    <p class="sec-lead">Her uygulamanın ne yaptığını ve neyi yapamadığını bilmek, gerçekçi bir beklentiyle karar vermenin ilk adımı.</p>
+    <div class="cards">
+      <article class="card"><div class="img" style="--g:linear-gradient(135deg,#e8d6cc,#c9a998)"><svg viewBox="0 0 52 52" fill="none" stroke="#5b3a2c" stroke-width="1.2"><path d="M14 30c0-12 5-22 13-22s12 9 12 20c0 8-2 13-5 16-3 2-6 3-8 3-6 0-12-6-12-17z"/><path d="M18 17h18M17 21h20M19 25h16" stroke-dasharray="2 3"/></svg></div>
+        <div class="body"><h3>Botoks</h3><p>Mimik kaslarını geçici olarak gevşeterek alın, kaş arası ve göz kenarı çizgilerini yumuşatır.</p>
+        <dl><dt>Etki</dt><dd>Birkaç gün ile iki hafta içinde oturur</dd><dt>Süre</dt><dd>Çoğu kişide 3 ila 4 ay</dd><dt>Yapamaz</dt><dd>Sarkma ve hacim kaybını düzeltmez</dd></dl>
+        <a href="#sss" data-tab="botoks">Botoks hakkında sorular</a></div></article>
+      <article class="card"><div class="img" style="--g:linear-gradient(135deg,#ecd3d3,#c89b9f)"><svg viewBox="0 0 52 52" fill="none" stroke="#5b2c34" stroke-width="1.2"><path d="M8 27c6-6 12-9 18-5 6-4 12-1 18 5-6 8-12 11-18 11S14 35 8 27z"/><path d="M8 27h36"/></svg></div>
+        <div class="body"><h3>Dolgu</h3><p>Çoğunlukla hyaluronik asitle kaybolan hacmi destekler; dudak, elmacık, çene ve derin çizgilerde kullanılır.</p>
+        <dl><dt>Etki</dt><dd>Hemen görülür, şişlik birkaç günde iner</dd><dt>Süre</dt><dd>Ürün ve bölgeye göre yaklaşık 6 ila 18 ay</dd><dt>Yapamaz</dt><dd>Mimik çizgilerini durdurmaz</dd></dl>
+        <a href="#sss" data-tab="dolgu">Dolgu hakkında sorular</a></div></article>
+      <article class="card"><div class="img" style="--g:linear-gradient(135deg,#d8e2e6,#9db4bd)"><svg viewBox="0 0 52 52" fill="none" stroke="#24414b" stroke-width="1.2"><path d="M20 6c-7 4-10 12-10 21 0 10 6 19 16 19s16-9 16-19c0-9-3-17-10-21"/><path d="M16 30l6-8M36 30l-6-8M26 40V30"/></svg></div>
+        <div class="body"><h3>Sıvı yüz germe</h3><p>Dolgu ve gerektiğinde botoksun birlikte planlandığı, yüzü bütün olarak destekleyen ameliyatsız bir yaklaşım.</p>
+        <dl><dt>Etki</dt><dd>Planlamaya göre tek ya da birkaç seansta</dd><dt>Süre</dt><dd>Kullanılan ürünlere bağlı, aylarla sınırlı</dd><dt>Yapamaz</dt><dd>Belirgin deri fazlalığında cerrahinin yerini tutmaz</dd></dl>
+        <a href="#sss" data-tab="sivi">Sıvı yüz germe hakkında sorular</a></div></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.vid{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.vid .frame{aspect-ratio:16/9;background:var(--light);display:grid;place-items:center;color:var(--grey);font-size:14px;text-align:center;padding:10px}
+.vid iframe{width:100%;height:100%;border:0;display:block}
+.vid .cap{padding:14px 18px 18px}
+.vid h3{font-size:19px;color:var(--navy);margin-bottom:4px}
+.vid p{margin:0;font-size:14.5px;color:var(--grey)}
+@media(max-width:860px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.vids{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="videolar" aria-labelledby="h-vid">
+  <div class="wrap">
+    <h2 class="sec-title" id="h-vid">Videolar</h2>
+    <p class="sec-lead">Uygulamaları ve sık sorulan soruları kısa videolarla anlatıyorum.</p>
+    <div class="vids" id="vids"></div>
+  </div>
+</section>
+
+<style>
+.faq{background:var(--light)}
+.faq .grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.faqside{position:sticky;top:96px;background:var(--navy);color:#fff;border-radius:6px;padding:28px}
+.faqside .lbl{font-size:14px;opacity:.75;margin:0 0 6px}
+.faqside h2{font-size:clamp(28px,3vw,36px);margin-bottom:12px}
+.faqside .count{font:400 64px/1 Marcellus,Georgia,serif;margin:6px 0 2px}
+.faqside .count+p{margin:0 0 18px;opacity:.8;font-size:15px}
+.tabs{display:grid;gap:8px}
+.tabs button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:0 16px;border:1px solid rgb(255 255 255/.25);border-radius:4px;cursor:pointer;font-size:15px}
+.tabs button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff;font-weight:500}
+.tabs button:focus-visible{outline:3px solid #6fb7b3}
+.tabs small{font-size:13px;opacity:.75}
+.qsearch{display:block;width:100%;min-height:48px;margin-bottom:16px;padding:0 16px;border:1px solid var(--line);border-radius:4px;font:16px "DM Sans",sans-serif;background:#fff}
+.qlist{background:#fff;border:1px solid var(--line);border-radius:6px}
+.qlist details{border-bottom:1px solid var(--line)}
+.qlist details:last-child{border-bottom:0}
+.qlist summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.4em minmax(0,1fr) 20px;gap:8px;align-items:baseline;padding:16px 20px;font-weight:500;color:var(--navy)}
+.qlist summary::-webkit-details-marker{display:none}
+.qlist summary .n{color:var(--teal);font-variant-numeric:tabular-nums;font-size:14px}
+.qlist summary::after{content:"+";font-size:22px;line-height:1;color:var(--teal);justify-self:end}
+.qlist details[open] summary::after{content:"–"}
+.qlist .a{padding:0 20px 18px calc(20px + 2.4em + 8px);color:var(--grey);margin:0;max-width:72ch}
+.empty{padding:22px;color:var(--grey);margin:0}
+@media(max-width:860px){.faq .grid{grid-template-columns:minmax(0,1fr)}.faqside{position:static}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{justify-content:center;text-align:center;padding:6px 8px}.tabs small{display:none}.faqside .count{font-size:48px}}
+@media(max-width:480px){.qlist .a{padding-left:20px}}
+</style>
+<section class="faq band" id="sss" aria-labelledby="h-faq">
+  <div class="wrap grid">
+    <aside class="faqside">
+      <p class="lbl">Sık sorulan sorular</p>
+      <h2 id="h-faq">Merak ettiğiniz her şey, tek tek</h2>
+      <p class="count" id="qcount">0</p><p id="qcap">soru ve cevap</p>
+      <div class="tabs" role="tablist" aria-label="Tedavi seçin" id="tabs"></div>
+    </aside>
+    <div>
+      <label for="qsearch" class="note" style="display:block;margin-bottom:6px;font-style:normal">Sorularda arayın</label>
+      <input id="qsearch" class="qsearch" type="search" placeholder="Örneğin: ne kadar kalıcı, ağrılı mı">
+      <div class="qlist" id="qlist" role="tabpanel" aria-labelledby="h-faq"></div>
+      <p class="note">Örnek sorular gösteriliyor; her tedavi için 50 soruyu kendiniz ekleyeceksiniz.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.post{border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.post .tag{font-size:13.5px;color:var(--teal);font-weight:500}
+.post h3{font-size:22px;color:var(--navy)}
+.post p{margin:0;color:var(--grey);font-size:15.5px}
+.post .d{margin-top:auto;font-size:13.5px;color:var(--grey)}
+@media(max-width:860px){.posts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="blog" aria-labelledby="h-blog">
+  <div class="wrap">
+    <h2 class="sec-title" id="h-blog">Güncel yazılar</h2>
+    <p class="sec-lead">Her yazıda işlemin artılarını, eksilerini, risklerini ve kimler için uygun olmadığını aynı açıklıkla anlatıyorum.</p>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--navy);color:#fff}
+.contact .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.contact .sec-title{color:#fff}
+.contact .sec-lead{color:rgb(255 255 255/.8);margin-bottom:24px}
+.wabox{border:1px solid rgb(255 255 255/.22);border-radius:6px;padding:24px}
+.wabox h3{font-size:24px;margin-bottom:8px}
+.wabox p{margin:0 0 16px;color:rgb(255 255 255/.85)}
+.wabtn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:3px;background:var(--wa);color:#fff;text-decoration:none;font-weight:500}
+.wabtn:hover{background:#178246}
+.wabtn svg{width:22px;height:22px}
+.urgent{margin-top:18px;font-size:14px;color:rgb(255 255 255/.75)}
+.form{background:#fff;color:var(--ink);border-radius:6px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form h3{grid-column:1/-1;font-size:26px;color:var(--navy)}
+.f{display:grid;gap:6px}
+.f.full{grid-column:1/-1}
+.f label{font-size:14.5px;font-weight:500;color:var(--navy)}
+.f input,.f select,.f textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #c7cfda;border-radius:4px;font:16px "DM Sans",sans-serif;color:var(--ink);background:#fff}
+.f textarea{min-height:140px;resize:vertical}
+.chk{grid-column:1/-1;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:14px;color:var(--grey);align-items:start}
+.chk input{width:20px;height:20px;margin:2px 0 0}
+.form .btn{justify-self:start}
+.msg{grid-column:1/-1;margin:0;font-size:15px;padding:12px 14px;border-radius:4px;display:none}
+.msg.ok{display:block;background:#e6f4ef;color:#0f5552}
+.msg.err{display:block;background:#fbeaea;color:#8a1f1f}
+@media(max-width:860px){.contact .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="contact band" id="iletisim" aria-labelledby="h-contact">
+  <div class="wrap grid">
+    <div>
+      <h2 class="sec-title" id="h-contact">Bana ulaşın</h2>
+      <p class="sec-lead">Bir işlem hakkında daha ayrıntılı bilgi almak istiyorsanız ya da yaptırdığınız bir işlemden sonra yaşadığınız bir sorun varsa yandaki formu doldurarak bana yazabilirsiniz. Mesajınızı okuyup size dönüş yapacağım.</p>
+      <div class="wabox">
+        <h3>WhatsApp'tan sorun</h3>
+        <p>Acil olarak sormak istediğiniz ya da kafanıza takılan bir şey olursa WhatsApp'tan bana yazabilirsiniz. Memnuniyetle yardımcı olurum.</p>
+        <a class="wabtn" id="wa1" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp'tan yaz</a>
+        <p class="urgent">Nefes darlığı, yutma güçlüğü, dolgu bölgesinde ani ağrı, renk değişikliği ya da görme bozukluğu gibi acil durumlarda mesaj beklemeden 112'yi arayın.</p>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <h3>Soru ve bilgi formu</h3>
+      <div class="f"><label for="f-ad">Adınız soyadınız</label><input id="f-ad" name="ad" autocomplete="name" required></div>
+      <div class="f"><label for="f-tel">Telefon ya da e-posta</label><input id="f-tel" name="iletisim" autocomplete="tel" required></div>
+      <div class="f full"><label for="f-konu">Konu</label>
+        <select id="f-konu" name="konu" required>
+          <option value="">Seçin</option><option>Botoks hakkında bilgi</option><option>Dolgu hakkında bilgi</option><option>Sıvı yüz germe hakkında bilgi</option><option>Yaptırdığım bir işlemden sonra yaşadığım sorun</option><option>Diğer</option>
+        </select></div>
+      <div class="f full"><label for="f-mesaj">Mesajınız</label><textarea id="f-mesaj" name="mesaj" required placeholder="Sorunuzu ya da yaşadığınız durumu kısaca anlatın"></textarea></div>
+      <label class="chk"><input type="checkbox" id="f-kvkk" name="kvkk_onay" required><span>Paylaştığım sağlık bilgileri dahil kişisel verilerimin, sorumun yanıtlanması amacıyla işlenmesine açık rıza veriyorum. <a href="#kvkk">Aydınlatma metni</a></span></label>
+      <p class="msg" id="fmsg" role="status"></p>
+      <button class="btn" type="submit">Gönder</button>
+    </form>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--navy2);color:rgb(255 255 255/.8);font-size:14.5px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:28px 48px;padding-block:48px}
+.foot h3{color:#fff;font-size:20px;margin-bottom:10px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{color:rgb(255 255 255/.85);text-decoration:none}
+.foot a:hover{color:#fff;text-decoration:underline}
+.foot p{margin:0 0 10px}
+.copy{border-top:1px solid rgb(255 255 255/.12);text-align:center;padding:16px;font-size:13.5px;color:rgb(255 255 255/.6)}
+@media(max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+.wafloat{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px rgb(0 0 0/.25)}
+.wafloat svg{width:30px;height:30px}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h3 data-ad>Dr. Mehmet Şahdalaman</h3>
+      <p>Bu sitedeki yazı, video ve cevaplar genel bilgilendirme amaçlıdır; tanı, tedavi önerisi ya da bir işleme davet değildir. Kendi durumunuz için yüz yüze muayene olun.</p>
+      <p id="kvkk">Kişisel verileriniz 6698 sayılı KVKK kapsamında yalnızca sorunuzu yanıtlamak için kullanılır ve üçüncü kişilerle paylaşılmaz.</p>
+    </div>
+    <div><h3>Konular</h3><ul><li><a href="#sss" data-tab="botoks">Botoks</a></li><li><a href="#sss" data-tab="dolgu">Dolgu</a></li><li><a href="#sss" data-tab="sivi">Sıvı yüz germe</a></li><li><a href="#videolar">Videolar</a></li><li><a href="#blog">Blog</a></li></ul></div>
+    <div><h3>İletişim</h3><ul><li>Ankara</li><li><a id="wa2" href="#" target="_blank" rel="noopener">WhatsApp</a> <span id="telText"></span></li><li><a id="ig" href="#" target="_blank" rel="noopener">Instagram</a></li><li><a id="yt" href="#" target="_blank" rel="noopener">YouTube</a></li></ul></div>
+  </div>
+  <div class="copy">© <span id="yil"></span> <span data-ad>Dr. Mehmet Şahdalaman</span>. Tüm hakları saklıdır.</div>
+</footer>
+<a class="wafloat" id="wa3" href="#" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+  /* ================= AYARLAR ================= */
+  const AYARLAR = {
+    ad: "Dr. Mehmet Şahdalaman",
+    whatsapp: "905382070532",          // ülke koduyla, boşluksuz
+    whatsappMesaj: "Merhaba, web sitenizden yazıyorum. Bir sorum var:",
+    formAdresi: "",                    // Formspree adresi, örn: https://formspree.io/f/abcdwxyz
+    instagram: "https://instagram.com/",
+    youtube: "https://youtube.com/"
+  };
+
+  /* ================= SIK SORULAN SORULAR =================
+     Her tedaviye 50 soru ekleyin: { s: "Soru", c: "Cevap" }  */
+  const SSS = {
+    botoks: { ad: "Botoks", sorular: [
+      { s: "Botoks nedir, nasıl etki eder?", c: "Botulinum toksini tip A'nın çok küçük dozlarda kasa uygulanmasıdır. Sinirden kasa giden kasılma sinyalini geçici olarak azaltır; kas daha az kasıldığı için mimik çizgileri yumuşar." },
+      { s: "Etkisi ne zaman başlar?", c: "Genellikle birkaç gün içinde başlar, tam etki iki hafta civarında oturur." },
+      { s: "Ne kadar kalıcıdır?", c: "Çoğu kişide 3 ila 4 ay sürer. Süre; doza, bölgeye ve kişinin kas yapısına göre değişir." },
+      { s: "Botoks yüzü donuk gösterir mi?", c: "Doz ve uygulama noktaları yüze göre planlandığında hayır. Donuk görünüm genellikle gereğinden yüksek dozla ilişkilidir." },
+      { s: "Kimler botoks yaptırmamalı?", c: "Gebeler, emziren anneler, miyastenia gravis gibi kas-sinir hastalığı olanlar, uygulama bölgesinde enfeksiyonu olanlar ve ürün içeriğine alerjisi bilinenler." }
+    ]},
+    dolgu: { ad: "Dolgu", sorular: [
+      { s: "Dolgu maddesi nedir?", c: "En sık kullanılan dolgular hyaluronik asit içerir. Hyaluronik asit vücutta doğal olarak bulunan, su tutan bir maddedir ve zamanla vücut tarafından yıkılır." },
+      { s: "Dolgu ne kadar kalıcıdır?", c: "Ürüne ve uygulanan bölgeye göre yaklaşık 6 ila 18 ay arasında değişir. Hareketli bölgelerde, örneğin dudakta, daha kısa sürebilir." },
+      { s: "Beğenmezsem geri alınabilir mi?", c: "Hyaluronik asit dolgular, hyalüronidaz adlı bir enzimle eritilebilir. Bu işlem de hekim tarafından yapılmalıdır." },
+      { s: "Dolgudan sonra hangi belirtiler acildir?", c: "Uygulama bölgesinde şiddetli ağrı, ciltte solukluk ya da morumsu renk değişikliği ve görme bozukluğu damar tıkanıklığı belirtisi olabilir; beklemeden hekiminize ya da acil servise başvurun." }
+    ]},
+    sivi: { ad: "Sıvı yüz germe", sorular: [
+      { s: "Sıvı yüz germe nedir?", c: "Yüzün birden çok bölgesine dolgu ve gerektiğinde botoksun birlikte planlandığı, cerrahi olmayan bir gençleştirme yaklaşımıdır." },
+      { s: "Cerrahi yüz germenin yerini tutar mı?", c: "Hayır. Hafif ve orta düzey hacim kaybında destek sağlar; belirgin deri fazlalığı ve sarkmada cerrahinin sonucunu vermez." },
+      { s: "Kaç seans gerekir?", c: "Yüzün ihtiyacına göre değişir. Bazen tek seansta, bazen birkaç haftaya yayılan seanslarla planlanır." }
+    ]}
+  };
+
+  /* ================= VİDEOLAR =================
+     YouTube adresindeki kimliği yazın: youtube.com/watch?v=BURADAKİ  */
+  const VIDEOLAR = [
+    { youtube: "", baslik: "Botoks nedir, ne değildir?", aciklama: "Etki süresi, beklentiler ve yan etkiler." },
+    { youtube: "", baslik: "Dudak dolgusunda doğal sonuç", aciklama: "Hacim, oran ve gerçekçi beklentiler." },
+    { youtube: "", baslik: "Sıvı yüz germe kimler için uygun?", aciklama: "Cerrahi ile farkları ve sınırları." }
+  ];
+
+  /* ================= BLOG YAZILARI ================= */
+  const YAZILAR = [
+    { konu: "Botoks", baslik: "Botoks: ne yapar, ne yapamaz?", ozet: "Nasıl çalıştığı, etki süresi, yan etkiler ve kimler için uygun olmadığı.", tarih: "5 Aralık 2026", link: "#" },
+    { konu: "Dolgu", baslik: "Dudak dolgusu öncesi bilmeniz gerekenler", ozet: "Hyaluronik asit nedir, ne kadar kalır, eritilebilir mi?", tarih: "Hazırlanıyor", link: "" },
+    { konu: "Sıvı yüz germe", baslik: "Sıvı yüz germe ile cerrahi yüz germe arasındaki fark", ozet: "Hangi durumda hangisi düşünülür, sınırları nelerdir?", tarih: "Hazırlanıyor", link: "" }
+  ];
+
+  /* ================= (aşağısını değiştirmenize gerek yok) ================= */
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  document.querySelectorAll('[data-ad]').forEach(e => e.textContent = AYARLAR.ad);
+  document.title = AYARLAR.ad + " Medikal Estetik";
+  const wa = "https://wa.me/" + AYARLAR.whatsapp + "?text=" + encodeURIComponent(AYARLAR.whatsappMesaj);
+  ["wa1","wa2","wa3"].forEach(id => $(id).href = wa);
+  $("telText").textContent = "+" + AYARLAR.whatsapp;
+  $("ig").href = AYARLAR.instagram; $("yt").href = AYARLAR.youtube;
+  $("yil").textContent = new Date().getFullYear();
+
+  $("mbtn").addEventListener("click", () => { const o = $("menu").classList.toggle("open"); $("mbtn").setAttribute("aria-expanded", o); });
+  $("menu").addEventListener("click", e => { if (e.target.tagName === "A") { $("menu").classList.remove("open"); $("mbtn").setAttribute("aria-expanded", false); } });
+
+  $("vids").innerHTML = VIDEOLAR.map(v => `<article class="vid"><div class="frame">${v.youtube ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}" title="${esc(v.baslik)}" loading="lazy" allowfullscreen></iframe>` : "Video eklendiğinde burada görünecek"}</div><div class="cap"><h3>${esc(v.baslik)}</h3><p>${esc(v.aciklama)}</p></div></article>`).join("");
+
+  $("posts").innerHTML = YAZILAR.map(p => `<article class="post"><span class="tag">${esc(p.konu)}</span><h3>${p.link ? `<a href="${esc(p.link)}" style="color:inherit;text-decoration:none">${esc(p.baslik)}</a>` : esc(p.baslik)}</h3><p>${esc(p.ozet)}</p><span class="d">${esc(p.tarih)}</span></article>`).join("");
+
+  let aktif = "botoks";
+  const keys = Object.keys(SSS);
+  const drawTabs = () => {
+    $("tabs").innerHTML = keys.map(k => `<button role="tab" id="tab-${k}" aria-selected="${k === aktif}" data-k="${k}">${esc(SSS[k].ad)}<small>${SSS[k].sorular.length} soru</small></button>`).join("");
+  };
+  const drawQs = () => {
+    const q = $("qsearch").value.trim().toLocaleLowerCase("tr");
+    const list = SSS[aktif].sorular.map((x, i) => ({ ...x, i })).filter(x => !q || (x.s + " " + x.c).toLocaleLowerCase("tr").includes(q));
+    $("qcount").textContent = SSS[aktif].sorular.length;
+    $("qcap").textContent = SSS[aktif].ad + " hakkında soru ve cevap";
+    $("qlist").innerHTML = list.length ? list.map(x => `<details><summary><span class="n">${x.i + 1}.</span><span>${esc(x.s)}</span></summary><p class="a">${esc(x.c)}</p></details>`).join("") : `<p class="empty">Aramanızla eşleşen soru bulunamadı. Farklı bir kelime deneyin ya da sorunuzu aşağıdaki formdan gönderin.</p>`;
+  };
+  const setTab = k => { if (!SSS[k]) return; aktif = k; drawTabs(); drawQs(); };
+  $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.k); });
+  $("tabs").addEventListener("keydown", e => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; const i = keys.indexOf(aktif); setTab(keys[(i + (e.key === "ArrowRight" ? 1 : keys.length - 1)) % keys.length]); $("tab-" + aktif).focus(); });
+  document.querySelectorAll("[data-tab]").forEach(a => a.addEventListener("click", () => setTab(a.dataset.tab)));
+  $("qsearch").addEventListener("input", drawQs);
+  drawTabs(); drawQs();
+
+  const ld = document.createElement("script"); ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: keys.flatMap(k => SSS[k].sorular.map(x => ({ "@type": "Question", name: x.s, acceptedAnswer: { "@type": "Answer", text: x.c } }))) });
+  document.head.appendChild(ld);
+
+  $("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, m = $("fmsg");
+    m.className = "msg";
+    if (!f.checkValidity()) { m.textContent = "Lütfen tüm alanları doldurun ve aydınlatma onayını işaretleyin."; m.className = "msg err"; return; }
+    if (!AYARLAR.formAdresi) { m.textContent = "Form henüz bir gönderim adresine bağlanmadı. Şimdilik WhatsApp'tan yazabilirsiniz."; m.className = "msg err"; return; }
+    try {
+      const r = await fetch(AYARLAR.formAdresi, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });
+      if (!r.ok) throw 0;
+      f.reset(); m.textContent = "Mesajınız ulaştı. En kısa sürede size dönüş yapacağım."; m.className = "msg ok";
+    } catch { m.textContent = "Mesaj gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin ya da WhatsApp'tan yazın."; m.className = "msg err"; }
+  });
+}
+</script>
+</body>
+</html>

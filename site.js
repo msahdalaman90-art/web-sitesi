@@ -6,7 +6,7 @@
     whatsappMesaj: "Merhaba, web sitenizden yazıyorum. Bir sorum var:",
     instagram: "https://instagram.com/",              // Instagram profil adresiniz
     youtube: "https://youtube.com/",                  // YouTube kanal adresiniz
-    formAdresi: "",                                   // Formspree adresi, örn: https://formspree.io/f/abcdwxyz
+    formAdresi: "https://formsubmit.co/ajax/msahdalaman90@gmail.com", // mesajlar bu adrese gider
     gaKimligi: "G-6MS9NFVGGN"                                   // Google Analytics 4 ölçüm kimliği, örn: G-XXXXXXXXXX
   };
 
@@ -19,10 +19,14 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch {} }
   };
 
+  /* GA4 olay takibi (yalnızca çerez onayı verilmişse çalışır) */
+  const olay = (ad, p = {}) => { if (window.gaYuklendi && window.gtag) gtag("event", ad, p); };
+
   /* Bağlantılar */
   const wa = "https://wa.me/" + AYARLAR.whatsapp + "?text=" + encodeURIComponent(AYARLAR.whatsappMesaj);
-  $$("[data-wa]").forEach(a => a.href = wa);
-  $$("[data-ig]").forEach(a => a.href = AYARLAR.instagram);
+  $$("[data-wa]").forEach(a => { a.href = wa; a.addEventListener("click", () => olay("whatsapp_tiklama", { sayfa: location.pathname })); });
+  $$("a[href^='mailto:']").forEach(a => a.addEventListener("click", () => olay("eposta_tiklama", { sayfa: location.pathname })));
+  $$("[data-ig]").forEach(a => { a.href = AYARLAR.instagram; a.addEventListener("click", () => olay("instagram_tiklama")); });
   $$("[data-yt]").forEach(a => a.href = AYARLAR.youtube);
   $$("[data-tel]").forEach(e => e.textContent = "0" + AYARLAR.whatsapp.slice(2).replace(/(\d{3})(\d{3})(\d{2})(\d{2})/, "$1 $2 $3 $4"));
   $$("[data-yil]").forEach(e => e.textContent = new Date().getFullYear());
@@ -70,6 +74,7 @@
   const fa = $("#faq-ara");
   if (fa) {
     const list = $("#faq-list"), cnt = $("#faq-cnt"), items = $$("details", list), total = items.length, empty = $(".empty", list);
+    let tz; fa.addEventListener("input", () => { clearTimeout(tz); tz = setTimeout(() => fa.value.trim().length > 2 && olay("search", { search_term: fa.value.trim() }), 1200); });
     fa.addEventListener("input", () => {
       const q = low(fa.value.trim()), n = filter(items, q);
       cnt.textContent = q ? n + " sonuç" : total + " soru";
@@ -128,8 +133,13 @@
     if (!AYARLAR.formAdresi) { m.textContent = "Form henüz bir gönderim adresine bağlanmadı. Şimdilik WhatsApp'tan yazabilirsiniz."; m.className = "msg err"; return; }
     const btn = $("button[type=submit]", form); btn.disabled = true;
     try {
-      const r = await fetch(AYARLAR.formAdresi, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-      if (!r.ok) throw new Error();
+      const fd = new FormData(form);
+      fd.append("_subject", "Web sitesi: " + (fd.get("konu") || "Yeni mesaj"));
+      fd.append("_template", "table");
+      const r = await fetch(AYARLAR.formAdresi, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === "false") throw new Error();
+      olay("generate_lead", { form: "soru_formu" });
       form.reset(); m.textContent = "Mesajınız ulaştı. En kısa sürede size dönüş yapacağım."; m.className = "msg ok";
     } catch { m.textContent = "Mesaj gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin ya da WhatsApp'tan yazın."; m.className = "msg err"; }
     btn.disabled = false;

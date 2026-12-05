@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dr. Mehmet Şahdalaman Medikal Estetik</title>
+<title>Uzm. Dr. Mehmet Şahdalaman Medikal Estetik</title>
 <meta name="description" content="Botoks, dolgu ve sıvı yüz germe hakkında Ankara'dan bir aile hekiminin bilgilendirme yazıları, videoları ve sık sorulan sorular.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Marcellus&display=swap" rel="stylesheet">
@@ -46,7 +48,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <style>
 .hdr{position:sticky;top:0;z-index:20;background:var(--navy2);color:#fff}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;min-height:68px;flex-wrap:wrap}
-.logo{color:#fff;text-decoration:none;text-align:center;line-height:1.15;padding-block:10px}
+.logo{display:block;padding-block:10px}.logo img{height:52px;width:auto}@media(max-width:480px){.logo img{height:42px}}
 .logo b{display:block;font:400 19px/1.1 Marcellus,Georgia,serif;letter-spacing:.04em}
 .logo span{font-size:12px;opacity:.75;letter-spacing:.02em}
 .menu{display:flex;flex-wrap:wrap;gap:0 24px;font-size:15px;font-weight:500}
@@ -57,7 +59,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 <header class="hdr">
   <div class="wrap">
-    <a class="logo" href="#ust"><b data-ad>Dr. Mehmet Şahdalaman</b><span>Aile hekimi, medikal estetik</span></a>
+    <a class="logo" href="#ust"><img src="img/logo-beyaz.png" alt="Uzm. Dr. Mehmet Şahdalaman, Medikal Estetik" width="900" height="287"></a>
     <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu">Menü</button>
     <nav class="menu" id="menu" aria-label="Ana menü">
       <a href="#ust">Anasayfa</a><a href="#hakkimda">Hakkımda</a><a href="#uygulamalar">Uygulamalar</a><a href="#videolar">Videolar</a><a href="#sss">Sık sorulan sorular</a><a href="#blog">Blog</a><a href="#iletisim">Bana ulaşın</a>
@@ -120,12 +122,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="portrait"><span>Fotoğrafınız: img/doktor.jpg</span><img src="img/doktor.jpg" alt="Dr. Mehmet Şahdalaman" onerror="this.remove()"></div>
     <div>
       <h2 id="h-about" data-ad>Dr. Mehmet Şahdalaman</h2>
-      <p class="role">Aile hekimi, medikal estetik sertifikalı hekim, Ankara</p>
+      <p class="role">Aile hekimliği uzmanı, medikal estetik sertifikalı hekim, Ankara</p>
       <p>Tıp fakültesinden mezun olduktan sonra aile hekimi olarak çalışmaya başladım. Medikal estetik eğitimlerimi tamamlayarak bu alanda sertifika aldım ve eğitimlerle kendimi güncel tutmaya devam ediyorum.</p>
       <p>Muayenemde en sık duyduğum cümle "internette her yerde başka bir şey yazıyor" oluyor. Bu sayfayı, botoks, dolgu ve sıvı yüz germe hakkında merak ettiklerinizi açık ve tarafsız bir dille anlatmak için hazırladım. Burada fiyat ya da kampanya bulamazsınız; yalnızca karar vermenize yardımcı olacak bilgi bulursunuz.</p>
       <ul class="creds">
         <li><b>Mezuniyet</b>Tıp fakültesi, yıl</li>
-        <li><b>Görev</b>Aile hekimi, Ankara</li>
+        <li><b>Görev</b>Aile hekimliği uzmanı, Ankara</li>
         <li><b>Sertifika</b>Medikal estetik uygulama sertifikası</li>
         <li><b>İlgi alanları</b>Botoks, dolgu, sıvı yüz germe</li>
       </ul>
@@ -324,7 +326,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <footer class="foot">
   <div class="wrap">
     <div>
-      <h3 data-ad>Dr. Mehmet Şahdalaman</h3>
+      <img src="img/logo-beyaz.png" alt="Uzm. Dr. Mehmet Şahdalaman, Medikal Estetik" style="height:64px;width:auto;margin-bottom:16px">
       <p>Bu sitedeki yazı, video ve cevaplar genel bilgilendirme amaçlıdır; tanı, tedavi önerisi ya da bir işleme davet değildir. Kendi durumunuz için yüz yüze muayene olun.</p>
       <p id="kvkk">Kişisel verileriniz 6698 sayılı KVKK kapsamında yalnızca sorunuzu yanıtlamak için kullanılır ve üçüncü kişilerle paylaşılmaz.</p>
     </div>
@@ -339,7 +341,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 {
   /* ================= AYARLAR ================= */
   const AYARLAR = {
-    ad: "Dr. Mehmet Şahdalaman",
+    ad: "Uzm. Dr. Mehmet Şahdalaman",
     whatsapp: "905382070532",          // ülke koduyla, boşluksuz
     whatsappMesaj: "Merhaba, web sitenizden yazıyorum. Bir sorum var:",
     formAdresi: "",                    // Formspree adresi, örn: https://formspree.io/f/abcdwxyz

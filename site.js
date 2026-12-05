@@ -87,20 +87,27 @@
   /* Sık sorulan sorular sayfası */
   const tabs = $("#tabs");
   if (tabs) {
+    const tsec = $("#tsec");
     const btns = $$("button[data-slug]", tabs), panels = $$(".tpanel"), ara = $("#ara"), sonuc = $("#sonuc"), bos = $("#bos");
     const valid = s => btns.some(b => b.dataset.slug === s);
     let aktif = valid(location.hash.slice(1)) ? location.hash.slice(1) : btns[0].dataset.slug;
     const show = (s, scroll) => {
       aktif = s;
       btns.forEach(b => b.setAttribute("aria-current", b.dataset.slug === s ? "true" : "false"));
+      if (tsec) tsec.value = s;
       panels.forEach(p => { p.hidden = p.dataset.slug !== s; $$("details", p).forEach(d => { d.hidden = false; }); });
       sonuc.hidden = true; bos.hidden = true;
-      if (scroll && window.innerWidth < 960) $("#paneller").scrollIntoView({ behavior: "smooth", block: "start" });
+      if (scroll && window.innerWidth < 960) $("#p-" + s).scrollIntoView({ behavior: "smooth", block: "start" });
     };
     btns.forEach(b => b.addEventListener("click", () => {
       if (ara.value) { ara.value = ""; panels.forEach(p => filter($$("details", p), "")); }
       history.replaceState(null, "", "#" + b.dataset.slug); show(b.dataset.slug, true);
     }));
+    if (tsec) tsec.addEventListener("change", () => {
+      if (ara.value) { ara.value = ""; panels.forEach(p => filter($$("details", p), "")); }
+      history.replaceState(null, "", "#" + tsec.value); show(tsec.value);
+      $("#p-" + tsec.value).scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (valid(h)) show(h); });
     ara.addEventListener("input", () => {
       const q = low(ara.value.trim());

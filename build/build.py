@@ -1,0 +1,662 @@
+# -*- coding: utf-8 -*-
+"""drmehmetsahdalaman.com sayfalarını üretir: anasayfa, 21 uygulama sayfası, SSS sayfası, KVKK, 404, sitemap."""
+import runpy, os, html, json, datetime
+
+B = os.path.dirname(os.path.abspath(__file__))
+O = os.environ.get('OUT', '/home/claude/site')
+STATIK = os.environ.get('STATIC', '')  # doluysa site.css, site.js, img/, CNAME buradan O'ya kopyalanır
+SITE = 'https://drmehmetsahdalaman.com'
+AD = 'Uzm. Dr. Mehmet Şahdalaman'
+ROL = 'Aile hekimliği uzmanı, medikal estetik sertifikalı hekim'
+EPOSTA = os.environ.get('SITE_EPOSTA', '')  # iletişim adresi ortam değişkeninden okunur
+AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
+try:
+    from zoneinfo import ZoneInfo
+    BUGUN = datetime.datetime.now(ZoneInfo('Europe/Istanbul')).date()
+except Exception:
+    BUGUN = datetime.date.today()
+if os.environ.get('BUGUN'):
+    BUGUN = datetime.date.fromisoformat(os.environ['BUGUN'])
+TARIH = f'{BUGUN.day} {AYLAR[BUGUN.month - 1]} {BUGUN.year}'
+e = lambda s: html.escape(str(s), quote=True)
+
+T = []
+for f in ('icerik1.py', 'icerik2.py', 'icerik3.py'):
+    T += runpy.run_path(os.path.join(B, f))['TEDAVILER']
+for t in T:
+    p = os.path.join(B, 'sss', t['slug'] + '.py')
+    t['sss'] = runpy.run_path(p)['SSS'] if os.path.exists(p) else []
+GR = []
+for t in T:
+    if t['grup'] not in GR:
+        GR.append(t['grup'])
+TOPLAM = sum(len(t['sss']) for t in T)
+BYSLUG = {t['slug']: t for t in T}
+
+# ---------- blog yazıları: yalnızca tarihi gelmiş olanlar yayımlanır ----------
+TUM_YAZI = []
+_bd = os.path.join(B, 'blog')
+if os.path.isdir(_bd):
+    for f in sorted(os.listdir(_bd)):
+        if f.endswith('.py'):
+            y = runpy.run_path(os.path.join(_bd, f))['YAZI']
+            y['_tarih'] = datetime.date.fromisoformat(y['tarih'])
+            TUM_YAZI.append(y)
+YAYIN = sorted([y for y in TUM_YAZI if y['_tarih'] <= BUGUN], key=lambda y: (y['_tarih'], y['slug']), reverse=True)
+YAYIN_SLUG = {y['slug'] for y in YAYIN}
+BEKLEYEN = {y['slug'] for y in TUM_YAZI} - YAYIN_SLUG
+
+def say(n):
+    return f'{n:,}'.replace(',', '.')
+
+def soru_etiketi(t):
+    return f"{len(t['sss'])} soru" if t['sss'] else 'Hazırlanıyor'
+
+# ---------- simgeler ----------
+CHEV = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+ARA = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8"/></svg>'
+WA = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>'
+IG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>'
+PLAY = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M20 16v16l12-8z" fill="currentColor" stroke="none"/></svg>'
+STRIP_ICONS = {
+    'botoks': '<svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 30c0-12 5-22 13-22s12 9 12 20c0 8-2 13-5 16-3 2-6 3-8 3-6 0-12-6-12-17z"/><path d="M18 17h18M17 21h20M19 25h16" stroke-dasharray="2 3"/><path d="M40 6l6 6M43 9l-8 8"/></svg>',
+    'dolgu': '<svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 27c6-6 12-9 18-5 6-4 12-1 18 5-6 8-12 11-18 11S14 35 8 27z"/><path d="M8 27h36"/><path d="M38 8l-6 10M34 6l8 4"/></svg>',
+    'sivi-yuz-germe': '<svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20 6c-7 4-10 12-10 21 0 10 6 19 16 19s16-9 16-19c0-9-3-17-10-21"/><path d="M16 30l6-8M36 30l-6-8M26 40V30"/><path d="M22 22l-1 3 3-1M30 22l1 3-3-1"/></svg>',
+    'sss': '<svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="26" cy="26" r="19"/><path d="M20.5 21a5.5 5.5 0 1 1 7.6 5.1c-1.4.6-2.1 1.6-2.1 3.1V31"/><circle cx="26" cy="36.5" r="1.2" fill="currentColor"/></svg>',
+}
+
+# ---------- ortak parçalar ----------
+def head(title, desc, path, jsonld=(), ana=False):
+    canon = SITE + '/' + ('' if path == 'index.html' else path)
+    ld = ''.join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>\n' for j in jsonld)
+    pre = '<meta name="google-site-verification" content="j1ewpaDGzOrH53RCQDf-I1G7c3NNeFV4ue6knv6GDRc">\n<meta name="msvalidate.01" content="99A4D23A4A831A587446854AAC1865BB">\n<link rel="preload" as="image" href="img/hero.jpg" media="(min-width:761px)">\n<link rel="preload" as="image" href="img/hero-mobil.jpg" media="(max-width:760px)">\n' if ana else ''
+    return f'''<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="{AD}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{SITE}/img/hero.jpg">
+<meta name="theme-color" content="#0a1020">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+{pre}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+{ld}</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+'''
+
+def nav(aktif=''):
+    gruplar = ''.join(
+        f'<div><h3>{e(g)}</h3><ul>' + ''.join(f'<li><a href="{t["slug"]}.html">{e(t["ad"])}</a></li>' for t in T if t['grup'] == g) + '</ul></div>'
+        for g in GR)
+    n = len(T); k = -(-n // 3)
+    sss_cols = ''.join(
+        '<ul>' + ''.join(f'<li><a href="sik-sorulan-sorular.html#{t["slug"]}">{e(t["ad"])}<small>{soru_etiketi(t)}</small></a></li>' for t in T[i:i + k]) + '</ul>'
+        for i in range(0, n, k))
+    cur = lambda x: ' aria-current="page"' if aktif == x else ''
+    return f'''<header class="hdr">
+ <div class="wrap">
+  <a class="logo" href="index.html"><img src="img/logo-beyaz.png" alt="{AD}, Medikal Estetik" width="420" height="134"></a>
+  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu">Menü</button>
+  <nav class="menu" id="menu" aria-label="Ana menü">
+   <a href="index.html#hakkimda">Hakkımda</a>
+   <div class="dd"><button type="button" aria-expanded="false" aria-controls="p-uyg"{cur('uyg')}>Uygulamalar {CHEV}</button>
+    <div class="panel" id="p-uyg"><div class="cols">{gruplar}</div><a class="all" href="index.html#uygulamalar">Tüm uygulamalara genel bakış</a></div></div>
+   <div class="dd"><button type="button" aria-expanded="false" aria-controls="p-sss"{cur('sss')}>Sık sorulan sorular {CHEV}</button>
+    <div class="panel" id="p-sss"><div class="cols three">{sss_cols}</div><a class="all" href="sik-sorulan-sorular.html">Tüm sorular ve arama</a></div></div>
+   <a href="sozluk.html"{cur('soz')}>Sözlük</a>
+   <a href="index.html#videolar">Videolar</a>
+   <a href="blog.html"{cur('blog')}>Blog</a>
+   <a href="index.html#iletisim">Bana ulaşın</a>
+  </nav>
+ </div>
+</header>
+'''
+
+def foot():
+    one = ['botoks', 'dolgu', 'sivi-yuz-germe', 'genclik-asisi', 'somon-dna', 'mezoterapi', 'lazer']
+    li = ''.join(f'<li><a href="{s}.html">{e(BYSLUG[s]["ad"])}</a></li>' for s in one)
+    return f'''<footer class="foot">
+ <div class="wrap">
+  <div>
+   <img class="flogo" src="img/logo-beyaz.png" alt="{AD}, Medikal Estetik" width="420" height="134" loading="lazy">
+   <p>Bu sitedeki yazı, video ve cevaplar genel bilgilendirme amaçlıdır; tanı, tedavi önerisi ya da bir işleme davet değildir. Kendi durumunuz için yüz yüze muayene olun.</p>
+   <a class="igbtn" data-ig href="https://instagram.com/" target="_blank" rel="noopener">{IG}<span>Instagram'da takip edin</span></a>
+  </div>
+  <div><h3>Uygulamalar</h3><ul>{li}<li><a href="index.html#uygulamalar">Tüm uygulamalar</a></li></ul></div>
+  <div><h3>Bilgi</h3><ul><li><a href="sik-sorulan-sorular.html">Sık sorulan sorular</a></li><li><a href="sozluk.html">Medikal estetik sözlüğü</a></li><li><a href="index.html#hakkimda">Hakkımda</a></li><li><a href="index.html#videolar">Videolar</a></li><li><a href="blog.html">Blog</a></li><li><a href="kvkk.html">KVKK ve çerez politikası</a></li></ul></div>
+  <div><h3>İletişim</h3><ul><li>Ankara</li><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>: <span data-tel></span></li>{f'<li><a href="mailto:{EPOSTA}">{EPOSTA}</a></li>' if EPOSTA else ''}<li><a data-ig href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a data-yt href="https://youtube.com/" target="_blank" rel="noopener">YouTube</a></li><li><a href="index.html#iletisim">Soru ve bilgi formu</a></li></ul></div>
+ </div>
+ <div class="copy">© <span data-yil>{BUGUN.year}</span> {AD}. Tüm hakları saklıdır.<span class="cerez-wrap">, <button type="button" data-cerez>çerez tercihleri</button></span></div>
+</footer>
+<a class="wafloat" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">{WA}</a>
+<div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Çerez tercihi" hidden>
+ <p>Sitenin nasıl kullanıldığını anlamak için, izin verirseniz Google Analytics çerezlerini kullanıyorum. Bu çerezler sağlık bilgisi toplamaz. Ayrıntılar <a href="kvkk.html#cerezler">çerez politikasında</a>.</p>
+ <div class="row"><button class="btn" type="button" data-cerez-karar="kabul">Kabul ediyorum</button><button class="btn line" type="button" data-cerez-karar="red">Reddediyorum</button></div>
+</div>
+<script src="site.js" defer></script>
+</body>
+</html>
+'''
+
+def qitems(sss):
+    return ''.join(
+        f'<details><summary><span class="n">{i}.</span><span class="q">{e(q)}</span></summary><p class="a">{e(a)}</p></details>'
+        for i, (q, a) in enumerate(sss, 1))
+
+def ul(items, cls='list'):
+    return f'<ul class="{cls}">' + ''.join(f'<li>{e(x)}</li>' for x in items) + '</ul>'
+
+def write(name, s):
+    with open(os.path.join(O, name), 'w', encoding='utf-8') as fh:
+        fh.write(s)
+
+# ---------- anasayfa ----------
+VIDEOLAR = [
+    ('Botoks nedir, ne değildir?', 'Etki süresi, beklentiler ve yan etkiler.'),
+    ('Dudak dolgusunda doğal sonuç', 'Hacim, oran ve gerçekçi beklentiler.'),
+    ('Sıvı yüz germe kimler için uygun?', 'Cerrahi ile farkları ve sınırları.'),
+]
+YAZILAR = [
+    ('Botoks', 'Botoks yaptırmadan önce sorulması gereken 7 soru', 'Doz, uygulama noktaları, ürün ve kontrol hakkında bilmeniz gerekenler.'),
+    ('Dolgu', 'Dudak dolgusunda doğal görünümün sırrı: oran', 'Dudak hacmi neden yüzle birlikte planlanmalı?'),
+    ('Sıvı yüz germe', 'Sıvı yüz germe mi, cerrahi mi?', 'Hangi durumda hangisi düşünülür, sınırları nelerdir?'),
+]
+
+def index():
+    cards = ''
+    for g in GR:
+        ts = [t for t in T if t['grup'] == g]
+        cards += f'<div class="grp"><h3>{e(g)}<small>{len(ts)} uygulama</small></h3><div class="cards">'
+        for t in ts:
+            cards += (f'<article class="card"><h4><a href="{t["slug"]}.html">{e(t["ad"])}</a></h4><p>{e(t["ozet"])}</p>'
+                      f'<dl><dt>Etki</dt><dd>{e(t["etki"])}</dd><dt>Süre</dt><dd>{e(t["sure"])}</dd><dt>Yapamaz</dt><dd>{e(t["yapamaz"])}</dd></dl>'
+                      f'<span class="more">Ayrıntılı bilgi ve sorular</span></article>')
+        cards += '</div></div>'
+    chips = ''.join(f'<a href="sik-sorulan-sorular.html#{t["slug"]}">{e(t["ad"])}<small>{soru_etiketi(t)}</small></a>' for t in T)
+    vids = ''.join(f'<article class="vid"><div class="frame"><div>{PLAY}Video yakında</div></div><div class="cap"><h3>{e(a)}</h3><p>{e(b)}</p></div></article>' for a, b in VIDEOLAR)
+    if YAYIN:
+        posts = ''.join(post_kart(y) for y in YAYIN[:3])
+    else:
+        posts = ''.join(f'<article class="post"><span class="tag">{e(k)}</span><h3>{e(a)}</h3><p>{e(b)}</p><span class="d">Yakında</span></article>' for k, a, b in YAZILAR)
+    strip = [('botoks.html', 'botoks', 'Botoks'), ('dolgu.html', 'dolgu', 'Dolgu'), ('sivi-yuz-germe.html', 'sivi-yuz-germe', 'Sıvı yüz germe'), ('sik-sorulan-sorular.html', 'sss', 'Sık sorulan sorular')]
+    strip_html = ''.join(f'<li><a href="{h}">{STRIP_ICONS[i]}<span>{e(n)}</span></a></li>' for h, i, n in strip)
+    konu = ''.join(f'<option>{e(t["ad"])} hakkında bilgi</option>' for t in T)
+    ld = [{
+        "@context": "https://schema.org", "@type": "Physician", "name": AD, "url": SITE + '/',
+        "image": SITE + '/img/doktor.jpg', "logo": SITE + '/img/logo.png', "medicalSpecialty": "Aile hekimliği",
+        "description": "Ankara'da aile hekimliği uzmanı ve medikal estetik sertifikalı hekim. Botoks, dolgu, sıvı yüz germe ve diğer uygulamalar hakkında tarafsız bilgilendirme.",
+        "address": {"@type": "PostalAddress", "addressLocality": "Ankara", "addressCountry": "TR"},
+        **({"email": EPOSTA} if EPOSTA else {}), "areaServed": "Ankara"}]
+    s = head(f'{AD} | Medikal Estetik Bilgilendirme, Ankara',
+             'Botoks, dolgu, sıvı yüz germe, somon DNA, gençlik aşısı ve diğer medikal estetik uygulamalar hakkında Ankara\'dan bir aile hekiminin tarafsız bilgilendirme sayfası. Fiyat ve kampanya yok, yalnızca bilgi.',
+             'index.html', ld, ana=True)
+    s += nav('ana')
+    s += f'''<main id="icerik">
+<section class="hero" aria-labelledby="h1">
+ <picture><source media="(max-width:760px)" srcset="img/hero-mobil.jpg"><img src="img/hero.jpg" alt="{AD}" width="1672" height="941" fetchpriority="high"></picture>
+ <div class="wrap"><div class="txt">
+  <p class="who">{AD}</p>
+  <h1 id="h1">Medikal estetikte doğru bilgi, gerçekçi beklenti</h1>
+  <p>Aile hekimliği uzmanı ve medikal estetik sertifikalı bir hekim olarak botoks, dolgu, sıvı yüz germe ve diğer uygulamaların ne yaptığını, nerede yetersiz kaldığını ve hangi riskleri taşıdığını sade bir dille anlatıyorum.</p>
+  <p>Amacım sizi bir işleme yönlendirmek değil; karar verirken elinizde doğru bilgi olmasını sağlamak.</p>
+  <div class="acts"><a class="btn gold" href="#uygulamalar">Uygulamaları inceleyin</a><a class="btn ghost" href="sik-sorulan-sorular.html">Sık sorulan sorular</a></div>
+  <ul><li>{len(T)} uygulama hakkında ayrıntılı bilgi</li><li>{say(TOPLAM)} soru ve cevap</li><li>Fiyat ve kampanya yok</li></ul>
+ </div></div>
+</section>
+
+<nav class="strip" aria-label="Öne çıkan konular"><ul>{strip_html}</ul></nav>
+
+<section class="about band" id="hakkimda" aria-labelledby="h-about">
+ <div class="wrap grid">
+  <div class="portrait"><img src="img/doktor.jpg" alt="{AD}" width="900" height="1125" loading="lazy"></div>
+  <div>
+   <h2 id="h-about">{AD}</h2>
+   <p class="role">{ROL}, Ankara</p>
+   <p>Aile hekimliği uzmanı olarak her gün farklı yaşlardan ve farklı ihtiyaçlardan insanla karşılaşıyorum. Medikal estetik eğitimimi tamamlayıp bu alandaki sertifikamı aldıktan sonra, muayenede en sık duyduğum cümlenin "internette her yerde başka bir şey yazıyor" olduğunu fark ettim.</p>
+   <p>Bu sayfayı, botoks, dolgu, sıvı yüz germe ve diğer uygulamalar hakkında merak ettiklerinizi açık ve tarafsız bir dille anlatmak için hazırladım. Her uygulamanın artılarını olduğu kadar eksilerini, sınırlarını ve risklerini de aynı açıklıkla yazıyorum.</p>
+   <blockquote>Her yüz farklıdır. Doğru karar, gerçekçi bir beklenti ve doğru bilgiyle başlar.</blockquote>
+   <ul class="creds">
+    <li><b>Uzmanlık</b>Aile hekimliği</li>
+    <li><b>Sertifika</b>Medikal estetik</li>
+    <li><b>Şehir</b>Ankara</li>
+    <li><b>Yaklaşım</b>Tarafsız bilgilendirme</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band ivory" id="uygulamalar" aria-labelledby="h-apps">
+ <div class="wrap">
+  <h2 class="sec-title" id="h-apps">Medikal estetik uygulamaları</h2>
+  <p class="sec-lead">Her uygulamanın ne yaptığını ve neyi yapamadığını bilmek, gerçekçi bir beklentiyle karar vermenin ilk adımı. Bir uygulamaya tıklayarak ayrıntılı bilgiye ve sık sorulan sorularına ulaşabilirsiniz. Süreler genel aralıklardır; kişiye ve ürüne göre değişir.</p>
+  {cards}
+ </div>
+</section>
+
+<section class="band" id="videolar" aria-labelledby="h-vid">
+ <div class="wrap">
+  <h2 class="sec-title" id="h-vid">Videolar</h2>
+  <p class="sec-lead">Uygulamaları ve en çok sorulan soruları kısa videolarla anlatıyorum.</p>
+  <div class="vids">{vids}</div>
+ </div>
+</section>
+
+<section class="band ivory faqband" aria-labelledby="h-faq">
+ <div class="wrap grid">
+  <div>
+   <h2 class="sec-title" id="h-faq">Sık sorulan sorular</h2>
+   <p class="big">{say(TOPLAM)}</p>
+   <p>soru ve cevap, {len(T)} uygulama için ayrı ayrı. İstediğiniz uygulamayı seçin ya da tüm sorularda arama yapın.</p>
+   <a class="btn" href="sik-sorulan-sorular.html">Tüm sorular ve arama</a>
+  </div>
+  <div class="chips">{chips}</div>
+ </div>
+</section>
+
+<section class="band" id="blog" aria-labelledby="h-blog">
+ <div class="wrap">
+  <h2 class="sec-title" id="h-blog">Güncel yazılar</h2>
+  <p class="sec-lead">Her yazıda işlemin artılarını, eksilerini, risklerini ve kimler için uygun olmadığını aynı açıklıkla anlatıyorum.</p>
+  <div class="posts">{posts}</div>
+  {'<p style="margin-top:28px"><a class="btn line" href="blog.html">Tüm yazılar</a></p>' if YAYIN else ''}
+ </div>
+</section>
+
+<section class="band ivory contact" id="iletisim" aria-labelledby="h-contact">
+ <div class="wrap grid">
+  <div>
+   <h2 class="sec-title" id="h-contact">Bana ulaşın</h2>
+   <p class="sec-lead">Bir uygulama hakkında daha ayrıntılı bilgi almak istiyorsanız ya da yaptırdığınız bir işlemden sonra yaşadığınız bir sorun varsa formu doldurarak bana yazabilirsiniz. Mesajınızı okuyup size dönüş yapacağım.</p>
+   <div class="wabox">
+    <h3>WhatsApp'tan sorun</h3>
+    <p>Acil olarak sormak istediğiniz ya da kafanıza takılan bir şey olursa WhatsApp'tan bana yazabilirsiniz. Memnuniyetle yardımcı olurum.</p>
+    <a class="wabtn" data-wa href="#" target="_blank" rel="noopener">{WA}WhatsApp'tan yaz</a>
+    <p class="urgent"><b>Acil durumda:</b> nefes darlığı, yutma güçlüğü, uygulama bölgesinde şiddetli ağrı, ciltte solukluk ya da morarma veya görme bozukluğu olursa mesaj beklemeden 112'yi arayın ya da en yakın acil servise başvurun.</p>
+   </div>
+  </div>
+  <form class="form" id="form" novalidate>
+   <h3>Soru ve bilgi formu</h3>
+   <div class="f"><label for="f-ad">Adınız soyadınız</label><input id="f-ad" name="ad" autocomplete="name" required></div>
+   <div class="f"><label for="f-tel">Telefon ya da e-posta</label><input id="f-tel" name="iletisim" autocomplete="tel" required></div>
+   <div class="f full"><label for="f-konu">Konu</label>
+    <select id="f-konu" name="konu" required><option value="">Seçin</option>{konu}<option>Yaptırdığım bir işlemden sonra yaşadığım sorun</option><option>Diğer</option></select></div>
+   <div class="f full"><label for="f-mesaj">Mesajınız</label><textarea id="f-mesaj" name="mesaj" required placeholder="Sorunuzu ya da yaşadığınız durumu kısaca anlatın"></textarea></div>
+   <label class="chk"><input type="checkbox" id="f-kvkk" name="acik_riza" required><span>Paylaştığım sağlık bilgileri dahil kişisel verilerimin, sorumun yanıtlanması amacıyla işlenmesine ve bu amaçla form hizmeti sağlayıcısına aktarılmasına <a href="kvkk.html">aydınlatma metnini</a> okuyarak açık rıza veriyorum.</span></label>
+   <p class="msg" id="fmsg" role="status"></p>
+   <button class="btn" type="submit">Gönder</button>
+  </form>
+ </div>
+</section>
+</main>
+'''
+    s += foot()
+    write('index.html', s)
+
+# ---------- uygulama sayfaları ----------
+def trlow(x):
+    return ('i' if x[0]=='İ' else 'ı' if x[0]=='I' else x[0].lower()) + x[1:]
+
+def treatment(t):
+    slug, ad = t['slug'], t['ad']
+    adl = trlow(ad)
+    url = f'{SITE}/{slug}.html'
+    benzer = [x for x in T if x['grup'] == t['grup'] and x['slug'] != slug]
+    benzer_html = ''.join(f'<li><a href="{x["slug"]}.html">{e(x["ad"])}</a></li>' for x in benzer)
+    n = len(t['sss'])
+    if n:
+        faq = (f'<div class="search">{ARA}<input type="search" id="faq-ara" placeholder="Sorularda arayın, örneğin: ne kadar kalıcı" aria-label="{e(ad)} sorularında arayın"></div>'
+               f'<div class="qlist" id="faq-list">{qitems(t["sss"])}<p class="empty" hidden>Aramanızla eşleşen soru bulunamadı. Farklı bir kelime deneyin ya da sorunuzu <a href="index.html#iletisim">formdan</a> veya WhatsApp\'tan iletin.</p></div>')
+    else:
+        faq = f'<div class="qlist"><p class="empty">{e(ad)} hakkındaki sorular hazırlanıyor. Merak ettiğiniz bir şey varsa <a href="index.html#iletisim">formdan</a> ya da WhatsApp\'tan sorabilirsiniz.</p></div>'
+    ld = [
+        {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": t['baslik'], "description": t['aciklama'], "url": url, "inLanguage": "tr",
+         "lastReviewed": BUGUN.isoformat(), "about": {"@type": "MedicalProcedure", "name": ad},
+         "author": {"@type": "Physician", "name": AD, "url": SITE + '/'}, "reviewedBy": {"@type": "Physician", "name": AD}},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Anasayfa", "item": SITE + '/'},
+            {"@type": "ListItem", "position": 2, "name": "Uygulamalar", "item": SITE + '/#uygulamalar'},
+            {"@type": "ListItem", "position": 3, "name": ad, "item": url}]},
+    ]
+    if n:
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t['sss']]})
+    s = head(t['baslik'], t['aciklama'], f'{slug}.html', ld)
+    s += nav('uyg')
+    s += f'''<main id="icerik">
+<section class="phero">
+ <div class="wrap">
+  <ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li><a href="index.html#uygulamalar">Uygulamalar</a></li><li aria-current="page">{e(ad)}</li></ol>
+  <h1>Ankara'da {e(adl)}</h1>
+  <p class="lead">{e(t['ozet'])} Bu sayfada {e(adl)} hakkında Ankara'dan bir hekim olarak bilmeniz gerekenleri tarafsız bir dille anlatıyorum.</p>
+  <dl class="facts"><div><dt>Etkisi ne zaman görülür?</dt><dd>{e(t['etki'])}</dd></div><div><dt>Ne kadar sürer?</dt><dd>{e(t['sure'])}</dd></div><div><dt>Neyi yapamaz?</dt><dd>{e(t['yapamaz'])}</dd></div></dl>
+  <p class="meta">Yazan ve gözden geçiren {AD}. Son güncelleme {TARIH}.</p>
+ </div>
+</section>
+<div class="wrap page">
+ <article class="art">
+  <h2 id="nedir">{e(ad)} nedir?</h2>
+  <p>{e(t['nedir'])}</p>
+  <h2 id="nasil">Nasıl uygulanır?</h2>
+  <p>{e(t['nasil'])}</p>
+  <h2 id="kimler">Kimler için uygun olabilir?</h2>
+  {ul(t['kimler'])}
+  <h2 id="uygun-degil">Kimler için uygun değildir?</h2>
+  {ul(t['uygun_degil'])}
+  <h2 id="arti-eksi">Artıları ve eksileri</h2>
+  <div class="pc"><div class="plus"><h3>Artıları</h3>{ul(t['artilar'], '')}</div><div class="minus"><h3>Eksileri</h3>{ul(t['eksiler'], '')}</div></div>
+  <h2 id="yan-etkiler">Olası yan etkiler</h2>
+  {ul(t['yan_etkiler'])}
+  <div class="warnbox"><p><b>Acil durumda:</b> uygulamadan sonra nefes darlığı, yutma güçlüğü, hızla yayılan şişlik, şiddetli ağrı, ciltte solukluk ya da morarma veya görme bozukluğu olursa beklemeden 112'yi arayın ya da en yakın acil servise başvurun.</p></div>
+  <h2 id="sonrasi">Uygulama sonrası nelere dikkat edilmeli?</h2>
+  {ul(t['sonrasi'])}
+  <h2 id="ankara">Ankara'da {e(adl)} yaptırmayı düşünüyorsanız</h2>
+  <p>Ankara'da {e(adl)} için karar vermeden önce yalnızca fiyata ya da sosyal medyadaki görsellere bakmak yerine, uygulamanın kim tarafından, nerede ve hangi ürünle yapılacağını sormanız önemlidir.</p>
+  {ul(['Uygulamanın Sağlık Bakanlığı ruhsatlı bir sağlık kuruluşunda ve yetkili bir hekim tarafından yapıldığından emin olun', 'Kullanılacak ürünün adını ve Türkiye\'de onaylı olup olmadığını sorun', 'Muayenede beklentinizi, sağlık geçmişinizi ve kullandığınız ilaçları konuşun', 'Olası yan etkiler ve bir sorun olursa kime, nasıl ulaşacağınız hakkında bilgi alın', 'Kontrol randevusunun planlanıp planlanmadığını sorun'])}
+  <div class="infobox"><p>Bu sayfa genel bilgilendirme amaçlıdır; muayene ve kişisel değerlendirmenin yerini tutmaz. Süreler ve etkiler kişiye, kullanılan ürüne ve uygulama tekniğine göre değişir.</p></div>
+  <div class="author"><img src="img/doktor-kucuk.jpg" alt="" width="58" height="58" loading="lazy"><p><b>{AD}</b>{ROL}</p></div>
+  <section class="faq" id="sss" aria-labelledby="h-sss">
+   <div class="faqhead"><h2 id="h-sss">{e(ad)} hakkında sık sorulan sorular</h2><span class="cnt" id="faq-cnt">{soru_etiketi(t)}</span></div>
+   {faq}
+  </section>
+ </article>
+ <aside class="side" aria-label="Sayfa yan menüsü">
+  <div class="box"><h3>Bu sayfada</h3><ol><li><a href="#nedir">Nedir?</a></li><li><a href="#nasil">Nasıl uygulanır?</a></li><li><a href="#kimler">Kimler için uygun?</a></li><li><a href="#uygun-degil">Kimler için uygun değil?</a></li><li><a href="#arti-eksi">Artıları ve eksileri</a></li><li><a href="#yan-etkiler">Olası yan etkiler</a></li><li><a href="#sonrasi">Uygulama sonrası</a></li><li><a href="#ankara">Ankara'da {e(adl)}</a></li><li><a href="#sss">Sık sorulan sorular</a></li></ol></div>
+  {f'<div class="box"><h3>{e(t["grup"])}</h3><ul>{benzer_html}</ul></div>' if benzer else ''}
+  {konu_yazilari(slug)}
+  <div class="box soft"><h3>Aklınıza takılan bir şey mi var?</h3><p>Bu uygulamayla ilgili sorunuzu WhatsApp'tan ya da formdan iletebilirsiniz.</p><a class="wabtn" data-wa href="#" target="_blank" rel="noopener">{WA}WhatsApp'tan yaz</a></div>
+ </aside>
+</div>
+</main>
+'''
+    s += foot()
+    write(f'{slug}.html', s)
+
+# ---------- SSS sayfası ----------
+def sss_page():
+    tabs = ''
+    for g in GR:
+        tabs += f'<h3>{e(g)}</h3>' + ''.join(
+            f'<button type="button" id="tab-{t["slug"]}" data-slug="{t["slug"]}" aria-controls="p-{t["slug"]}" aria-current="false">{e(t["ad"])}<small>{soru_etiketi(t)}</small></button>'
+            for t in T if t['grup'] == g)
+    opts = ''.join(f'<optgroup label="{e(g)}">' + ''.join(f'<option value="{t["slug"]}">{e(t["ad"])} ({soru_etiketi(t)})</option>' for t in T if t['grup'] == g) + '</optgroup>' for g in GR)
+    panels = ''
+    for t in T:
+        body = f'<div class="qlist">{qitems(t["sss"])}</div>' if t['sss'] else f'<div class="qlist"><p class="empty">{e(t["ad"])} hakkındaki sorular hazırlanıyor.</p></div>'
+        panels += (f'<section class="tpanel" id="p-{t["slug"]}" data-slug="{t["slug"]}" aria-labelledby="h-{t["slug"]}">'
+                   f'<h2 id="h-{t["slug"]}">{e(t["ad"])}</h2><p class="sub">{e(t["ozet"])} <a href="{t["slug"]}.html">{e(t["ad"])} sayfasını okuyun</a></p>{body}</section>')
+    s = head('Sık Sorulan Sorular: Botoks, Dolgu, Sıvı Yüz Germe ve Diğer Uygulamalar | ' + AD,
+             f'Medikal estetik uygulamaları hakkında {say(TOPLAM)} soru ve cevap: botoks, dolgu, sıvı yüz germe, somon DNA, gençlik aşısı, mezoterapi, lazer ve daha fazlası. Uygulamaya göre seçin ya da arayın.',
+             'sik-sorulan-sorular.html')
+    s += nav('sss')
+    s += f'''<main id="icerik">
+<section class="phero">
+ <div class="wrap">
+  <ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">Sık sorulan sorular</li></ol>
+  <h1>Sık sorulan sorular</h1>
+  <p class="lead">{len(T)} uygulama hakkında {say(TOPLAM)} soru ve cevap. Bir uygulama seçin ya da aşağıdaki kutuya yazarak tüm sorularda arayın.</p>
+  <div class="search" style="max-width:720px;margin:26px 0 0">{ARA}<input type="search" id="ara" placeholder="Tüm sorularda arayın, örneğin: hamilelikte yapılır mı" aria-label="Tüm sorularda arayın"></div>
+ </div>
+</section>
+<div class="wrap faqpage">
+ <nav class="tabs" id="tabs" aria-label="Uygulamalar">{tabs}</nav>
+ <div class="tsel"><label for="tsec">Uygulama seçin</label><select id="tsec">{opts}</select></div>
+ <div id="paneller">
+  <p class="results" id="sonuc" hidden></p>
+  {panels}
+  <p class="empty" id="bos" hidden>Aramanızla eşleşen soru bulunamadı. Farklı bir kelime deneyin ya da sorunuzu <a href="index.html#iletisim">formdan</a> veya WhatsApp'tan iletin.</p>
+ </div>
+</div>
+</main>
+'''
+    s += foot()
+    write('sik-sorulan-sorular.html', s)
+
+# ---------- KVKK ve çerez politikası ----------
+def kvkk():
+    s = head('KVKK Aydınlatma Metni ve Çerez Politikası | ' + AD, 'Kişisel verilerin korunması hakkında aydınlatma metni ve çerez politikası.', 'kvkk.html')
+    s += nav()
+    s += f'''<main id="icerik">
+<section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">KVKK ve çerez politikası</li></ol><h1>KVKK aydınlatma metni ve çerez politikası</h1><p class="meta">Son güncelleme {TARIH}.</p></div></section>
+<div class="wrap page"><article class="art">
+<h2 id="sorumlu">Veri sorumlusu</h2>
+<p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu {AD}'dır (Ankara). Başvurularınız için {f'e-posta: <a href="mailto:{EPOSTA}">{EPOSTA}</a>' if EPOSTA else '<a href="index.html#iletisim">iletişim formunu</a> kullanabilirsiniz'}.</p>
+<h2 id="veriler">Hangi verileri işliyorum?</h2>
+<ul class="list"><li>Soru ve bilgi formunu doldurursanız: adınız soyadınız, telefon numaranız ya da e-posta adresiniz, seçtiğiniz konu ve mesajınız. Mesajınız sağlık bilgisi içerebilir.</li><li>WhatsApp'tan yazarsanız: telefon numaranız ve yazışma içeriği. Bu yazışmalar WhatsApp'ın kendi gizlilik koşullarına da tabidir.</li><li>Onay verirseniz: siteyi nasıl kullandığınıza dair istatistiksel bilgiler (Google Analytics).</li></ul>
+<h2 id="amac">Hangi amaçla ve hangi hukuki sebeple?</h2>
+<p>Form ve WhatsApp ile ilettiğiniz bilgiler yalnızca sorunuzu yanıtlamak ve size dönüş yapmak amacıyla işlenir. Sağlık bilgileri özel nitelikli kişisel veri olduğundan, bu bilgiler KVKK'nın 6. maddesi uyarınca açık rızanıza dayanılarak işlenir. Analiz çerezleri de yalnızca açık rızanızla kullanılır.</p>
+<h2 id="aktarim">Verileriniz kimlere aktarılır?</h2>
+<p>Verileriniz satılmaz ve tanıtım amacıyla kullanılmaz. Form mesajlarının iletilmesi için kullanılan form hizmeti sağlayıcısı ve onay vermeniz halinde Google Analytics, sunucuları yurt dışında bulunan hizmetlerdir; bu aktarım açık rızanıza dayanır. Kanunen yetkili kurumların talebi halinde ilgili mevzuat çerçevesinde paylaşım yapılabilir.</p>
+<h2 id="sure">Ne kadar süre saklanır?</h2>
+<p>Verileriniz, işlenme amacının gerektirdiği süre boyunca saklanır; bu süre sona erdiğinde silinir, yok edilir ya da anonim hale getirilir.</p>
+<h2 id="haklar">Haklarınız</h2>
+<p>KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, şartları oluştuğunda silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme haklarına sahipsiniz. Açık rızanızı dilediğiniz zaman geri alabilirsiniz. Başvurularınızı {f'<a href="mailto:{EPOSTA}">{EPOSTA}</a> adresine' if EPOSTA else '<a href="index.html#iletisim">iletişim formu</a> aracılığıyla'} iletebilirsiniz.</p>
+<h2 id="cerezler">Çerez politikası</h2>
+<p>Bu site, tercihinizi hatırlamak için tarayıcınızda küçük bir kayıt tutar. Onay vermeniz halinde, sitenin nasıl kullanıldığını anlamak için Google Analytics çerezleri kullanılır; bu çerezler sağlık bilgisi toplamaz, reklam ve kişiselleştirme amacıyla kullanılmaz. Onay vermezseniz analiz çerezleri hiç yüklenmez. Tercihinizi sayfanın en altındaki "çerez tercihleri" bağlantısından istediğiniz zaman değiştirebilirsiniz.</p>
+</article><aside class="side"><div class="box soft"><h3>Sorunuz mu var?</h3><p>Kişisel verilerinizle ilgili her türlü soru için e-posta ile yazabilirsiniz.</p><a class="btn" href="{f'mailto:{EPOSTA}' if EPOSTA else 'index.html#iletisim'}">{'E-posta gönder' if EPOSTA else 'Formdan yazın'}</a></div></aside></div>
+</main>
+'''
+    s += foot()
+    write('kvkk.html', s)
+
+def notfound():
+    s = head('Sayfa bulunamadı | ' + AD, 'Aradığınız sayfa bulunamadı.', '404.html')
+    s += nav()
+    s += '''<main id="icerik"><section class="phero"><div class="wrap"><h1>Aradığınız sayfa bulunamadı</h1><p class="lead">Adres değişmiş ya da yanlış yazılmış olabilir. Anasayfaya dönebilir ya da sık sorulan sorularda arama yapabilirsiniz.</p><p style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="index.html">Anasayfa</a><a class="btn line" href="sik-sorulan-sorular.html">Sık sorulan sorular</a></p></div></section></main>
+'''
+    s += foot()
+    write('404.html', s)
+
+def sitemap():
+    urls = [SITE + '/', SITE + '/sik-sorulan-sorular.html', SITE + '/sozluk.html'] + [f'{SITE}/{t["slug"]}.html' for t in T] + [SITE + '/kvkk.html']
+    if YAYIN:
+        urls += [SITE + '/blog.html'] + [f'{SITE}/{y["slug"]}.html' for y in YAYIN]
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+        f'  <url><loc>{u}</loc><lastmod>{BUGUN.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n'
+    write('sitemap.xml', xml)
+    write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+
+HARFLER = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ'
+def trup(c):
+    return {'i': 'İ', 'ı': 'I'}.get(c, c.upper())
+def trkey(w):
+    return [HARFLER.index(trup(c)) if trup(c) in HARFLER else 100 + ord(c) for c in w]
+def tslug(w):
+    tr = str.maketrans('çğıöşüÇĞİÖŞÜ', 'cgiosuCGIOSU')
+    import re
+    return re.sub('[^a-z0-9]+', '-', w.translate(tr).lower()).strip('-')
+
+def sozluk():
+    terms = sorted(runpy.run_path(os.path.join(B, 'sozluk.py'))['TERIMLER'], key=lambda x: trkey(x[0]))
+    groups = {}
+    for t in terms:
+        groups.setdefault(trup(t[0][0]), []).append(t)
+    letters = ''.join((f'<a href="#harf-{tslug(h) or "x"}">{h}</a>' if h in groups else f'<span>{h}</span>') for h in HARFLER)
+    body = ''
+    for h in HARFLER:
+        if h not in groups: continue
+        items = ''
+        for term, defn, rel in groups[h]:
+            link = f' <a class="rel" href="{rel}.html">{e(BYSLUG[rel]["ad"])} sayfası</a>' if rel in BYSLUG else ''
+            items += f'<div class="term" id="{tslug(term)}"><dt>{e(term)}</dt><dd>{e(defn)}{link}</dd></div>'
+        body += f'<section class="harf" id="harf-{tslug(h) or "x"}"><h2>{h}</h2><dl>{items}</dl></section>'
+    ld = [{"@context": "https://schema.org", "@type": "DefinedTermSet", "name": "Medikal estetik sözlüğü", "url": SITE + '/sozluk.html', "inLanguage": "tr",
+           "hasDefinedTerm": [{"@type": "DefinedTerm", "name": t, "description": d, "url": f"{SITE}/sozluk.html#{tslug(t)}"} for t, d, r in terms]}]
+    s = head(f'Medikal Estetik Sözlüğü: {len(terms)} Terim ve Anlamı | ' + AD,
+             f'Botoks, dolgu, hyaluronik asit, biyostimülatör, PRP, lazer, peeling ve daha fazlası: medikal estetikte geçen {len(terms)} terimin sade Türkçe açıklaması.',
+             'sozluk.html', ld)
+    s += nav('soz')
+    s += f'''<main id="icerik">
+<section class="phero">
+ <div class="wrap">
+  <ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">Sözlük</li></ol>
+  <h1>Medikal estetik sözlüğü</h1>
+  <p class="lead">Muayenede, broşürlerde ve internette karşınıza çıkan {len(terms)} terimin sade bir dille açıklaması. Harfe tıklayın ya da aradığınız terimi yazın.</p>
+  <div class="search" style="max-width:720px;margin:26px 0 0">{ARA}<input type="search" id="sozluk-ara" placeholder="Terim arayın, örneğin: hyaluronik asit" aria-label="Sözlükte arayın"></div>
+  <nav class="letters" aria-label="Harfler">{letters}</nav>
+ </div>
+</section>
+<div class="wrap glossary">
+ <p class="results" id="soz-sonuc" hidden></p>
+ {body}
+ <p class="empty" id="soz-bos" hidden>Aradığınız terim sözlükte yok. Sorunuzu <a href="index.html#iletisim">formdan</a> ya da WhatsApp'tan iletebilirsiniz; sözlüğe eklerim.</p>
+</div>
+</main>
+'''
+    s += foot()
+    write('sozluk.html', s)
+    return len(terms)
+
+# ---------- blog ----------
+import re as _re, shutil as _sh
+
+def tarih_tr(d):
+    return f'{d.day} {AYLAR[d.month - 1]} {d.year}'
+
+def post_kart(y):
+    return (f'<article class="post"><span class="tag">{e(y["konu"])}</span><h3><a href="{y["slug"]}.html">{e(y["baslik"])}</a></h3>'
+            f'<p>{e(y["ozet"])}</p><span class="d"><time datetime="{y["tarih"]}">{tarih_tr(y["_tarih"])}</time></span></article>')
+
+def konu_yazilari(slug):
+    ys = [y for y in YAYIN if slug in y.get('ilgili', [])][:5]
+    if not ys:
+        return ''
+    return '<div class="box"><h3>Bu konudaki yazılar</h3><ul>' + ''.join(f'<li><a href="{y["slug"]}.html">{e(y["baslik"])}</a></li>' for y in ys) + '</ul></div>'
+
+def link_temizle(h):
+    """Henüz yayımlanmamış bir yazıya giden bağlantıyı düz metne çevirir (404 olmasın)."""
+    def r(m):
+        hedef = m.group(1).split('#')[0][:-5]
+        return m.group(3) if hedef in BEKLEYEN else m.group(0)
+    h = _re.sub(r'<a href="([a-z0-9-]+\.html(?:#[^"]*)?)"([^>]*)>(.*?)</a>', r, h, flags=_re.S)
+    # dış bağlantılar yeni sekmede ve güvenli açılsın
+    h = _re.sub(r'<a href="(https?://[^"]+)"(?![^>]*target=)', r'<a href="\1" target="_blank" rel="noopener"', h)
+    return h
+
+def blog_post(y):
+    slug = y['slug']; url = f'{SITE}/{slug}.html'
+    bol = ''
+    toc = ''
+    for i, b in enumerate(y['bolumler'], 1):
+        bid = f'b{i}'
+        bol += f'<h2 id="{bid}">{e(b["h2"])}</h2>\n{link_temizle(b["html"])}\n'
+        toc += f'<li><a href="#{bid}">{e(b["h2"])}</a></li>'
+    sss = y.get('sss', [])
+    if sss:
+        toc += '<li><a href="#sss">Sık sorulan sorular</a></li>'
+    toc += '<li><a href="#kaynaklar">Kaynaklar</a></li>'
+    kay = ''.join(f'<li><a href="{e(k["url"])}" target="_blank" rel="noopener">{e(k["ad"])}</a></li>' for k in y.get('kaynaklar', []))
+    ilg = [BYSLUG[s] for s in y.get('ilgili', []) if s in BYSLUG]
+    tags = ''.join(f'<a href="{t["slug"]}.html">{e(t["ad"])}</a>' for t in ilg)
+    diger = [x for x in YAYIN if x['slug'] != slug and (set(x.get('ilgili', [])) & set(y.get('ilgili', [])) or x['konu'] == y['konu'])][:4]
+    if len(diger) < 3:
+        diger += [x for x in YAYIN if x['slug'] != slug and x not in diger][:3 - len(diger)]
+    diger_html = ''.join(f'<li><a href="{x["slug"]}.html">{e(x["baslik"])}</a></li>' for x in diger)
+    ld = [
+        {"@context": "https://schema.org", "@type": "BlogPosting", "headline": y['baslik'], "description": y['aciklama'], "url": url,
+         "mainEntityOfPage": url, "inLanguage": "tr", "datePublished": y['tarih'], "dateModified": y['tarih'],
+         "image": SITE + '/img/hero.jpg', "about": [{"@type": "MedicalProcedure", "name": t['ad']} for t in ilg],
+         "author": {"@type": "Physician", "name": AD, "url": SITE + '/'},
+         "publisher": {"@type": "Organization", "name": AD, "logo": {"@type": "ImageObject", "url": SITE + '/img/logo.png'}},
+         "citation": [k['url'] for k in y.get('kaynaklar', [])]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Anasayfa", "item": SITE + '/'},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + '/blog.html'},
+            {"@type": "ListItem", "position": 3, "name": y['baslik'], "item": url}]},
+    ]
+    if sss:
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _re.sub('<[^>]+>', '', a)}} for q, a in sss]})
+    sss_html = ''
+    if sss:
+        sss_html = ('<section class="faq" id="sss" aria-labelledby="h-sss"><div class="faqhead"><h2 id="h-sss">Sık sorulan sorular</h2></div><div class="qlist">'
+                    + ''.join(f'<details><summary><span class="n">{i}.</span><span class="q">{e(q)}</span></summary><p class="a">{link_temizle(a) if "<" in a else e(a)}</p></details>' for i, (q, a) in enumerate(sss, 1))
+                    + '</div></section>')
+    s = head(y['baslik'], y['aciklama'], f'{slug}.html', ld)
+    s += nav('blog')
+    s += f'''<main id="icerik">
+<section class="phero">
+ <div class="wrap">
+  <ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li><a href="blog.html">Blog</a></li><li aria-current="page">{e(y['konu'])}</li></ol>
+  <h1>{e(y['baslik'])}</h1>
+  <p class="lead">{e(y['ozet'])}</p>
+  <p class="meta">Yazan {AD}. Yayın tarihi <time datetime="{y['tarih']}">{tarih_tr(y['_tarih'])}</time>.</p>
+ </div>
+</section>
+<div class="wrap page">
+ <article class="art">
+  {bol}
+  {f'<p class="tags">İlgili uygulama sayfaları: {tags}</p>' if tags else ''}
+  {sss_html}
+  <section class="kaynak" id="kaynaklar" aria-labelledby="h-kay"><h2 id="h-kay">Kaynaklar</h2><ol>{kay}</ol></section>
+  <div class="infobox"><p>Ben {AD}; aile hekimliği uzmanı ve medikal estetik sertifikalı bir hekimim. Bu yazı yalnızca genel bilgilendirme amacıyla hazırlanmıştır; tanı, tedavi önerisi ya da bir uygulamaya davet değildir ve muayenenin yerini tutmaz. Kendi durumunuz için mutlaka yüz yüze bir hekim değerlendirmesi alın. Acil bir belirti yaşıyorsanız 112'yi arayın ya da en yakın acil servise başvurun.</p></div>
+  <div class="author"><img src="img/doktor-kucuk.jpg" alt="" width="58" height="58" loading="lazy"><p><b>{AD}</b>{ROL}, Ankara</p></div>
+ </article>
+ <aside class="side" aria-label="Yazı yan menüsü">
+  <div class="box"><h3>Bu yazıda</h3><ol>{toc}</ol></div>
+  {f'<div class="box"><h3>Diğer yazılar</h3><ul>{diger_html}</ul></div>' if diger else ''}
+  <div class="box soft"><h3>Aklınıza takılan bir şey mi var?</h3><p>Bu konudaki sorunuzu WhatsApp'tan ya da <a href="index.html#iletisim">formdan</a> iletebilirsiniz.</p><a class="wabtn" data-wa href="#" target="_blank" rel="noopener">{WA}WhatsApp'tan yaz</a></div>
+ </aside>
+</div>
+</main>
+'''
+    s += foot()
+    write(f'{slug}.html', s)
+
+def blog_index():
+    ld = [{"@context": "https://schema.org", "@type": "Blog", "name": f'{AD} blog', "url": SITE + '/blog.html', "inLanguage": "tr",
+           "author": {"@type": "Physician", "name": AD},
+           "blogPost": [{"@type": "BlogPosting", "headline": y['baslik'], "url": f'{SITE}/{y["slug"]}.html', "datePublished": y['tarih']} for y in YAYIN]}]
+    s = head(f'Blog: Ankara medikal estetik yazıları | {AD}', 'Ankara\'da botoks, dolgu, sıvı yüz germe, eksozom ve somon DNA hakkında kaynaklı, tarafsız bilgilendirme yazıları. Artılar, eksiler ve riskler.', 'blog.html', ld)
+    s += nav('blog')
+    kart = ''.join(post_kart(y) for y in YAYIN) or '<p>Yazılar çok yakında burada olacak.</p>'
+    s += f'''<main id="icerik">
+<section class="phero"><div class="wrap">
+ <ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">Blog</li></ol>
+ <h1>Blog</h1>
+ <p class="lead">Medikal estetik uygulamaları hakkında, bilimsel kaynaklara dayanan bilgilendirme yazıları. Her yazıda artıları, eksileri ve riskleri aynı açıklıkla anlatıyorum.</p>
+</div></section>
+<div class="wrap" style="padding-block:clamp(36px,5vw,64px)"><div class="posts bloglist">{kart}</div></div>
+</main>
+'''
+    s += foot()
+    write('blog.html', s)
+
+def statik_kopyala():
+    if not STATIK or os.path.abspath(STATIK) == os.path.abspath(O):
+        return
+    for f in ('site.css', 'site.js', 'CNAME', 'favicon.ico'):
+        p = os.path.join(STATIK, f)
+        if os.path.exists(p):
+            _sh.copy2(p, os.path.join(O, f))
+    if os.path.isdir(os.path.join(STATIK, 'img')):
+        _sh.copytree(os.path.join(STATIK, 'img'), os.path.join(O, 'img'), dirs_exist_ok=True)
+
+if __name__ == '__main__':
+    os.makedirs(O, exist_ok=True)
+    statik_kopyala()
+    for y in YAYIN:
+        blog_post(y)
+    blog_index()
+    print('blog yayında', len(YAYIN), 'bekleyen', len(BEKLEYEN), 'bugün', BUGUN)
+    print('sözlük', sozluk())
+    index()
+    for t in T:
+        treatment(t)
+    sss_page()
+    kvkk()
+    notfound()
+    sitemap()
+    print('uygulama', len(T), 'toplam soru', TOPLAM, 'soru dosyası olan', sum(1 for t in T if t['sss']))

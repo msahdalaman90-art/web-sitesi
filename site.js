@@ -5,7 +5,7 @@
     whatsapp: "905382070532",                         // ülke koduyla, boşluksuz
     whatsappMesaj: "Merhaba, web sitenizden yazıyorum. Bir sorum var:",
     instagram: "https://instagram.com/",              // Instagram profil adresiniz
-    youtube: "https://youtube.com/",                  // YouTube kanal adresiniz
+    youtube: "https://www.youtube.com/@sahdalaman",                // YouTube kanal adresiniz
     formAdresi: "https://formsubmit.co/ajax/msahdalaman90@gmail.com", // mesajlar bu adrese gider
     gaKimligi: "G-6MS9NFVGGN"                                   // Google Analytics 4 ölçüm kimliği, örn: G-XXXXXXXXXX
   };

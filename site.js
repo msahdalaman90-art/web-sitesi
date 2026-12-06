@@ -147,7 +147,7 @@
       fd.append("_template", "table");
       const r = await fetch(AYARLAR.formAdresi, { method: "POST", body: fd, headers: { Accept: "application/json" } });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) === "false") throw new Error();
+      if (!r.ok || String(j.success) === "false") { console.warn("Form yanıtı:", r.status, j); throw new Error(j.message || ""); }
       olay("generate_lead", { form: "soru_formu" });
       form.reset(); m.textContent = "Mesajınız ulaştı. En kısa sürede size dönüş yapacağım."; m.className = "msg ok";
     } catch { m.textContent = "Mesaj gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin ya da WhatsApp'tan yazın."; m.className = "msg err"; }

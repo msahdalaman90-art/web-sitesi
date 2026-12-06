@@ -33,6 +33,16 @@ for t in T:
 TOPLAM = sum(len(t['sss']) for t in T)
 BYSLUG = {t['slug']: t for t in T}
 
+# YouTube kanalı (@sahdalaman) kısa videoları: (video kimliği, başlık)
+YT_VIDEOLAR = [
+    ('WaUzee7TJWg', 'Botoks nasıl çalışır?'),
+    ('ofges67DVJU', 'Botoks yaptırmazsak ne olur?'),
+    ('N_WKlxz3CiE', 'Botoks neden işe yaramaz?'),
+    ('QPfq6UX_Zm0', 'Yaşlanma'),
+    ('QKvGua0umY0', 'Gıdı ve jawline sarkmalarının asıl nedeni'),
+    ('UK74jH3SBto', 'Güneş sadece bronzlaştırmaz, yaşlandırır da'),
+]
+
 # ---------- blog yazıları: yalnızca tarihi gelmiş olanlar yayımlanır ----------
 TUM_YAZI = []
 _bd = os.path.join(B, 'blog')
@@ -186,7 +196,10 @@ def index():
                       f'<span class="more">Ayrıntılı bilgi ve sorular</span></article>')
         cards += '</div></div>'
     chips = ''.join(f'<a href="sik-sorulan-sorular.html#{t["slug"]}">{e(t["ad"])}<small>{soru_etiketi(t)}</small></a>' for t in T)
-    vids = ''.join(f'<article class="vid"><div class="frame"><div>{PLAY}Video yakında</div></div><div class="cap"><h3>{e(a)}</h3><p>{e(b)}</p></div></article>' for a, b in VIDEOLAR)
+    vids = ''.join(
+        f'<article class="vid short"><button type="button" class="frame yt" data-yt-id="{vid}" aria-label="{e(a)} videosunu oynat">'
+        f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="playbtn">{PLAY}</span></button>'
+        f'<div class="cap"><h3>{e(a)}</h3></div></article>' for vid, a in YT_VIDEOLAR)
     if YAYIN:
         posts = ''.join(post_kart(y) for y in YAYIN[:3])
     else:
@@ -250,7 +263,8 @@ def index():
  <div class="wrap">
   <h2 class="sec-title" id="h-vid">Videolar</h2>
   <p class="sec-lead">Uygulamaları ve en çok sorulan soruları kısa videolarla anlatıyorum.</p>
-  <div class="vids">{vids}</div>
+  <div class="vids shorts">{vids}</div>
+  <p style="margin-top:24px"><a class="btn line" data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">Tüm videolar YouTube'da</a></p>
  </div>
 </section>
 

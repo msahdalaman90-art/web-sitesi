@@ -28,6 +28,19 @@
   $$("a[href^='mailto:']").forEach(a => a.addEventListener("click", () => olay("eposta_tiklama", { sayfa: location.pathname })));
   $$("[data-ig]").forEach(a => { a.href = AYARLAR.instagram; a.addEventListener("click", () => olay("instagram_tiklama")); });
   $$("[data-yt]").forEach(a => a.href = AYARLAR.youtube);
+
+  /* YouTube videoları: yalnızca tıklanınca yüklenir (hız ve gizlilik) */
+  $$("[data-yt-id]").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.ytId;
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
+    f.title = b.getAttribute("aria-label") || "YouTube videosu";
+    f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    f.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0";
+    b.replaceChildren(f);
+    olay("video_oynatma", { video_id: id });
+  }));
   $$("[data-tel]").forEach(e => e.textContent = "0" + AYARLAR.whatsapp.slice(2).replace(/(\d{3})(\d{3})(\d{2})(\d{2})/, "$1 $2 $3 $4"));
   $$("[data-yil]").forEach(e => e.textContent = new Date().getFullYear());
 

@@ -193,42 +193,6 @@
     $$("[data-cerez]").forEach(b => b.closest(".cerez-wrap") ? b.closest(".cerez-wrap").remove() : b.remove());
   }
 
-  /* Alt ortada Instagram bildirimi (çerez kutusu kapalıyken görünür, kapatılınca bu oturumda gizli kalır) */
-  const ig = $("#igpill");
-  if (ig) {
-    const oturum = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} } };
-    // Çerez kutusu açıkken bildirimi kutunun hemen üstüne taşır, kapanınca yerine döner
-    const igGoster = () => {
-      if (oturum.get("ig-kapali") === "1") return;
-      ig.hidden = false;
-      const acik = cookie && !cookie.hidden;
-      ig.style.bottom = acik ? (cookie.offsetHeight + 28) + "px" : "";
-    };
-    setTimeout(igGoster, 800);
-    if (cookie) new MutationObserver(igGoster).observe(cookie, { attributes: true, attributeFilter: ["hidden"] });
-    addEventListener("resize", igGoster);
-  }
-
-  /* Sol altta Google yorumları kutusu (çerez kutusu açıkken gizli, kapatılınca bu oturumda gizli) */
-  const gb = $("#gbadge");
-  if (gb) {
-    const ot = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} } };
-    const gbGoster = () => { if (ot.get("gb-kapali") !== "1") gb.hidden = !!(cookie && !cookie.hidden); };
-    setTimeout(gbGoster, 800);
-    if (cookie) new MutationObserver(gbGoster).observe(cookie, { attributes: true, attributeFilter: ["hidden"] });
-    $(".gbx", gb).addEventListener("click", () => { gb.hidden = true; ot.set("gb-kapali", "1"); });
-    $$("[data-gyorum]", gb).forEach(a => a.addEventListener("click", () => olay(a.dataset.gyorum === "yaz" ? "google_yorum_yaz" : "google_yorumlari_gor")));
-  }
-
-  /* WhatsApp karşılama balonu: 2,5 sn sonra görünür, kapatılınca bu oturumda gizli */
-  const wb = $("#wabubble");
-  if (wb) {
-    const so = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} } };
-    const wbGoster = () => { if (so.get("wb-kapali") !== "1") wb.hidden = !!(cookie && !cookie.hidden); };
-    setTimeout(() => { wbGoster(); if (cookie) new MutationObserver(wbGoster).observe(cookie, { attributes: true, attributeFilter: ["hidden"] }); }, 2500);
-    $(".wbx", wb).addEventListener("click", () => { wb.hidden = true; so.set("wb-kapali", "1"); });
-  }
-
   /* Instagram videoları: tıklanınca site içinde pencerede açılır */
   const igm = $("#igmodal");
   if (igm && typeof igm.showModal === "function") {
@@ -250,8 +214,8 @@
   }
 
   /* Google yorumları penceresi: siteden çıkmadan yorumları gösterir */
-  const gm = $("#gmodal"), gmAc = $("#gbadge .gb-main");
-  if (gm && gmAc && typeof gm.showModal === "function") {
+  const gm = $("#gmodal"), gmAclar = $$("[data-gyorum-ac]");
+  if (gm && gmAclar.length && typeof gm.showModal === "function") {
     let yuklendi = false;
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const yukle = async () => {
@@ -263,11 +227,10 @@
         liste.innerHTML = v.yorumlar.map(y => `<article class="gm-item"><div class="gm-top"><span class="gm-av" aria-hidden="true">${esc(y.ad.charAt(0))}</span><b>${esc(y.ad)}</b><span class="gb-s" role="img" aria-label="${y.puan} yıldız">${"★".repeat(y.puan)}</span></div>${y.metin ? `<p>${esc(y.metin).replace(/\n+/g, "<br>")}</p>` : ""}</article>`).join("");
       } catch { yuklendi = false; liste.innerHTML = '<p class="gm-yuk">Yorumlar şu an yüklenemedi. Aşağıdaki bağlantıdan Google\'da görebilirsiniz.</p>'; }
     };
-    gmAc.addEventListener("click", e => { e.preventDefault(); gm.showModal(); document.body.classList.add("modal-acik"); yukle(); });
+    gmAclar.forEach(a => a.addEventListener("click", e => { e.preventDefault(); gm.showModal(); document.body.classList.add("modal-acik"); yukle(); olay("google_yorumlari_gor"); }));
     $(".gm-x", gm).addEventListener("click", () => gm.close());
     gm.addEventListener("click", e => { if (e.target === gm) gm.close(); });
     gm.addEventListener("close", () => document.body.classList.remove("modal-acik"));
     $$("[data-gyorum]", gm).forEach(a => a.addEventListener("click", () => olay("google_yorum_yaz")));
-    $(".igx", ig).addEventListener("click", () => { ig.hidden = true; oturum.set("ig-kapali", "1"); });
   }
 })();

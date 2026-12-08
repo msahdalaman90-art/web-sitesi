@@ -523,3 +523,20 @@ body.modal-acik .wabubble,body.modal-acik .gbadge,body.modal-acik .igpill,body.m
 .vid.ig .igf-logo{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
 .vid.ig .igf-logo svg{width:20px;height:20px}
 .vid.ig .playbtn{background:linear-gradient(180deg,rgb(10 16 32/0) 55%,rgb(10 16 32/.45))}
+/* WhatsApp: yalnızca logo */
+.wafloat::before{display:none}
+/* Dijital platformlar */
+.dijital{padding:clamp(28px,4vw,48px) 0}
+.dj-box{background:var(--deep);border-radius:14px;padding:clamp(26px,3.5vw,40px) 20px;text-align:center;color:#fff;max-width:760px;margin:0 auto}
+.dj-k{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.dijital h2{margin:0 0 20px;font:600 clamp(19px,2.2vw,23px)/1.3 "DM Sans",system-ui,sans-serif;color:#fff}
+.dj-list{list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:clamp(18px,3vw,28px)}
+.dj-list a{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:rgb(255 255 255/.75);font-size:14.5px}
+.dj-c{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1px solid var(--gold-m);color:var(--gold);transition:background .2s,color .2s,border-color .2s}
+.dj-c svg{width:24px;height:24px}
+.dj-c svg rect,.dj-c svg circle{stroke:currentColor}
+.dj-c svg circle[fill]{fill:currentColor}
+.dj-list a:hover .dj-c,.dj-list a:focus-visible .dj-c{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.dj-list a:hover .dj-l{color:#fff}
+.dj-list a:focus-visible{outline:none}
+.dj-list a:focus-visible .dj-c{outline:2px solid #fff;outline-offset:3px}

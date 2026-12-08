@@ -220,6 +220,15 @@
     $$("[data-gyorum]", gb).forEach(a => a.addEventListener("click", () => olay(a.dataset.gyorum === "yaz" ? "google_yorum_yaz" : "google_yorumlari_gor")));
   }
 
+  /* WhatsApp karşılama balonu: 2,5 sn sonra görünür, kapatılınca bu oturumda gizli */
+  const wb = $("#wabubble");
+  if (wb) {
+    const so = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} } };
+    const wbGoster = () => { if (so.get("wb-kapali") !== "1") wb.hidden = !!(cookie && !cookie.hidden); };
+    setTimeout(() => { wbGoster(); if (cookie) new MutationObserver(wbGoster).observe(cookie, { attributes: true, attributeFilter: ["hidden"] }); }, 2500);
+    $(".wbx", wb).addEventListener("click", () => { wb.hidden = true; so.set("wb-kapali", "1"); });
+  }
+
   /* Google yorumları penceresi: siteden çıkmadan yorumları gösterir */
   const gm = $("#gmodal"), gmAc = $("#gbadge .gb-main");
   if (gm && gmAc && typeof gm.showModal === "function") {

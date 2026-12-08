@@ -229,7 +229,7 @@ def index():
  <div class="wrap"><div class="txt">
   <p class="who">{AD}</p>
   <h1 id="h1">Medikal estetikte doğru bilgi, gerçekçi beklenti</h1>
-  <p>Aile hekimliği uzmanı ve medikal estetik sertifikalı bir hekim olarak botoks, dolgu, sıvı yüz germe ve diğer uygulamaların ne yaptığını, nerede yetersiz kaldığını ve hangi riskleri taşıdığını sade bir dille anlatıyorum.</p>
+  <p>Medikal estetik sertifikalı bir hekim olarak botoks, dolgu, sıvı yüz germe ve diğer uygulamaların ne yaptığını, nerede yetersiz kaldığını ve hangi riskleri taşıdığını sade bir dille anlatıyorum.</p>
   <p>Amacım sizi bir işleme yönlendirmek değil; karar verirken elinizde doğru bilgi olmasını sağlamak.</p>
   <div class="acts"><a class="btn gold" href="#uygulamalar">Uygulamaları inceleyin</a><a class="btn ghost" href="sik-sorulan-sorular.html">Sık sorulan sorular</a></div>
   <ul><li>{len(T)} uygulama hakkında ayrıntılı bilgi</li><li>{say(TOPLAM)} soru ve cevap</li><li>Fiyat ve kampanya yok</li></ul>

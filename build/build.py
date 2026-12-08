@@ -167,7 +167,7 @@ def foot():
 </footer>
 <a class="wafloat" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">{WA}</a>
 <div class="gbadge" id="gbadge" hidden>
- <a class="gb-main" href="https://search.google.com/local/reviews?placeid={GOOGLE_PLACE_ID}" target="_blank" rel="noopener" data-gyorum="gor">
+ <a class="gb-main" href="https://search.google.com/local/reviews?placeid={GOOGLE_PLACE_ID}" data-gyorum="gor" aria-haspopup="dialog">
   <span class="gb-t">Google yorumları</span>
   <span class="gb-r"><b>{GOOGLE_PUAN}</b><span class="gb-s" aria-hidden="true">★★★★★</span></span>
   <span class="gb-c">{GOOGLE_YORUM} yorum</span>
@@ -175,6 +175,15 @@ def foot():
  <a class="gb-yaz" href="https://search.google.com/local/writereview?placeid={GOOGLE_PLACE_ID}" target="_blank" rel="noopener" data-gyorum="yaz">Yorum yaz</a>
  <button type="button" class="gbx" aria-label="Google yorumları kutusunu kapat">×</button>
 </div>
+<dialog class="gmodal" id="gmodal" aria-labelledby="gm-h">
+ <div class="gm-head">
+  <div><h2 id="gm-h">Google yorumları</h2><p class="gm-sum"><b>{GOOGLE_PUAN}</b><span class="gb-s" aria-hidden="true">★★★★★</span><span>{GOOGLE_YORUM} yorum</span></p></div>
+  <a class="btn gm-yaz" href="https://search.google.com/local/writereview?placeid={GOOGLE_PLACE_ID}" target="_blank" rel="noopener" data-gyorum="yaz">Yorum yaz</a>
+  <button type="button" class="gm-x" aria-label="Yorumları kapat">×</button>
+ </div>
+ <div class="gm-list" id="gm-list"><p class="gm-yuk">Yorumlar yükleniyor…</p></div>
+ <p class="gm-foot">Yorumlar Google İşletme Profili'nden alınmıştır ve Google tarafından doğrulanmaz. <a href="https://search.google.com/local/reviews?placeid={GOOGLE_PLACE_ID}" target="_blank" rel="noopener">Tümünü Google'da görün</a></p>
+</dialog>
 <div class="igpill" id="igpill" hidden><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">{IG}<span><span class="ig-on">Instagram'da takip edin </span><b>@uzmdrmehmetsah</b></span></a><button type="button" class="igx" aria-label="Instagram bildirimini kapat">×</button></div>
 <div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Çerez tercihi" hidden>
  <p>Sitenin nasıl kullanıldığını anlamak için, izin verirseniz Google Analytics çerezlerini kullanıyorum. Bu çerezler sağlık bilgisi toplamaz. Ayrıntılar <a href="kvkk.html#cerezler">çerez politikasında</a>.</p>
@@ -694,9 +703,29 @@ def statik_kopyala():
     if os.path.isdir(os.path.join(STATIK, 'img')):
         _sh.copytree(os.path.join(STATIK, 'img'), os.path.join(O, 'img'), dirs_exist_ok=True)
 
+def google_yorumlari():
+    """google_yorumlar.json -> site/google-yorumlar.json (ad + soyadının baş harfi, metin, puan)"""
+    kaynak = os.path.join(B, 'google_yorumlar.json')
+    if not os.path.exists(kaynak):
+        return 0
+    import json as _j
+    veri = _j.load(open(kaynak, encoding='utf-8'))
+    def kisalt(ad):
+        p = ad.split()
+        if not p:
+            return 'Google kullanıcısı'
+        ilk = p[0][:1].upper() + p[0][1:].lower() if p[0].isupper() else p[0][:1].upper() + p[0][1:]
+        return ilk + (' ' + p[-1][:1].upper() + '.' if len(p) > 1 else '')
+    cikti = [{'ad': kisalt(a), 'puan': pu, 'metin': m} for a, pu, _t, m in veri]
+    cikti.sort(key=lambda x: (not x['metin'], -len(x['metin']) if len(x['metin']) < 400 else 0))
+    with open(os.path.join(O, 'google-yorumlar.json'), 'w', encoding='utf-8') as f:
+        _j.dump({'puan': GOOGLE_PUAN, 'sayi': GOOGLE_YORUM, 'tarih': BUGUN.isoformat(), 'yorumlar': cikti}, f, ensure_ascii=False)
+    return len(cikti)
+
 if __name__ == '__main__':
     os.makedirs(O, exist_ok=True)
     statik_kopyala()
+    print('google yorumu', google_yorumlari())
     for y in YAYIN:
         blog_post(y)
     blog_index()

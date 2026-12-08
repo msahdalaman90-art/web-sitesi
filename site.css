@@ -540,3 +540,11 @@ body.modal-acik .wabubble,body.modal-acik .gbadge,body.modal-acik .igpill,body.m
 .dj-list a:hover .dj-l{color:#fff}
 .dj-list a:focus-visible{outline:none}
 .dj-list a:focus-visible .dj-c{outline:2px solid #fff;outline-offset:3px}
+/* Dijital platformlar: tam genişlik lacivert şerit */
+.dijital{position:relative;overflow:hidden;background:radial-gradient(120% 120% at 50% 0,#14223f 0,var(--deep) 70%);padding:clamp(48px,6vw,80px) 0;border-top:1px solid rgb(212 194 166/.18)}
+.dijital::before,.dijital::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgb(212 194 166/.22);pointer-events:none}
+.dijital::before{left:-260px;top:-280px}
+.dijital::after{right:-260px;bottom:-300px}
+.dj-box{background:none;border-radius:0;padding:0;max-width:none}
+.dijital h2{font:400 clamp(24px,3vw,34px)/1.2 Marcellus,Georgia,serif;margin-bottom:26px}
+.dj-c{width:64px;height:64px}

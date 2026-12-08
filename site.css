@@ -502,3 +502,16 @@ body.menu-acik .wabubble{display:none}
  .jr-t i{display:block;height:0;overflow:hidden;margin:0}
 }
 .jr-t{font-size:clamp(18px,1.9vw,25px)}@media(max-width:760px){.jr-t{font-size:19px}}
+/* Videolar: kaynak başlıkları ve Instagram kartları */
+.vid-kaynak{font:400 22px/1.2 Marcellus,Georgia,serif;color:var(--navy);margin:30px 0 14px;display:flex;align-items:center;gap:10px}
+.vid-kaynak:first-of-type{margin-top:6px}
+.vid.ig .frame.igf{background:linear-gradient(150deg,#f09433 0%,#dc2743 45%,#bc1888 80%,#7a1fa2 100%)}
+.igf-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px;color:#fff;text-align:left}
+.igf-logo svg{width:26px;height:26px}
+.igf-t{font:400 clamp(15px,1.4vw,18px)/1.3 Marcellus,Georgia,serif;text-shadow:0 1px 8px rgb(0 0 0/.25)}
+.vid.ig .playbtn{background:none}
+.vid.ig .frame:hover .igf-in{filter:brightness(1.06)}
+.igmodal{width:min(440px,calc(100vw - 24px));max-height:92vh}
+.igm-body{flex:1;overflow:auto;background:#fafafa}
+.igm-body iframe{display:block;width:100%;height:min(78vh,760px);border:0;background:#fff}
+.igmodal .gm-head h2{font-size:18px;line-height:1.3}.igf-in{justify-content:flex-start}

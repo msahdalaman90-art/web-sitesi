@@ -229,6 +229,26 @@
     $(".wbx", wb).addEventListener("click", () => { wb.hidden = true; so.set("wb-kapali", "1"); });
   }
 
+  /* Instagram videoları: tıklanınca site içinde pencerede açılır */
+  const igm = $("#igmodal");
+  if (igm && typeof igm.showModal === "function") {
+    const govde = $(".igm-body", igm), ac = $("#igm-ac", igm);
+    $$("[data-ig-id]").forEach(b => b.addEventListener("click", () => {
+      const kod = b.dataset.igId, baslik = b.getAttribute("aria-label") || "Instagram videosu";
+      const f = document.createElement("iframe");
+      f.src = "https://www.instagram.com/reel/" + encodeURIComponent(kod) + "/embed/captioned/";
+      f.title = baslik; f.loading = "lazy"; f.allow = "autoplay; encrypted-media; picture-in-picture; clipboard-write"; f.allowFullscreen = true;
+      govde.replaceChildren(f);
+      ac.href = "https://www.instagram.com/reel/" + encodeURIComponent(kod) + "/";
+      $("#igm-h", igm).textContent = b.closest(".vid").querySelector("h3").textContent;
+      igm.showModal(); document.body.classList.add("modal-acik");
+      olay("instagram_video", { video_id: kod });
+    }));
+    $(".gm-x", igm).addEventListener("click", () => igm.close());
+    igm.addEventListener("click", e => { if (e.target === igm) igm.close(); });
+    igm.addEventListener("close", () => { govde.replaceChildren(); document.body.classList.remove("modal-acik"); });
+  }
+
   /* Google yorumları penceresi: siteden çıkmadan yorumları gösterir */
   const gm = $("#gmodal"), gmAc = $("#gbadge .gb-main");
   if (gm && gmAc && typeof gm.showModal === "function") {

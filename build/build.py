@@ -173,7 +173,6 @@ def foot():
   <div>
    <img class="flogo" src="img/logo-beyaz.png" alt="{AD}, Medikal Estetik" width="420" height="134" loading="lazy">
    <p>Bu sitedeki yazı, video ve cevaplar genel bilgilendirme amaçlıdır; tanı, tedavi önerisi ya da bir işleme davet değildir. Kendi durumunuz için yüz yüze muayene olun.</p>
-   <a class="igbtn" data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">{IG}<span>Instagram'da takip edin</span></a>
   </div>
   <div><h3>Uygulamalar</h3><ul>{li}<li><a href="index.html#uygulamalar">Tüm uygulamalar</a></li></ul></div>
   <div><h3>Bilgi</h3><ul><li><a href="sik-sorulan-sorular.html">Sık sorulan sorular</a></li><li><a href="sozluk.html">Medikal estetik sözlüğü</a></li><li><a href="index.html#hakkimda">Hakkımda</a></li><li><a href="index.html#videolar">Videolar</a></li><li><a href="blog.html">Blog</a></li><li><a href="kvkk.html">KVKK ve çerez politikası</a></li></ul></div>
@@ -391,7 +390,7 @@ def index():
    <h2 id="h-dij">{AD}</h2>
    <ul class="dj-list">
     <li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener"><span class="dj-c">{IG}</span><span class="dj-l">Instagram</span></a></li>
-    <li><a href="https://search.google.com/local/reviews?placeid={GOOGLE_PLACE_ID}" data-gyorum-ac target="_blank" rel="noopener"><span class="dj-c"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19" fill="currentColor">G</text></svg></span><span class="dj-l">Google</span></a></li>
+    <li><a href="https://maps.google.com/?cid=4412768080414819847" target="_blank" rel="noopener" data-gprofil><span class="dj-c"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19" fill="currentColor">G</text></svg></span><span class="dj-l">Google</span></a></li>
     <li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener"><span class="dj-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></span><span class="dj-l">YouTube</span></a></li>
    </ul>
   </div>

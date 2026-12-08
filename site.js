@@ -197,9 +197,16 @@
   const ig = $("#igpill");
   if (ig) {
     const oturum = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} } };
-    const igGoster = () => { if (oturum.get("ig-kapali") !== "1") ig.hidden = !!(cookie && !cookie.hidden); };
-    setTimeout(igGoster, 1200);
+    // Çerez kutusu açıkken bildirimi kutunun hemen üstüne taşır, kapanınca yerine döner
+    const igGoster = () => {
+      if (oturum.get("ig-kapali") === "1") return;
+      ig.hidden = false;
+      const acik = cookie && !cookie.hidden;
+      ig.style.bottom = acik ? (cookie.offsetHeight + 28) + "px" : "";
+    };
+    setTimeout(igGoster, 800);
     if (cookie) new MutationObserver(igGoster).observe(cookie, { attributes: true, attributeFilter: ["hidden"] });
+    addEventListener("resize", igGoster);
     $(".igx", ig).addEventListener("click", () => { ig.hidden = true; oturum.set("ig-kapali", "1"); });
   }
 })();

@@ -153,6 +153,7 @@ def foot():
  <div class="copy">© <span data-yil>{BUGUN.year}</span> {AD}. Tüm hakları saklıdır.<span class="cerez-wrap">, <button type="button" data-cerez>çerez tercihleri</button></span></div>
 </footer>
 <a class="wafloat" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">{WA}</a>
+<div class="igpill" id="igpill" hidden><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">{IG}<span><span class="ig-on">Instagram'da takip edin </span><b>@uzmdrmehmetsah</b></span></a><button type="button" class="igx" aria-label="Instagram bildirimini kapat">×</button></div>
 <div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Çerez tercihi" hidden>
  <p>Sitenin nasıl kullanıldığını anlamak için, izin verirseniz Google Analytics çerezlerini kullanıyorum. Bu çerezler sağlık bilgisi toplamaz. Ayrıntılar <a href="kvkk.html#cerezler">çerez politikasında</a>.</p>
  <div class="row"><button class="btn" type="button" data-cerez-karar="kabul">Kabul ediyorum</button><button class="btn line" type="button" data-cerez-karar="red">Reddediyorum</button></div>
@@ -261,15 +262,6 @@ def index():
     <li><b>2026</b>T.C. Sağlık Bakanlığı, Estetik ve Kozmetoloji Sertifikası</li>
    </ul>
   </div>
- </div>
-</section>
-
-<section class="igband" aria-labelledby="h-ig">
- <div class="wrap">
-  <span class="iglogo">{IGL}</span>
-  <h2 id="h-ig">Instagram'da da bilgilendiriyorum</h2>
-  <p>Kısa videolar ve güncel paylaşımlar için Instagram hesabımı takip edebilirsiniz.</p>
-  <a class="igbtn" data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">{IG}<span>@uzmdrmehmetsah</span></a>
  </div>
 </section>
 

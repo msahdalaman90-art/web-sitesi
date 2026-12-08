@@ -66,6 +66,7 @@ def soru_etiketi(t):
 CHEV = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 ARA = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8"/></svg>'
 WA = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>'
+IGL = '<svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f09433"/><stop offset=".5" stop-color="#dc2743"/><stop offset="1" stop-color="#bc1888"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="16.3" cy="7.7" r=".9" fill="#fff"/></svg>'
 IG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>'
 PLAY = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M20 16v16l12-8z" fill="currentColor" stroke="none"/></svg>'
 STRIP_ICONS = {
@@ -143,11 +144,11 @@ def foot():
   <div>
    <img class="flogo" src="img/logo-beyaz.png" alt="{AD}, Medikal Estetik" width="420" height="134" loading="lazy">
    <p>Bu sitedeki yazı, video ve cevaplar genel bilgilendirme amaçlıdır; tanı, tedavi önerisi ya da bir işleme davet değildir. Kendi durumunuz için yüz yüze muayene olun.</p>
-   <a class="igbtn" data-ig href="https://instagram.com/" target="_blank" rel="noopener">{IG}<span>Instagram'da takip edin</span></a>
+   <a class="igbtn" data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">{IG}<span>Instagram'da takip edin</span></a>
   </div>
   <div><h3>Uygulamalar</h3><ul>{li}<li><a href="index.html#uygulamalar">Tüm uygulamalar</a></li></ul></div>
   <div><h3>Bilgi</h3><ul><li><a href="sik-sorulan-sorular.html">Sık sorulan sorular</a></li><li><a href="sozluk.html">Medikal estetik sözlüğü</a></li><li><a href="index.html#hakkimda">Hakkımda</a></li><li><a href="index.html#videolar">Videolar</a></li><li><a href="blog.html">Blog</a></li><li><a href="kvkk.html">KVKK ve çerez politikası</a></li></ul></div>
-  <div><h3>İletişim</h3><ul><li>Ankara</li><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>: <span data-tel></span></li>{f'<li><a href="mailto:{EPOSTA}">{EPOSTA}</a></li>' if EPOSTA else ''}<li><a data-ig href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a data-yt href="https://youtube.com/" target="_blank" rel="noopener">YouTube</a></li><li><a href="index.html#iletisim">Soru ve bilgi formu</a></li></ul></div>
+  <div><h3>İletişim</h3><ul><li>Ankara</li><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>: <span data-tel></span></li>{f'<li><a href="mailto:{EPOSTA}">{EPOSTA}</a></li>' if EPOSTA else ''}<li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram</a></li><li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">YouTube</a></li><li><a href="index.html#iletisim">Soru ve bilgi formu</a></li></ul></div>
  </div>
  <div class="copy">© <span data-yil>{BUGUN.year}</span> {AD}. Tüm hakları saklıdır.<span class="cerez-wrap">, <button type="button" data-cerez>çerez tercihleri</button></span></div>
 </footer>
@@ -212,7 +213,7 @@ def index():
         "image": SITE + '/img/doktor.jpg', "logo": SITE + '/img/logo.png', "medicalSpecialty": "Aile hekimliği",
         "description": "Ankara'da aile hekimliği uzmanı ve medikal estetik sertifikalı hekim. Botoks, dolgu, sıvı yüz germe ve diğer uygulamalar hakkında tarafsız bilgilendirme.",
         "address": {"@type": "PostalAddress", "addressLocality": "Ankara", "addressCountry": "TR"},
-        "sameAs": ["https://www.youtube.com/@sahdalaman", "https://www.linkedin.com/in/mehmet-%C5%9Fahdalaman-609371279/"],
+        "sameAs": ["https://www.instagram.com/uzmdrmehmetsah/", "https://www.youtube.com/@sahdalaman", "https://www.linkedin.com/in/mehmet-%C5%9Fahdalaman-609371279/"],
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Hacettepe Üniversitesi Tıp Fakültesi"},
                      {"@type": "CollegeOrUniversity", "name": "Eskişehir Osmangazi Üniversitesi Tıp Fakültesi"}],
         "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Aile Hekimliği Uzmanlığı", "dateCreated": "2020"},
@@ -260,6 +261,15 @@ def index():
     <li><b>2026</b>T.C. Sağlık Bakanlığı, Estetik ve Kozmetoloji Sertifikası</li>
    </ul>
   </div>
+ </div>
+</section>
+
+<section class="igband" aria-labelledby="h-ig">
+ <div class="wrap">
+  <span class="iglogo">{IGL}</span>
+  <h2 id="h-ig">Instagram'da da bilgilendiriyorum</h2>
+  <p>Kısa videolar ve güncel paylaşımlar için Instagram hesabımı takip edebilirsiniz.</p>
+  <a class="igbtn" data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">{IG}<span>@uzmdrmehmetsah</span></a>
  </div>
 </section>
 

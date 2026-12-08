@@ -56,6 +56,16 @@ YT_VIDEOLAR = [
     ('UK74jH3SBto', 'Güneş sadece bronzlaştırmaz, yaşlandırır da'),
 ]
 
+# Instagram (@uzmdrmehmetsah) reels: (gönderi kodu, başlık)
+IG_VIDEOLAR = [
+    ('DgZWFhRxRCA', 'Sıvı yüz germe: ameliyatsız yüz gençleştirme'),
+    ('DgFDYt-R-lV', 'Tavşan çizgileri (bunny lines) botoksu'),
+    ('DdM1K4Lx-Os', 'PLLA dolgu değildir, peki ne yapar?'),
+    ('DdJWLt5gqdM', 'Burun dolgusu ile ameliyatsız profil dokunuşu'),
+    ('DdGMjvWAFBF', 'Dudak dolgusu'),
+    ('Db2nxJbMN_C', 'Kök hücre, eksozom ve PDRN arasındaki fark'),
+]
+
 # ---------- blog yazıları: yalnızca tarihi gelmiş olanlar yayımlanır ----------
 TUM_YAZI = []
 _bd = os.path.join(B, 'blog')
@@ -197,6 +207,10 @@ def foot():
  <div class="gm-list" id="gm-list"><p class="gm-yuk">Yorumlar yükleniyor…</p></div>
  <p class="gm-foot">Yorumlar Google İşletme Profili'nden alınmıştır ve Google tarafından doğrulanmaz. <a href="https://search.google.com/local/reviews?placeid={GOOGLE_PLACE_ID}" target="_blank" rel="noopener">Tümünü Google'da görün</a></p>
 </dialog>
+<dialog class="gmodal igmodal" id="igmodal" aria-label="Instagram videosu">
+ <div class="gm-head"><div><h2 id="igm-h">Instagram</h2></div><a class="btn gm-yaz" id="igm-ac" href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram'da aç</a><button type="button" class="gm-x" aria-label="Videoyu kapat">×</button></div>
+ <div class="igm-body"></div>
+</dialog>
 <div class="igpill" id="igpill" hidden><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">{IG}<span><span class="ig-on">Instagram'da takip edin </span><b>@uzmdrmehmetsah</b></span></a><button type="button" class="igx" aria-label="Instagram bildirimini kapat">×</button></div>
 <div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Çerez tercihi" hidden>
  <p>Sitenin nasıl kullanıldığını anlamak için, izin verirseniz Google Analytics çerezlerini kullanıyorum. Bu çerezler sağlık bilgisi toplamaz. Ayrıntılar <a href="kvkk.html#cerezler">çerez politikasında</a>.</p>
@@ -246,6 +260,10 @@ def index():
         f'<article class="vid short"><button type="button" class="frame yt" data-yt-id="{vid}" aria-label="{e(a)} videosunu oynat">'
         f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="playbtn">{PLAY}</span></button>'
         f'<div class="cap"><h3>{e(a)}</h3></div></article>' for vid, a in YT_VIDEOLAR)
+    igvids = ''.join(
+        f'<article class="vid short ig"><button type="button" class="frame igf" data-ig-id="{kod}" aria-label="{e(a)} Instagram videosunu aç">'
+        f'<span class="igf-in"><span class="igf-logo">{IG}</span></span><span class="playbtn">{PLAY}</span></button>'
+        f'<div class="cap"><h3>{e(a)}</h3></div></article>' for kod, a in IG_VIDEOLAR)
     if YAYIN:
         posts = ''.join(post_kart(y) for y in YAYIN[:3])
     else:
@@ -328,8 +346,12 @@ def index():
  <div class="wrap">
   <h2 class="sec-title" id="h-vid">Videolar</h2>
   <p class="sec-lead">Uygulamaları ve en çok sorulan soruları kısa videolarla anlatıyorum.</p>
+  <h3 class="vid-kaynak">YouTube</h3>
   <div class="vids shorts">{vids}</div>
-  <p style="margin-top:24px"><a class="btn line" data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">Tüm videolar YouTube'da</a></p>
+  <p style="margin-top:20px"><a class="btn line" data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">Tüm videolar YouTube'da</a></p>
+  <h3 class="vid-kaynak">Instagram</h3>
+  <div class="vids shorts">{igvids}</div>
+  <p style="margin-top:20px"><a class="btn line" data-ig href="https://www.instagram.com/uzmdrmehmetsah/reels/" target="_blank" rel="noopener">Tüm videolar Instagram'da</a></p>
  </div>
 </section>
 

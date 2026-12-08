@@ -212,6 +212,12 @@ def index():
         "image": SITE + '/img/doktor.jpg', "logo": SITE + '/img/logo.png', "medicalSpecialty": "Aile hekimliği",
         "description": "Ankara'da aile hekimliği uzmanı ve medikal estetik sertifikalı hekim. Botoks, dolgu, sıvı yüz germe ve diğer uygulamalar hakkında tarafsız bilgilendirme.",
         "address": {"@type": "PostalAddress", "addressLocality": "Ankara", "addressCountry": "TR"},
+        "sameAs": ["https://www.youtube.com/@sahdalaman", "https://www.linkedin.com/in/mehmet-%C5%9Fahdalaman-609371279/"],
+        "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Hacettepe Üniversitesi Tıp Fakültesi"},
+                     {"@type": "CollegeOrUniversity", "name": "Eskişehir Osmangazi Üniversitesi Tıp Fakültesi"}],
+        "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Aile Hekimliği Uzmanlığı", "dateCreated": "2020"},
+                          {"@type": "EducationalOccupationalCredential", "name": "Estetik ve Kozmetoloji Sertifikası", "dateCreated": "2026",
+                           "recognizedBy": {"@type": "GovernmentOrganization", "name": "T.C. Sağlık Bakanlığı"}}],
         **({"email": EPOSTA} if EPOSTA else {}), "areaServed": "Ankara"}]
     s = head(f'{AD} | Medikal Estetik Bilgilendirme, Ankara',
              'Botoks, dolgu, sıvı yüz germe, somon DNA, gençlik aşısı ve diğer medikal estetik uygulamalar hakkında Ankara\'dan bir aile hekiminin tarafsız bilgilendirme sayfası. Fiyat ve kampanya yok, yalnızca bilgi.',
@@ -236,16 +242,22 @@ def index():
  <div class="wrap grid">
   <div class="portrait"><img src="img/doktor.jpg" alt="{AD}" width="900" height="1125" loading="lazy"></div>
   <div>
+   <p class="kicker">Hakkımda</p>
    <h2 id="h-about">{AD}</h2>
-   <p class="role">{ROL}, Ankara</p>
-   <p>Aile hekimliği uzmanı olarak her gün farklı yaşlardan ve farklı ihtiyaçlardan insanla karşılaşıyorum. Medikal estetik eğitimimi tamamlayıp bu alandaki sertifikamı aldıktan sonra, muayenede en sık duyduğum cümlenin "internette her yerde başka bir şey yazıyor" olduğunu fark ettim.</p>
-   <p>Bu sayfayı, botoks, dolgu, sıvı yüz germe ve diğer uygulamalar hakkında merak ettiklerinizi açık ve tarafsız bir dille anlatmak için hazırladım. Her uygulamanın artılarını olduğu kadar eksilerini, sınırlarını ve risklerini de aynı açıklıkla yazıyorum.</p>
-   <blockquote>Her yüz farklıdır. Doğru karar, gerçekçi bir beklenti ve doğru bilgiyle başlar.</blockquote>
+   <p class="role">Medikal Estetik</p>
+   <p>2008 yılında Mersin Fen Lisesinden, 2016 yılında Hacettepe Üniversitesi Tıp Fakültesinden mezun oldum. Uzmanlık eğitimimi Eskişehir Osmangazi Üniversitesi Tıp Fakültesi Aile Hekimliği Anabilim Dalında tamamlayarak 2020 yılında Aile Hekimliği Uzmanı unvanını aldım.</p>
+   <p>Uzmanlık eğitimim süresince koruyucu hekimlik, kronik hastalıkların yönetimi ve bütüncül hasta değerlendirmesi alanlarında çalışmalar yürüttüm. Akademik çalışmalarım kapsamında, 65 yaş üzerindeki bireylerde çoklu ilaç kullanımı ve uygunsuz ilaç kullanımı üzerine uzmanlık tezimi hazırladım.</p>
+   <p>Mesleki gelişimimi medikal estetik alanında sürdürerek 2026 yılında T.C. Sağlık Bakanlığı onaylı Estetik ve Kozmetoloji Sertifikasını aldım. Bu kapsamda botulinum toksini, dermal dolgu, mezoterapi ve lazer uygulamalarına yönelik eğitimlerimi tamamladım.</p>
+   <p>Medikal estetiğe yaklaşımımın temelinde bilimsel kanıtlar, hasta güvenliği, doğal görünüm, yüz anatomisine saygı ve kişiye özgü değerlendirme yer almaktadır.</p>
+   <p>Bu web sitesini, medikal estetik uygulamaları hakkında doğru ve anlaşılır bilgiye ulaşmak isteyen bireyler için hazırladım. Amacım, uygulamaların olası faydalarını, risklerini ve sınırlılıklarını bilimsel ve tarafsız bir bakış açısıyla aktarmaktır.</p>
+   <p>Mesleki çalışmalarımı Ankara'da sürdürmekteyim.</p>
+   <blockquote>Her yüz kendine özgüdür. Doğru yaklaşım, doğru bilgi ve gerçekçi beklentilerle başlar.</blockquote>
+   <h3 class="creds-title">Eğitim ve Mesleki Yetkinlikler</h3>
    <ul class="creds">
-    <li><b>Uzmanlık</b>Aile hekimliği</li>
-    <li><b>Sertifika</b>Medikal estetik</li>
-    <li><b>Şehir</b>Ankara</li>
-    <li><b>Yaklaşım</b>Tarafsız bilgilendirme</li>
+    <li><b>2008</b>Mersin Fen Lisesi</li>
+    <li><b>2016</b>Hacettepe Üniversitesi Tıp Fakültesi</li>
+    <li><b>2020</b>Eskişehir Osmangazi Üniversitesi, Aile Hekimliği Uzmanlığı</li>
+    <li><b>2026</b>T.C. Sağlık Bakanlığı, Estetik ve Kozmetoloji Sertifikası</li>
    </ul>
   </div>
  </div>

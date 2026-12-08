@@ -78,6 +78,12 @@ def soru_etiketi(t):
 # ---------- simgeler ----------
 CHEV = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 ARA = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8"/></svg>'
+_ICA = 'viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"'
+IC_LISE = f'<svg {_ICA}><path d="M4 38h56M6 38V22h52v16M6 22l26-10 26 10"/><path d="M32 12V3l6 2-6 2"/><circle cx="32" cy="19" r="2.5"/><path d="M28 38v-8h8v8"/><path d="M11 26h4v4h-4zM18 26h4v4h-4zM42 26h4v4h-4zM49 26h4v4h-4zM11 32h4v4h-4zM18 32h4v4h-4zM42 32h4v4h-4zM49 32h4v4h-4z"/></svg>'
+IC_UNI = f'<svg {_ICA}><path d="M6 38h52M8 35h48M8 17h48L32 5 8 17z"/><path d="M13 20v15M21 20v15M29 20v15M35 20v15M43 20v15M51 20v15"/><path d="M27 13c2-1.5 4-1.5 5 0 1-1.5 3-1.5 5 0v-3c-2-1.5-4-1.5-5 0-1-1.5-3-1.5-5 0z"/></svg>'
+IC_KUBBE = f'<svg {_ICA}><path d="M2 38h60M4 38V22h18M60 38V22H42"/><path d="M22 38V16h20v22"/><path d="M24 16a8 8 0 0 1 16 0"/><path d="M32 8v-3"/><path d="M28 38v-9a4 4 0 0 1 8 0v9"/><path d="M7 26h3v3H7zM12 26h3v3h-3zM17 26h3v3h-3zM44 26h3v3h-3zM49 26h3v3h-3zM54 26h3v3h-3zM7 32h3v3H7zM12 32h3v3h-3zM17 32h3v3h-3zM44 32h3v3h-3zM49 32h3v3h-3zM54 32h3v3h-3z"/></svg>'
+IC_BAKANLIK = f'<svg {_ICA}><path d="M2 38h60M5 38V20h16M59 38V20H43"/><path d="M21 38V12h22v26"/><path d="M19 12l13-6 13 6"/><path d="M34.5 18.5a4 4 0 1 0 0 5 3.2 3.2 0 1 1 0-5z"/><path d="M37 21l.6 1.4 1.4.1-1.1.9.4 1.4-1.3-.8-1.3.8.4-1.4-1.1-.9 1.4-.1z" fill="currentColor"/><path d="M29 38v-6h6v6"/><path d="M8 24h3v3H8zM13 24h3v3h-3zM48 24h3v3h-3zM53 24h3v3h-3zM8 30h3v3H8zM13 30h3v3h-3zM48 30h3v3h-3zM53 30h3v3h-3z"/></svg>'
+
 WA = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>'
 IGL = '<svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f09433"/><stop offset=".5" stop-color="#dc2743"/><stop offset="1" stop-color="#bc1888"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="16.3" cy="7.7" r=".9" fill="#fff"/></svg>'
 IG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>'
@@ -292,14 +298,21 @@ def index():
    <p>Bu web sitesini, medikal estetik uygulamaları hakkında doğru ve anlaşılır bilgiye ulaşmak isteyen bireyler için hazırladım. Amacım, uygulamaların olası faydalarını, risklerini ve sınırlılıklarını bilimsel ve tarafsız bir bakış açısıyla aktarmaktır.</p>
    <p>Mesleki çalışmalarımı Ankara'da sürdürmekteyim.</p>
    <blockquote>Her yüz kendine özgüdür. Doğru yaklaşım, doğru bilgi ve gerçekçi beklentilerle başlar.</blockquote>
-   <h3 class="creds-title">Eğitim ve Mesleki Yetkinlikler</h3>
-   <ul class="creds">
-    <li><b>2008</b>Mersin Fen Lisesi</li>
-    <li><b>2016</b>Hacettepe Üniversitesi Tıp Fakültesi</li>
-    <li><b>2020</b>Eskişehir Osmangazi Üniversitesi, Aile Hekimliği Uzmanlığı</li>
-    <li><b>2026</b>T.C. Sağlık Bakanlığı, Estetik ve Kozmetoloji Sertifikası</li>
-   </ul>
   </div>
+ </div>
+</section>
+
+<section class="journey" aria-labelledby="h-yol">
+ <div class="wrap">
+  <h2 id="h-yol">Eğitim ve Mesleki Yolculuğum</h2>
+  <div class="jr-div" aria-hidden="true"><span></span><svg viewBox="0 0 24 48" width="22" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 4v42"/><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M12 12c5 0 6 4 1.5 5.5S8 22 12 24s5 4 0 6-4 5 0 6"/><path d="M12 12c-3.5-.5-6 1-7 3M12 12c3.5-.5 6 1 7 3"/></svg><span></span></div>
+  <p class="jr-name">Uzm. Dr. Mehmet Şahdalaman</p>
+  <ol class="jr-list">
+   <li><span class="jr-ic" aria-hidden="true">{IC_LISE}</span><span class="jr-y">2008</span><span class="jr-t">Mersin Fen Lisesi</span></li>
+   <li><span class="jr-ic" aria-hidden="true">{IC_UNI}</span><span class="jr-y">2016</span><span class="jr-t">Hacettepe Üniversitesi Tıp Fakültesi</span></li>
+   <li><span class="jr-ic" aria-hidden="true">{IC_KUBBE}</span><span class="jr-y">2020</span><span class="jr-t">Eskişehir Osmangazi Üniversitesi <i>|</i> Aile Hekimliği Uzmanlığı</span></li>
+   <li><span class="jr-ic" aria-hidden="true">{IC_BAKANLIK}</span><span class="jr-y">2026</span><span class="jr-t">T.C. Sağlık Bakanlığı <i>|</i> Estetik ve Kozmetoloji Sertifikası</span></li>
+  </ol>
  </div>
 </section>
 

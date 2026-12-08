@@ -207,6 +207,17 @@
     setTimeout(igGoster, 800);
     if (cookie) new MutationObserver(igGoster).observe(cookie, { attributes: true, attributeFilter: ["hidden"] });
     addEventListener("resize", igGoster);
+  }
+
+  /* Sol altta Google yorumları kutusu (çerez kutusu açıkken gizli, kapatılınca bu oturumda gizli) */
+  const gb = $("#gbadge");
+  if (gb) {
+    const ot = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} } };
+    const gbGoster = () => { if (ot.get("gb-kapali") !== "1") gb.hidden = !!(cookie && !cookie.hidden); };
+    setTimeout(gbGoster, 800);
+    if (cookie) new MutationObserver(gbGoster).observe(cookie, { attributes: true, attributeFilter: ["hidden"] });
+    $(".gbx", gb).addEventListener("click", () => { gb.hidden = true; ot.set("gb-kapali", "1"); });
+    $$("[data-gyorum]", gb).forEach(a => a.addEventListener("click", () => olay(a.dataset.gyorum === "yaz" ? "google_yorum_yaz" : "google_yorumlari_gor")));
     $(".igx", ig).addEventListener("click", () => { ig.hidden = true; oturum.set("ig-kapali", "1"); });
   }
 })();

@@ -14,6 +14,10 @@ def _surum(ad):
             return _hl.md5(open(p, 'rb').read()).hexdigest()[:8]
     return '1'
 VER_CSS, VER_JS = _surum('site.css'), _surum('site.js')
+# Google İşletme Profili: puan ve yorum sayısı elle güncellenir (Google Haritalar'daki değerler)
+GOOGLE_PLACE_ID = 'ChIJ7-9EmjVP0xQRB8ZOdTBNPT0'
+GOOGLE_PUAN = '5,0'
+GOOGLE_YORUM = 52
 SITE = 'https://drmehmetsahdalaman.com'
 AD = 'Uzm. Dr. Mehmet Şahdalaman'
 ROL = 'Aile hekimliği uzmanı, medikal estetik sertifikalı hekim'
@@ -162,6 +166,15 @@ def foot():
  <div class="copy">© <span data-yil>{BUGUN.year}</span> {AD}. Tüm hakları saklıdır.<span class="cerez-wrap">, <button type="button" data-cerez>çerez tercihleri</button></span></div>
 </footer>
 <a class="wafloat" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">{WA}</a>
+<div class="gbadge" id="gbadge" hidden>
+ <a class="gb-main" href="https://search.google.com/local/reviews?placeid={GOOGLE_PLACE_ID}" target="_blank" rel="noopener" data-gyorum="gor">
+  <span class="gb-t">Google yorumları</span>
+  <span class="gb-r"><b>{GOOGLE_PUAN}</b><span class="gb-s" aria-hidden="true">★★★★★</span></span>
+  <span class="gb-c">{GOOGLE_YORUM} yorum</span>
+ </a>
+ <a class="gb-yaz" href="https://search.google.com/local/writereview?placeid={GOOGLE_PLACE_ID}" target="_blank" rel="noopener" data-gyorum="yaz">Yorum yaz</a>
+ <button type="button" class="gbx" aria-label="Google yorumları kutusunu kapat">×</button>
+</div>
 <div class="igpill" id="igpill" hidden><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">{IG}<span><span class="ig-on">Instagram'da takip edin </span><b>@uzmdrmehmetsah</b></span></a><button type="button" class="igx" aria-label="Instagram bildirimini kapat">×</button></div>
 <div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Çerez tercihi" hidden>
  <p>Sitenin nasıl kullanıldığını anlamak için, izin verirseniz Google Analytics çerezlerini kullanıyorum. Bu çerezler sağlık bilgisi toplamaz. Ayrıntılar <a href="kvkk.html#cerezler">çerez politikasında</a>.</p>

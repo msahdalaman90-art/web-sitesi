@@ -165,7 +165,14 @@ def foot():
  </div>
  <div class="copy">© <span data-yil>{BUGUN.year}</span> {AD}. Tüm hakları saklıdır.<span class="cerez-wrap">, <button type="button" data-cerez>çerez tercihleri</button></span></div>
 </footer>
-<a class="wafloat" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">{WA}</a>
+<div class="wabubble" id="wabubble" hidden>
+ <a data-wa href="#" target="_blank" rel="noopener">
+  <span class="wb-av"><img src="img/doktor-kucuk.jpg" alt="" width="44" height="44" loading="lazy"><i aria-hidden="true"></i></span>
+  <span class="wb-tx"><b>{AD}</b><small>Medikal Estetik</small><span>Merhaba, size nasıl yardımcı olabilirim?</span></span>
+ </a>
+ <button type="button" class="wbx" aria-label="WhatsApp mesajını kapat">×</button>
+</div>
+<a class="wafloat" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">{WA}<span class="wa-dot" aria-hidden="true"></span></a>
 <div class="gbadge" id="gbadge" hidden>
  <a class="gb-main" href="https://search.google.com/local/reviews?placeid={GOOGLE_PLACE_ID}" data-gyorum="gor" aria-haspopup="dialog">
   <span class="gb-t">Google yorumları</span>

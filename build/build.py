@@ -181,23 +181,7 @@ def foot():
  </div>
  <div class="copy">© <span data-yil>{BUGUN.year}</span> {AD}. Tüm hakları saklıdır.<span class="cerez-wrap">, <button type="button" data-cerez>çerez tercihleri</button></span></div>
 </footer>
-<div class="wabubble" id="wabubble" hidden>
- <a data-wa href="#" target="_blank" rel="noopener">
-  <span class="wb-av"><img src="img/doktor-kucuk.jpg" alt="" width="44" height="44" loading="lazy"><i aria-hidden="true"></i></span>
-  <span class="wb-tx"><b>{AD}</b><small>Medikal Estetik</small><span>Merhaba, size nasıl yardımcı olabilirim?</span></span>
- </a>
- <button type="button" class="wbx" aria-label="WhatsApp mesajını kapat">×</button>
-</div>
-<a class="wafloat" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">{WA}<span class="wa-dot" aria-hidden="true"></span></a>
-<div class="gbadge" id="gbadge" hidden>
- <a class="gb-main" href="https://search.google.com/local/reviews?placeid={GOOGLE_PLACE_ID}" data-gyorum="gor" aria-haspopup="dialog">
-  <span class="gb-t">Google yorumları</span>
-  <span class="gb-r"><b>{GOOGLE_PUAN}</b><span class="gb-s" aria-hidden="true">★★★★★</span></span>
-  <span class="gb-c">{GOOGLE_YORUM} yorum</span>
- </a>
- <a class="gb-yaz" href="https://search.google.com/local/writereview?placeid={GOOGLE_PLACE_ID}" target="_blank" rel="noopener" data-gyorum="yaz">Yorum yaz</a>
- <button type="button" class="gbx" aria-label="Google yorumları kutusunu kapat">×</button>
-</div>
+<a class="wafloat" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">{WA}</a>
 <dialog class="gmodal" id="gmodal" aria-labelledby="gm-h">
  <div class="gm-head">
   <div><h2 id="gm-h">Google yorumları</h2><p class="gm-sum"><b>{GOOGLE_PUAN}</b><span class="gb-s" aria-hidden="true">★★★★★</span><span>{GOOGLE_YORUM} yorum</span></p></div>
@@ -211,7 +195,6 @@ def foot():
  <div class="gm-head"><div><h2 id="igm-h">Instagram</h2></div><a class="btn gm-yaz" id="igm-ac" href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram'da aç</a><button type="button" class="gm-x" aria-label="Videoyu kapat">×</button></div>
  <div class="igm-body"></div>
 </dialog>
-<div class="igpill" id="igpill" hidden><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">{IG}<span><span class="ig-on">Instagram'da takip edin </span><b>@uzmdrmehmetsah</b></span></a><button type="button" class="igx" aria-label="Instagram bildirimini kapat">×</button></div>
 <div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Çerez tercihi" hidden>
  <p>Sitenin nasıl kullanıldığını anlamak için, izin verirseniz Google Analytics çerezlerini kullanıyorum. Bu çerezler sağlık bilgisi toplamaz. Ayrıntılar <a href="kvkk.html#cerezler">çerez politikasında</a>.</p>
  <div class="row"><button class="btn" type="button" data-cerez-karar="kabul">Kabul ediyorum</button><button class="btn line" type="button" data-cerez-karar="red">Reddediyorum</button></div>
@@ -352,6 +335,20 @@ def index():
   <h3 class="vid-kaynak">Instagram</h3>
   <div class="vids shorts">{igvids}</div>
   <p style="margin-top:20px"><a class="btn line" data-ig href="https://www.instagram.com/uzmdrmehmetsah/reels/" target="_blank" rel="noopener">Tüm videolar Instagram'da</a></p>
+ </div>
+</section>
+
+<section class="dijital" aria-labelledby="h-dij">
+ <div class="wrap">
+  <div class="dj-box">
+   <p class="dj-k">Dijital platformlar</p>
+   <h2 id="h-dij">{AD}</h2>
+   <ul class="dj-list">
+    <li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener"><span class="dj-c">{IG}</span><span class="dj-l">Instagram</span></a></li>
+    <li><a href="https://search.google.com/local/reviews?placeid={GOOGLE_PLACE_ID}" data-gyorum-ac target="_blank" rel="noopener"><span class="dj-c"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19" fill="currentColor">G</text></svg></span><span class="dj-l">Google</span></a></li>
+    <li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener"><span class="dj-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></span><span class="dj-l">YouTube</span></a></li>
+   </ul>
+  </div>
  </div>
 </section>
 

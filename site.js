@@ -192,4 +192,14 @@
   } else {
     $$("[data-cerez]").forEach(b => b.closest(".cerez-wrap") ? b.closest(".cerez-wrap").remove() : b.remove());
   }
+
+  /* Alt ortada Instagram bildirimi (çerez kutusu kapalıyken görünür, kapatılınca bu oturumda gizli kalır) */
+  const ig = $("#igpill");
+  if (ig) {
+    const oturum = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} } };
+    const igGoster = () => { if (oturum.get("ig-kapali") !== "1") ig.hidden = !!(cookie && !cookie.hidden); };
+    setTimeout(igGoster, 1200);
+    if (cookie) new MutationObserver(igGoster).observe(cookie, { attributes: true, attributeFilter: ["hidden"] });
+    $(".igx", ig).addEventListener("click", () => { ig.hidden = true; oturum.set("ig-kapali", "1"); });
+  }
 })();

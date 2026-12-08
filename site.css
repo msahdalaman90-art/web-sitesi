@@ -377,10 +377,18 @@ body.menu-acik .cookie,body.menu-acik .wafloat{display:none}
 .about .creds li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:baseline}
 .about .creds b{display:inline;color:var(--gold-d)}
 @media(min-width:761px){.about .grid{align-items:start}.about .portrait{position:sticky;top:100px}}
-/* Instagram bandı (ana sayfa ortası) */
-.igband{padding:clamp(44px,6vw,72px) 0;text-align:center;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.igband .iglogo{display:inline-block;margin-bottom:14px}
-.igband .iglogo svg{display:block;width:64px;height:64px}
-.igband h2{font:400 clamp(26px,3.2vw,36px)/1.2 Marcellus,Georgia,serif;color:var(--navy);margin:0 0 10px}
-.igband p{color:var(--grey);margin:0 auto 22px;max-width:52ch}
-.igband .igbtn{font-size:16.5px;min-height:52px;padding:0 26px;margin:0}
+/* Instagram bildirimi: alt ortada, kapatılabilir */
+.igpill{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;max-width:calc(100vw - 104px);border-radius:4px;background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);box-shadow:0 8px 24px -6px rgb(188 24 136/.45);animation:igin .35s ease-out}
+.igpill[hidden]{display:none}
+.igpill a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 14px;color:#fff;text-decoration:none;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.igpill a span{overflow:hidden;text-overflow:ellipsis}
+.igpill a b{font-weight:600}
+.igpill svg{flex:none;width:20px;height:20px}
+.igpill .igx{flex:none;width:40px;height:44px;border:0;background:none;color:#fff;font-size:22px;line-height:1;cursor:pointer;opacity:.85}
+.igpill .igx:hover,.igpill .igx:focus-visible{opacity:1}
+.igpill a:focus-visible,.igpill .igx:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+body.menu-acik .igpill{display:none}
+@keyframes igin{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.igpill{animation:none}}
+@media(max-width:600px){.igpill{bottom:24px;max-width:calc(100vw - 148px)}.igpill a{font-size:14px;gap:8px;padding-left:12px}.igpill .ig-on{display:none}.igpill .igx{width:34px}}
+@media(max-width:380px){.igpill a{font-size:13px;gap:6px;padding-left:10px}.igpill .igx{width:30px}}

@@ -338,20 +338,6 @@ def index():
  </div>
 </section>
 
-<section class="dijital" aria-labelledby="h-dij">
- <div class="wrap">
-  <div class="dj-box">
-   <p class="dj-k">Dijital platformlar</p>
-   <h2 id="h-dij">{AD}</h2>
-   <ul class="dj-list">
-    <li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener"><span class="dj-c">{IG}</span><span class="dj-l">Instagram</span></a></li>
-    <li><a href="https://search.google.com/local/reviews?placeid={GOOGLE_PLACE_ID}" data-gyorum-ac target="_blank" rel="noopener"><span class="dj-c"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19" fill="currentColor">G</text></svg></span><span class="dj-l">Google</span></a></li>
-    <li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener"><span class="dj-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></span><span class="dj-l">YouTube</span></a></li>
-   </ul>
-  </div>
- </div>
-</section>
-
 <section class="band ivory faqband" aria-labelledby="h-faq">
  <div class="wrap grid">
   <div>
@@ -396,6 +382,19 @@ def index():
    <p class="msg" id="fmsg" role="status"></p>
    <button class="btn" type="submit">Gönder</button>
   </form>
+ </div>
+</section>
+<section class="dijital" aria-labelledby="h-dij">
+ <div class="wrap">
+  <div class="dj-box">
+   <p class="dj-k">Dijital platformlar</p>
+   <h2 id="h-dij">{AD}</h2>
+   <ul class="dj-list">
+    <li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener"><span class="dj-c">{IG}</span><span class="dj-l">Instagram</span></a></li>
+    <li><a href="https://search.google.com/local/reviews?placeid={GOOGLE_PLACE_ID}" data-gyorum-ac target="_blank" rel="noopener"><span class="dj-c"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19" fill="currentColor">G</text></svg></span><span class="dj-l">Google</span></a></li>
+    <li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener"><span class="dj-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></span><span class="dj-l">YouTube</span></a></li>
+   </ul>
+  </div>
  </div>
 </section>
 </main>

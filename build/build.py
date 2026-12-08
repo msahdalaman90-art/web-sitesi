@@ -5,6 +5,15 @@ import runpy, os, html, json, datetime
 B = os.path.dirname(os.path.abspath(__file__))
 O = os.environ.get('OUT', '/home/claude/site')
 STATIK = os.environ.get('STATIC', '')  # doluysa site.css, site.js, img/, CNAME buradan O'ya kopyalanır
+import hashlib as _hl
+def _surum(ad):
+    # dosya içeriğinden kısa sürüm kodu: dosya değişince tarayıcı önbelleği yenilenir
+    for d in (STATIK, O):
+        p = os.path.join(d, ad) if d else ''
+        if p and os.path.exists(p):
+            return _hl.md5(open(p, 'rb').read()).hexdigest()[:8]
+    return '1'
+VER_CSS, VER_JS = _surum('site.css'), _surum('site.js')
 SITE = 'https://drmehmetsahdalaman.com'
 AD = 'Uzm. Dr. Mehmet Şahdalaman'
 ROL = 'Aile hekimliği uzmanı, medikal estetik sertifikalı hekim'
@@ -102,7 +111,7 @@ def head(title, desc, path, jsonld=(), ana=False):
 {pre}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v={VER_CSS}">
 {ld}</head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
@@ -158,7 +167,7 @@ def foot():
  <p>Sitenin nasıl kullanıldığını anlamak için, izin verirseniz Google Analytics çerezlerini kullanıyorum. Bu çerezler sağlık bilgisi toplamaz. Ayrıntılar <a href="kvkk.html#cerezler">çerez politikasında</a>.</p>
  <div class="row"><button class="btn" type="button" data-cerez-karar="kabul">Kabul ediyorum</button><button class="btn line" type="button" data-cerez-karar="red">Reddediyorum</button></div>
 </div>
-<script src="site.js" defer></script>
+<script src="site.js?v={VER_JS}" defer></script>
 </body>
 </html>
 '''

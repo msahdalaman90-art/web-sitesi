@@ -414,3 +414,28 @@ body.menu-acik .gbadge{display:none}
 /* Mobilde: Google kutusu Instagram'ın üstünde, sola yaslı ve sade */
 @media(max-width:600px){.gbadge{left:12px;bottom:80px;font-size:13px}.gb-main{padding:7px 10px}.gb-t{display:none}.gb-r b{font-size:15px}.gb-s{font-size:13px}.gb-yaz{padding:0 11px}}
 @media(min-width:601px) and (max-width:1000px){.gbadge{bottom:84px}}
+/* Google yorumları penceresi */
+body.modal-acik{overflow:hidden}
+.gmodal{width:min(640px,calc(100vw - 24px));max-height:min(86vh,820px);padding:0;border:0;border-radius:8px;box-shadow:0 30px 80px -20px rgb(5 10 25/.6);color:var(--ink);overflow:hidden}
+.gmodal[open]{display:flex;flex-direction:column}
+.gmodal::backdrop{background:rgb(10 16 32/.6)}
+.gm-head{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.gm-head>div{flex:1;min-width:0}
+.gm-head h2{font:400 22px/1.2 Marcellus,Georgia,serif;color:var(--navy);margin:0 0 4px}
+.gm-sum{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;color:var(--grey)}
+.gm-sum b{font-size:18px;color:var(--navy)}
+.gm-yaz{min-height:42px;padding:0 16px;font-size:14.5px}
+.gm-x{border:0;background:none;font-size:26px;line-height:1;width:40px;height:40px;cursor:pointer;color:var(--grey)}
+.gm-x:hover{color:var(--navy)}
+.gm-list{overflow-y:auto;padding:6px 20px;flex:1}
+.gm-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.gm-item:last-child{border-bottom:0}
+.gm-top{display:flex;align-items:center;gap:10px;font-size:14.5px}
+.gm-top b{color:var(--navy);font-weight:600}
+.gm-av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--gold-l);color:var(--gold-d);font-weight:600}
+.gm-top .gb-s{margin-left:auto;font-size:13px}
+.gm-item p{margin:8px 0 0 42px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.gm-yuk{color:var(--grey);padding:20px 0;margin:0}
+.gm-foot{margin:0;padding:12px 20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--grey);background:var(--ivory)}
+.gm-foot a{color:var(--navy)}
+@media(max-width:600px){.gm-head{flex-wrap:wrap;padding:14px 16px}.gm-yaz{order:3;width:100%;justify-content:center}.gm-list{padding:4px 16px}.gm-item p{margin-left:0}}

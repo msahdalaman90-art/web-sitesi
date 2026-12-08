@@ -218,6 +218,27 @@
     if (cookie) new MutationObserver(gbGoster).observe(cookie, { attributes: true, attributeFilter: ["hidden"] });
     $(".gbx", gb).addEventListener("click", () => { gb.hidden = true; ot.set("gb-kapali", "1"); });
     $$("[data-gyorum]", gb).forEach(a => a.addEventListener("click", () => olay(a.dataset.gyorum === "yaz" ? "google_yorum_yaz" : "google_yorumlari_gor")));
+  }
+
+  /* Google yorumları penceresi: siteden çıkmadan yorumları gösterir */
+  const gm = $("#gmodal"), gmAc = $("#gbadge .gb-main");
+  if (gm && gmAc && typeof gm.showModal === "function") {
+    let yuklendi = false;
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const yukle = async () => {
+      if (yuklendi) return; yuklendi = true;
+      const liste = $("#gm-list", gm);
+      try {
+        const r = await fetch("google-yorumlar.json", { cache: "no-cache" });
+        const v = await r.json();
+        liste.innerHTML = v.yorumlar.map(y => `<article class="gm-item"><div class="gm-top"><span class="gm-av" aria-hidden="true">${esc(y.ad.charAt(0))}</span><b>${esc(y.ad)}</b><span class="gb-s" role="img" aria-label="${y.puan} yıldız">${"★".repeat(y.puan)}</span></div>${y.metin ? `<p>${esc(y.metin).replace(/\n+/g, "<br>")}</p>` : ""}</article>`).join("");
+      } catch { yuklendi = false; liste.innerHTML = '<p class="gm-yuk">Yorumlar şu an yüklenemedi. Aşağıdaki bağlantıdan Google\'da görebilirsiniz.</p>'; }
+    };
+    gmAc.addEventListener("click", e => { e.preventDefault(); gm.showModal(); document.body.classList.add("modal-acik"); yukle(); });
+    $(".gm-x", gm).addEventListener("click", () => gm.close());
+    gm.addEventListener("click", e => { if (e.target === gm) gm.close(); });
+    gm.addEventListener("close", () => document.body.classList.remove("modal-acik"));
+    $$("[data-gyorum]", gm).forEach(a => a.addEventListener("click", () => olay("google_yorum_yaz")));
     $(".igx", ig).addEventListener("click", () => { ig.hidden = true; oturum.set("ig-kapali", "1"); });
   }
 })();

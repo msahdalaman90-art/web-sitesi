@@ -515,3 +515,4 @@ body.menu-acik .wabubble{display:none}
 .igm-body{flex:1;overflow:auto;background:#fafafa}
 .igm-body iframe{display:block;width:100%;height:min(78vh,760px);border:0;background:#fff}
 .igmodal .gm-head h2{font-size:18px;line-height:1.3}.igf-in{justify-content:flex-start}
+body.modal-acik .wabubble,body.modal-acik .gbadge,body.modal-acik .igpill,body.modal-acik .wafloat{visibility:hidden}

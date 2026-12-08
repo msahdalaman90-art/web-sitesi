@@ -556,3 +556,18 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 .dijital{padding:clamp(40px,5vw,66px) 0}
 .dijital h2{margin-bottom:20px}
 .dj-k{margin-bottom:8px}
+/* uygulama kartları — kapak görselli */
+.cards{gap:22px}
+.card.kart{padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;gap:0;background:#fff;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card.kart:hover{transform:translateY(-3px);border-color:var(--gold-m);box-shadow:0 22px 40px -26px rgb(12 36 66/.45)}
+.card.kart img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#eee}
+.card.kart .kb{display:flex;flex-direction:column;gap:6px;padding:18px 20px 18px;flex:1}
+.card.kart h4{font-size:20px;line-height:1.25}
+.card.kart p{font-size:14.5px;line-height:1.5}
+.card.kart .more{padding-top:8px;color:var(--gold-d);font-weight:600}
+.card.kart:hover .more{color:var(--navy)}
+.card.kart h4 a:focus-visible{outline:none}
+.card.kart:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.card.kart,.card.kart:hover{transition:none;transform:none}}
+@media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card.kart .kb{padding:12px 12px 14px}.card.kart h4{font-size:16px}.card.kart p{font-size:13px}.card.kart .more{font-size:13px}}
+@media(max-width:380px){.cards{grid-template-columns:minmax(0,1fr)}}

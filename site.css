@@ -548,3 +548,7 @@ body.modal-acik .wabubble,body.modal-acik .gbadge,body.modal-acik .igpill,body.m
 .dj-box{background:none;border-radius:0;padding:0;max-width:none}
 .dijital h2{font:400 clamp(24px,3vw,34px)/1.2 Marcellus,Georgia,serif;margin-bottom:26px}
 .dj-c{width:64px;height:64px}
+/* Dijital platformlar sayfanın sonunda: lacivert zemin altbilgiye kesintisiz devam eder */
+.dijital{background:radial-gradient(120% 140% at 50% 0,#14223f 0,var(--deep) 75%);border-top:0}
+.dijital::after{display:none}
+main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18)}

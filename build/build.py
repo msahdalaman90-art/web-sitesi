@@ -227,15 +227,40 @@ YAZILAR = [
     ('Sıvı yüz germe', 'Sıvı yüz germe mi, cerrahi mi?', 'Hangi durumda hangisi düşünülür, sınırları nelerdir?'),
 ]
 
+KISA = {
+    'botoks': 'Mimik çizgileri ve botulinum toksini hakkında bilgiler.',
+    'masseter-botoksu': 'Diş sıkma, çene kası ve yüz hattı üzerine bilgiler.',
+    'terleme-botoksu': 'Aşırı terleme (hiperhidroz) ve botoks yaklaşımı.',
+    'dolgu': 'Yüz anatomisi, hacim kaybı ve dolgu uygulamaları.',
+    'goz-alti-isik-dolgusu': 'Göz altı çukurluğu ve morluk görünümü hakkında.',
+    'ameliyatsiz-burun-estetigi': 'Dolguyla burun profilinin dengelenmesi.',
+    'sivi-yuz-germe': 'Ameliyatsız yüz gençleştirme yaklaşımları.',
+    'genclik-asisi': 'Cilt kalitesi ve nemlenmeye yönelik enjeksiyonlar.',
+    'somon-dna': 'Polinükleotitler ve cilt yenilenmesi hakkında.',
+    'kolajen-asisi': 'Kolajen üretimini destekleyen biyostimülanlar.',
+    'eksozom': 'Eksozom içerikli cilt uygulamaları hakkında bilgiler.',
+    'mezoterapi': 'Cilt ve saç için mikroenjeksiyon yaklaşımı.',
+    'prp': 'Kendi kanınızdan hazırlanan plazma uygulaması.',
+    'cene-alti-yag-eritme': 'Çene altı dolgunluğu ve lipoliz uygulaması.',
+    'kimyasal-peeling': 'Leke, doku ve ton eşitsizliğine yönelik peeling.',
+    'dermapen': 'Mikroiğneleme ile cilt yenilenmesi hakkında.',
+    'medikal-cilt-bakimi': 'Hekim kontrolünde düzenli cilt bakımı.',
+    'lazer': 'Epilasyon, leke ve damar için lazer uygulamaları.',
+    'hifu': 'Odaklı ultrasonla cilt sıkılaştırma hakkında.',
+    'radyofrekans': 'Isı enerjisiyle cilt sıkılaştırma yaklaşımı.',
+    'ip-aski': 'Eriyebilir iplerle yüz askılama hakkında bilgiler.',
+}
+
+
 def index():
     cards = ''
     for g in GR:
         ts = [t for t in T if t['grup'] == g]
         cards += f'<div class="grp"><h3>{e(g)}<small>{len(ts)} uygulama</small></h3><div class="cards">'
         for t in ts:
-            cards += (f'<article class="card"><h4><a href="{t["slug"]}.html">{e(t["ad"])}</a></h4><p>{e(t["ozet"])}</p>'
-                      f'<dl><dt>Etki</dt><dd>{e(t["etki"])}</dd><dt>Süre</dt><dd>{e(t["sure"])}</dd><dt>Yapamaz</dt><dd>{e(t["yapamaz"])}</dd></dl>'
-                      f'<span class="more">Ayrıntılı bilgi ve sorular</span></article>')
+            cards += (f'<article class="card kart"><img src="img/kart/{t["slug"]}.jpg" alt="" loading="lazy" width="480" height="360">'
+                      f'<div class="kb"><h4><a href="{t["slug"]}.html">{e(t["ad"])}</a></h4><p>{e(KISA.get(t["slug"], t["ozet"]))}</p>'
+                      f'<span class="more">Ayrıntılı bilgi <span aria-hidden="true">→</span></span></div></article>')
         cards += '</div></div>'
     chips = ''.join(f'<a href="sik-sorulan-sorular.html#{t["slug"]}">{e(t["ad"])}<small>{soru_etiketi(t)}</small></a>' for t in T)
     vids = ''.join(

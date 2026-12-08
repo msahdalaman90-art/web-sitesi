@@ -262,7 +262,7 @@ def index():
         f'<div class="cap"><h3>{e(a)}</h3></div></article>' for vid, a in YT_VIDEOLAR)
     igvids = ''.join(
         f'<article class="vid short ig"><button type="button" class="frame igf" data-ig-id="{kod}" aria-label="{e(a)} Instagram videosunu aç">'
-        f'<span class="igf-in"><span class="igf-logo">{IG}</span></span><span class="playbtn">{PLAY}</span></button>'
+        f'<img src="img/ig/{kod}.jpg" alt="" loading="lazy" width="357" height="637"><span class="igf-in"><span class="igf-logo">{IG}</span></span><span class="playbtn">{PLAY}</span></button>'
         f'<div class="cap"><h3>{e(a)}</h3></div></article>' for kod, a in IG_VIDEOLAR)
     if YAYIN:
         posts = ''.join(post_kart(y) for y in YAYIN[:3])

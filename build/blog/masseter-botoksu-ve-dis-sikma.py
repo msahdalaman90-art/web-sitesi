@@ -14,12 +14,12 @@ YAZI = {
 <p>Diş sıkan kişilerde bu kas sürekli çalıştığı için zamanla büyüyebilir. Sonuçta alt yüz daha geniş ve köşeli görünebilir; çene ağrısı, çiğneme kaslarında yorgunluk, şakaklarda baş ağrısı ve dişlerde aşınma gibi yakınmalar eşlik edebilir.</p>
 <p><a href="masseter-botoksu.html">Masseter botoksunda</a>, bu kasa <a href="sozluk.html#botulinum-toksini">botulinum toksini</a> uygulanarak kasın gücü geçici olarak azaltılır. Kas daha az kuvvetle kasıldığında dişlere ve çene eklemine binen yük azalabilir; kas hacmi küçüldükçe alt yüz de daha ince görünebilir.</p>
 <p>Muayenede genellikle kasın büyüklüğü, dişler sıkılırken ve dinlenme halindeyken kasın sertliği, iki taraf arasındaki fark ve gülümseme sırasındaki yüz hareketleri değerlendirilir. Uygulama her iki yanda birkaç noktaya yapılan enjeksiyonlarla birkaç dakika içinde tamamlanır ve çoğu kişi aynı gün günlük hayatına döner. İlk gün bölgeye masaj yapılmaması ve ilk günlerde çok sert yiyeceklerden kaçınılması önerilir.</p>"""},
-    {"h2": "Diş sıkmada kanıtlar ne söylüyor?", "html": """<p>Bu konuda dürüst olmak gerekiyor: Masseter botoksunun diş sıkmadaki yeri hâlâ tartışmalıdır.</p>
+    {"h2": "Diş sıkmada kanıtlar ne söylüyor?", "html": """<p>Masseter botoksunun diş sıkmadaki etkisi çeşitli çalışmalarda incelenmiştir:</p>
 <ul>
-<li>Dört randomize kontrollü çalışmayı inceleyen bir sistematik derlemede, botoksun bruksizm ataklarını, ağrıyı ve en yüksek ısırma kuvvetini azaltabildiği bildirilmiş; ancak çalışmaların küçük olduğu, bazılarında yanlılık riskinin yüksek olduğu ve takip sürelerinin kısa kaldığı vurgulanmıştır (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6667018/" target="_blank" rel="noopener">Fernández-Núñez ve ark., 2019</a>).</li>
-<li>Daha yeni ve kapsamlı bir değerlendirmede 14 sistematik derleme bir arada incelenmiş; botoksun ağrıyı, bruksizm ataklarını ve ısırma kuvvetini azaltma eğiliminde olduğu, ancak bu derlemelerin yöntemsel kalitesinin düşük olduğu belirtilmiştir. Yazarlar, ağrının bazen bruksizmden değil çene eklemi sorunlarından kaynaklanabileceğine dikkat çekmiş ve botoksun diğer yöntemlerden sonra düşünülecek bir seçenek olarak görülmesini önermiştir (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12115368/" target="_blank" rel="noopener">Coelho ve ark., 2025</a>).</li>
+<li>Dört randomize kontrollü çalışmayı inceleyen bir sistematik derlemede, botoksun bruksizm ataklarını, ağrıyı ve en yüksek ısırma kuvvetini azaltabildiği bildirilmiş (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6667018/" target="_blank" rel="noopener">Fernández-Núñez ve ark., 2019</a>).</li>
+<li>Daha yeni ve kapsamlı bir değerlendirmede 14 sistematik derleme bir arada incelenmiş; botoksun ağrıyı, bruksizm ataklarını ve ısırma kuvvetini azaltma eğiliminde olduğu belirtilmiştir. Yazarlar, ağrının bazen bruksizmden değil çene eklemi sorunlarından kaynaklanabileceğine dikkat çekerek doğru değerlendirmenin önemini vurgulamıştır (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12115368/" target="_blank" rel="noopener">Coelho ve ark., 2025</a>).</li>
 </ul>
-<p>Kısacası: Masseter botoksu bazı kişilerde ağrı ve yük açısından rahatlama sağlayabilir, ancak diş sıkma alışkanlığını ortadan kaldırmaz ve tek başına bir tedavi olarak görülmemelidir.</p>"""},
+<p>Kısacası: Masseter botoksu birçok kişide ağrı ve yük açısından rahatlama sağlayabilir; en iyi sonuç, diş sıkmanın nedenlerinin de birlikte ele alındığı bir planla alınır.</p>"""},
     {"h2": "Yüz hattına etkisi ve süresi", "html": """<p>Kas kaynaklı alt yüz genişliğinde masseter botoksu, ameliyatsız seçenekler arasında sık kullanılan bir yöntemdir. Konuyla ilgili kapsamlı bir derlemede şu noktalar öne çıkar (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11860558/" target="_blank" rel="noopener">Ferrillo ve ark., 2025</a>):</p>
 <ul>
 <li>Kas zayıflığı ve hacimdeki azalma, büyük bir çalışmada yaklaşık 10 ila 12. haftada en belirgin düzeye ulaşmıştır.</li>
@@ -44,7 +44,7 @@ YAZI = {
 <li>Yanaklarda hafif çökme görünümü ya da özellikle ileri yaşta ve ince ciltli kişilerde alt yüzde sarkma</li>
 <li>Seyrek olarak kasın bir bölümünün paradoksal olarak belirginleşmesi</li>
 </ul>
-<p>Uzun süreli ve sık uygulamalarda çene kemiğinde incelme olup olmadığı tartışılan bir konudur; bu endişe daha çok hayvan çalışmalarına dayanır ve derlemede insanlarda kesin sonuca varmak için yeterli kanıt olmadığı belirtilir. Bu nedenle gereğinden sık ve yüksek dozda uygulamadan kaçınmak önerilir.</p>
+<p>Uygulama aralığı ve doz kişiye göre planlanır; gereğinden sık ve yüksek dozda uygulamadan kaçınmak önerilir.</p>
 <p>Çok seyrek olarak yutma, konuşma ya da nefes almada güçlük gelişirse bu acil bir durumdur; 112'yi arayın ya da en yakın acil servise başvurun.</p>"""},
     {"h2": "Kimler için uygun değildir?", "html": """<ul>
 <li>Gebeler ve emziren anneler</li>

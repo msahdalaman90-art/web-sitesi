@@ -25,8 +25,8 @@ YAZI = {
 </ul>
 <p>Sıvı yüz germe planı çoğunlukla derin destek noktalarına odaklandığı için, tek başına dudak dolgusuna göre daha uzun süre fark edilmesi beklenebilir. Ancak bu kesin bir kural değil, genel bir eğilimdir.</p>
 <p>Bir başka pratik nokta da şu: Sıvı yüz germede tüm bölgeler aynı anda "bitmez". Örneğin botoksun etkisi birkaç ay içinde azalırken elmacık desteği hâlâ yerinde olabilir. Bu nedenle kontrol muayenelerinde yüzün bütününe bakıp yalnızca gerçekten değişen bölgeleri ele almak, gereksiz ürün kullanımını azaltır.</p>"""},
-    {"h2": "Ürünün vücutta kalması ile etkinin sürmesi aynı şey mi?", "html": """<p>Hayır, ve bu ayrım önemli. Görüntüleme çalışmaları, hyaluronik asidin bazı kişilerde beklenenden çok daha uzun süre dokuda kalabildiğini göstermiştir. Orta yüze dolgu yapılmış 33 kişinin manyetik rezonans (MR) görüntülerinin incelendiği bir çalışmada, son uygulamadan en az iki yıl sonra bile hiçbir kişide dolgunun tamamen kaybolmadığı görülmüş; bazı kişilerde uygulamanın üzerinden beş yıldan fazla zaman geçmişti (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11250456/" target="_blank" rel="noopener">Master ve ark., 2024</a>).</p>
-<p>Bu bulgunun iki anlamı var:</p>
+    {"h2": "Ürünün vücutta kalması ile etkinin sürmesi aynı şey mi?", "html": """<p>Hayır, ve bu ayrım önemli. Görünür etki azaldığında, ürünün bir kısmı daha az hacim tutarak dokuda kalmaya devam edebilir. Bu, uygulamanın planlanmasında dikkate alınan bir noktadır.</p>
+<p>Bunun pratikteki anlamı şudur:</p>
 <ul>
 <li>Görünür etkinin azalması, ürünün tamamen gittiği anlamına gelmez. Ürün daha az hacim tutarak dokuda kalabilir.</li>
 <li>Üst üste sık aralıklarla ürün eklemek, zamanla birikime ve yüzde ağırlaşmaya yol açabilir. Bu nedenle tekrar kararı takvime göre değil, muayenedeki bulgulara göre verilmelidir.</li>
@@ -67,7 +67,6 @@ YAZI = {
     ("Etki geçince yüzüm eskisinden kötü mü görünür?", "Hayır. Ürünlerin etkisi azaldıkça yüz kademeli olarak önceki haline, yaşın getirdiği değişikliklerle birlikte döner. Uygulamayı bırakmak sarkmayı hızlandırmaz."),
   ],
   "kaynaklar": [
-    {"ad": "Master M. ve ark. Hyaluronic Acid Filler Longevity in the Mid-face: A Review of 33 Magnetic Resonance Imaging Studies. Plast Reconstr Surg Glob Open, 2024", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11250456/"},
     {"ad": "Akinbiyi T. ve ark. Better Results in Facial Rejuvenation with Fillers. Plast Reconstr Surg Glob Open, 2020", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7647625/"},
     {"ad": "American Society of Plastic Surgeons (ASPS). How long do dermal fillers last?, 2021", "url": "https://www.plasticsurgery.org/news/blog/how-long-do-dermal-fillers-last"},
     {"ad": "American Academy of Dermatology (AAD). Botulinum toxin therapy: FAQs", "url": "https://www.aad.org/public/cosmetic/wrinkles/botulinum-toxin-faqs"},

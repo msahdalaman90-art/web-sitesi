@@ -17,8 +17,8 @@ YAZI = {
 <li><strong>Hekime bağlı nedenler:</strong> Deneyim eksikliği, yüz estetiğinin yanlış değerlendirilmesi</li>
 </ul>
 <p>Derlemede ayrıca, kısmen emilmiş dolguyu "tamamlamak" için kısa aralıklarla tekrarlanan uygulamaların ürün birikimine yol açabileceği vurgulanır. Bir başka sık tuzak da her çizgiyi ayrı ayrı doldurmaya çalışmaktır. Örneğin <a href="sozluk.html#nazolabial-cizgi">nazolabial çizgi</a> çoğu zaman orta yüzdeki destek kaybının bir sonucudur; çizginin kendisini doldurmaya devam etmek, yüzün alt kısmını ağırlaştırabilir.</p>"""},
-    {"h2": "Dolgu sanıldığından uzun kalabilir", "html": """<p>Hyaluronik asit dolguların görünür etkisinin, ürün ve bölgeye göre genellikle 6 ila 18 ay sürdüğü söylenir. Ancak son yıllarda yapılan görüntüleme çalışmaları, ürünün bir kısmının dokuda bundan çok daha uzun süre kalabileceğini düşündürüyor.</p>
-<p>Orta yüzüne dolgu yapılmış 33 kişinin manyetik rezonans (MR) görüntülerinin incelendiği bir çalışmada, tüm kişilerde dolgu saptanmış; en az iki yıl önce uygulanan dolgunun hiçbirinde tam olarak kaybolmadığı görülmüştür. Bazı kişilerde son uygulamanın üzerinden 8–15 yıl geçmiş olmasına rağmen ürün izlenmiştir. Yazarlar, bu bulguların "tamamlama" uygulamalarının yeniden düşünülmesi gerektiğini gösterdiğini belirtir (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11250456/" target="_blank" rel="noopener">Master ve ark., 2024</a>). Çalışma küçük ve tek merkezlidir; kalan ürünün görünüme ne kadar katkı sağladığı da net değildir. Yine de pratikteki mesajı önemlidir: "Dolgum bitti" hissi, ürünün tamamen gittiği anlamına gelmeyebilir.</p>
+    {"h2": "Ek uygulama ne zaman düşünülür?", "html": """<p>Hyaluronik asit dolguların görünür etkisinin, ürün ve bölgeye göre genellikle 6 ila 18 ay sürdüğü söylenir. Ancak son yıllarda yapılan görüntüleme çalışmaları, ürünün bir kısmının dokuda bundan çok daha uzun süre kalabileceğini düşündürüyor.</p>
+<p>Pratikteki mesaj şudur: "Dolgum bitti" hissi, ürünün tamamen gittiği anlamına gelmeyebilir. Bu yüzden ek uygulama kararı muayeneye göre verilir.</p>
 <p>Bu nedenle yeni bir uygulamadan önce, önceki dolguların ne zaman, hangi bölgeye ve ne kadar yapıldığını bilmek önemlidir. Dolgunun ne kadar kalıcı olduğu konusunu ayrıca <a href="sivi-yuz-germe-ne-kadar-kalici.html">sıvı yüz germe ne kadar kalıcı</a> yazısında ele aldım.</p>"""},
     {"h2": "Doğal sonuç için temel ilkeler", "html": """<p>Dolgularla daha iyi sonuç almayı ele alan bir derlemede, kademeli bir yaklaşım, aşırı düzeltmeden kaçınma ve uygulanan bölgenin yüzün geri kalanıyla uyumlu olması öne çıkan ilkeler arasındadır (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7647625/" target="_blank" rel="noopener">Akinbiyi ve ark., 2020</a>). Pratikte bunlar şu anlama gelir:</p>
 <ul>
@@ -56,7 +56,6 @@ YAZI = {
   ],
   "kaynaklar": [
     {"ad": "Peng CX. ve ark. A Review: Causes, Consequences, and Management Strategies of Facial Overfilling. Clin Cosmet Investig Dermatol, 2025", "url": "https://www.dovepress.com/a-review-causes-consequences-and-management-strategies-of-facial-overf-peer-reviewed-fulltext-article-CCID"},
-    {"ad": "Master M. ve ark. Hyaluronic Acid Filler Longevity in the Mid-face: A Review of 33 Magnetic Resonance Imaging Studies. Plast Reconstr Surg Glob Open, 2024", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11250456/"},
     {"ad": "Akinbiyi T. ve ark. Better Results in Facial Rejuvenation with Fillers. Plast Reconstr Surg Glob Open, 2020", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7647625/"},
     {"ad": "Kapoor KM. ve ark. Treating Aging Changes of Facial Anatomical Layers with Hyaluronic Acid Fillers. Clin Cosmet Investig Dermatol, 2021", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8405095/"},
   ],

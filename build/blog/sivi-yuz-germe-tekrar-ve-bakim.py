@@ -16,9 +16,8 @@ YAZI = {
 <li><strong><a href="sozluk.html#bakim-seansi">Bakım</a>:</strong> Aylar ya da yıllar sonra, yüzün o günkü durumuna göre yapılan yeni bir değerlendirme ve gerekirse uygulamadır.</li>
 </ul>
 <p>Rötuşta temkinli olmak önemlidir. Şişlik tamamen inmeden yapılan ekleme, gerçek sonucu görmeden ürün eklemek anlamına gelir. Bu yüzden kontrol için genellikle birkaç hafta beklenir.</p>"""},
-    {"h2": "\"Etkisi geçti\" hissi, ürünün bittiği anlamına gelmeyebilir", "html": """<p>Hyaluronik asit dolguların genellikle 6 ila 18 ay sürdüğü söylenir. Bu süre, görünür etkinin ne kadar sürdüğüne dair klinik bir tahmindir. Ancak görüntüleme çalışmaları, ürünün dokuda bundan çok daha uzun kalabildiğini düşündürüyor.</p>
-<p>Tek bir hastanın MR ile izlendiği bir olgu sunumunda, çene ucundaki dolgunun yaklaşık 19 ayda büyük ölçüde yıkıldığı, orta yüzün derin yağ bölmelerine uygulanan dolgunun ise 27 ay sonunda hâlâ görülebildiği bildirilmiştir (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9007185/" target="_blank" rel="noopener">Master ve Roberts, 2022</a>). Aynı ekibin 33 kişiyi MR ile incelediği daha sonraki çalışmasında, orta yüze son uygulamanın üzerinden 2 ila 15 yıl geçmiş olmasına rağmen tüm katılımcılarda hyaluronik asidin hâlâ görüntülenebildiği bildirilmiş; yazarlar tekrar uygulama ve "takviye" yaklaşımlarının yeniden düşünülmesi gerektiğini belirtmiştir (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11250456/" target="_blank" rel="noopener">Master ve ark., 2024</a>).</p>
-<p>Bu çalışmalar küçük ve sınırlıdır; dolgunun her kişide yıllarca kaldığını söylemek mümkün değildir. Ama önemli bir mesajları var: Görünür etki azaldığında, ürünün dokudan tamamen çekildiğini varsaymak doğru olmayabilir.</p>"""},
+    {"h2": "\"Etkisi geçti\" hissi, ürünün bittiği anlamına gelmeyebilir", "html": """<p>Hyaluronik asit dolguların genellikle 6 ila 18 ay sürdüğü söylenir. Bu süre, görünür etkinin ne kadar sürdüğüne dair klinik bir tahmindir. ABD Gıda ve İlaç Dairesi de hyaluronik asit gibi emilebilen dolguların zamanla vücut tarafından doğal yoldan emildiğini belirtir (<a href="https://www.fda.gov/medical-devices/cosmetic-devices/dermal-fillers-soft-tissue-fillers" target="_blank" rel="noopener">FDA</a>). Emilim kişiye ve bölgeye göre farklı hızda ilerler; görünür etki azalsa da ürünün bir kısmı dokuda bir süre daha kalabilir.</p>
+<p>Bu nedenle bakım planında şu nokta önemlidir: Görünür etki azaldığında, ürünün dokudan tamamen çekildiğini varsaymak doğru olmayabilir.</p>"""},
     {"h2": "Birikim nasıl olur, neden önemlidir?", "html": """<p>Bir bölgeye her bakımda "eskisi kadar" ürün eklenirse ve önceki ürünün bir kısmı hâlâ yerindeyse, yıllar içinde toplam miktar planlanandan fazla olabilir. Bunun sonucunda şunlar görülebilir:</p>
 <ul>
 <li>Elmacık ve yanakta aşırı dolgunluk, yüzün orta kısmında ağırlaşma</li>
@@ -56,8 +55,7 @@ YAZI = {
     ("Aşırı dolgunluk fark edersem ne yapabilirim?", "Hyaluronik asit dolgularda ürün hyalüronidazla kademeli olarak azaltılabilir. Hangi ürünün kullanıldığı bilgisi bu kararda önemlidir; durumunuzu bir hekimle değerlendirin."),
   ],
   "kaynaklar": [
-    {"ad": "Master M, Roberts S. Long-term MRI Follow-up of Hyaluronic Acid Dermal Filler. Plast Reconstr Surg Glob Open, 2022", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9007185/"},
-    {"ad": "Master M. ve ark. Hyaluronic Acid Filler Longevity in the Mid-face: A Review of 33 Magnetic Resonance Imaging Studies. Plast Reconstr Surg Glob Open, 2024", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11250456/"},
+    {"ad": "U.S. Food and Drug Administration (FDA). Dermal Fillers (Soft Tissue Fillers)", "url": "https://www.fda.gov/medical-devices/cosmetic-devices/dermal-fillers-soft-tissue-fillers"},
     {"ad": "Peng CX. ve ark. A Review: Causes, Consequences, and Management Strategies of Facial Overfilling. Clin Cosmet Investig Dermatol, 2025", "url": "https://www.dovepress.com/a-review-causes-consequences-and-management-strategies-of-facial-overf-peer-reviewed-fulltext-article-CCID"},
     {"ad": "Sundaram H. ve ark. Global Aesthetics Consensus: Hyaluronic Acid Fillers and Botulinum Toxin Type A. Plast Reconstr Surg, 2016", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5242215/"},
   ],

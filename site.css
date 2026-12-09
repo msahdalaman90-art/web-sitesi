@@ -571,3 +571,9 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 @media(prefers-reduced-motion:reduce){.card.kart,.card.kart:hover{transition:none;transform:none}}
 @media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card.kart .kb{padding:12px 12px 14px}.card.kart h4{font-size:16px}.card.kart p{font-size:13px}.card.kart .more{font-size:13px}}
 @media(max-width:380px){.cards{grid-template-columns:minmax(0,1fr)}}
+/* eğitim ve mesleki yetkinlikler görseli */
+.belgeler{background:linear-gradient(180deg,#081024 0,#0b1126 100%);padding:clamp(8px,2vw,24px) 0;text-align:center}
+.belgeler .bl-img{display:block;max-width:1400px;margin:0 auto}
+.belgeler img{display:block;width:100%;height:auto}
+.belgeler .bl-img:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

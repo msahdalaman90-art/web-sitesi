@@ -327,18 +327,11 @@ def index():
  </div>
 </section>
 
-<section class="journey" aria-labelledby="h-yol">
- <div class="wrap">
-  <h2 id="h-yol">Eğitim ve Mesleki Yolculuğum</h2>
-  <div class="jr-div" aria-hidden="true"><span></span><svg viewBox="0 0 24 48" width="22" height="44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 4v42"/><circle cx="12" cy="4" r="2" fill="currentColor"/><path d="M12 12c5 0 6 4 1.5 5.5S8 22 12 24s5 4 0 6-4 5 0 6"/><path d="M12 12c-3.5-.5-6 1-7 3M12 12c3.5-.5 6 1 7 3"/></svg><span></span></div>
-  <p class="jr-name">Uzm. Dr. Mehmet Şahdalaman</p>
-  <ol class="jr-list">
-   <li><span class="jr-ic" aria-hidden="true">{IC_LISE}</span><span class="jr-y">2008</span><span class="jr-t">Mersin Fen Lisesi</span></li>
-   <li><span class="jr-ic" aria-hidden="true">{IC_UNI}</span><span class="jr-y">2016</span><span class="jr-t">Hacettepe Üniversitesi Tıp Fakültesi</span></li>
-   <li><span class="jr-ic" aria-hidden="true">{IC_KUBBE}</span><span class="jr-y">2020</span><span class="jr-t">Eskişehir Osmangazi Üniversitesi <i>|</i> Aile Hekimliği Uzmanlığı</span></li>
-   <li><span class="jr-ic" aria-hidden="true">{IC_BAKANLIK}</span><span class="jr-y">2026</span><span class="jr-t">T.C. Sağlık Bakanlığı <i>|</i> Estetik ve Kozmetoloji Sertifikası</span></li>
-  </ol>
- </div>
+<section class="belgeler" aria-labelledby="h-belge">
+ <h2 id="h-belge" class="sr-only">Eğitim ve mesleki yetkinliklerim</h2>
+ <a class="bl-img" href="img/belgeler.jpg" target="_blank" rel="noopener" title="Büyük görüntüle">
+  <img src="img/belgeler.jpg" srcset="img/belgeler-900.jpg 900w, img/belgeler.jpg 1672w" sizes="(max-width:1400px) 100vw, 1400px" width="1672" height="941" loading="lazy" alt="Uzm. Dr. Mehmet Şahdalaman – Eğitim ve mesleki yetkinlikler: 2016 Hacettepe Üniversitesi Tıp Fakültesi diploması, 2020 T.C. Sağlık Bakanlığı Aile Hekimliği uzmanlık belgesi, 2026 T.C. Sağlık Bakanlığı Estetik ve Kozmetik Uygulamaları Sertifikası">
+ </a>
 </section>
 
 <section class="band ivory" id="uygulamalar" aria-labelledby="h-apps">

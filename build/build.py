@@ -159,7 +159,7 @@ def nav(aktif=''):
    <a href="sozluk.html"{cur('soz')}>Sözlük</a>
    <a href="index.html#videolar">Videolar</a>
    <a href="blog.html"{cur('blog')}>Blog</a>
-   <a href="index.html#iletisim">Bana ulaşın</a>
+   <a href="index.html#iletisim">İletişim</a>
   </nav>
  </div>
 </header>
@@ -393,7 +393,7 @@ def index():
 <section class="band ivory contact" id="iletisim" aria-labelledby="h-contact">
  <div class="wrap grid">
   <div>
-   <h2 class="sec-title" id="h-contact">Bana ulaşın</h2>
+   <h2 class="sec-title" id="h-contact">İletişim</h2>
    <p class="sec-lead">Bir uygulama hakkında daha ayrıntılı bilgi almak istiyorsanız ya da yaptırdığınız bir işlemden sonra yaşadığınız bir sorun varsa formu doldurarak bana yazabilirsiniz. Mesajınızı okuyup size dönüş yapacağım.</p>
    <div class="wabox">
     <h3>WhatsApp'tan sorun</h3>

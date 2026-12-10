@@ -567,10 +567,11 @@ def index():
  <div class="wrap">
   <div class="dj-box">
    <p class="dj-k">Dijital platformlar</p>
-   <h2 id="h-dij">{AD}</h2>
+   <h2 id="h-dij">Dijital dünyada da bir aradayız.</h2>
+   <p class="dj-alt">Bilgilendirici içerikler ve güncel paylaşımlar.</p>
    <ul class="dj-list">
     <li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener"><span class="dj-c">{IG}</span><span class="dj-l">Instagram</span></a></li>
-    <li><a href="https://maps.google.com/?cid=4412768080414819847" target="_blank" rel="noopener" data-gprofil><span class="dj-c"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="19" fill="currentColor">G</text></svg></span><span class="dj-l">Google</span></a></li>
+    <li><a href="https://maps.google.com/?cid=4412768080414819847" target="_blank" rel="noopener" data-gprofil><span class="dj-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="dj-l">Google</span></a></li>
     <li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener"><span class="dj-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></span><span class="dj-l">YouTube</span></a></li>
    </ul>
   </div>

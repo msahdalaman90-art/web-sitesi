@@ -46,6 +46,36 @@ for t in T:
 TOPLAM = sum(len(t['sss']) for t in T)
 BYSLUG = {t['slug']: t for t in T}
 
+
+# ---------- çok dil ----------
+DILLER = [('tr', 'Türkçe'), ('en', 'English'), ('ru', 'Русский'), ('de', 'Deutsch')]
+DILLER_AKTIF = [k for k, _ in DILLER if k == 'tr' or os.path.exists(os.path.join(B, 'dil', f'{k}_ui.py'))]
+EK_URLS = []
+_DIL_EQ = {'index.html': 'index.html', 'uygulamalar.html': 'treatments.html', 'ozgecmis.html': 'cv.html', 'kvkk.html': 'privacy.html'}
+_DIL_EQ.update({f'{t["slug"]}.html': f'{t["slug"]}.html' for t in T})
+def _dil_url(kod, tr_yol):
+    if kod == 'tr':
+        return '/' if tr_yol in ('index.html', '') else '/' + tr_yol
+    y = _DIL_EQ.get(tr_yol, 'index.html')
+    return f'/{kod}/' + ('' if y == 'index.html' else y)
+def dil_alternatifleri(tr_yol):
+    if tr_yol not in _DIL_EQ or len(DILLER_AKTIF) < 2:
+        return []
+    out = [(k, SITE + _dil_url(k, tr_yol)) for k in DILLER_AKTIF]
+    return out + [('x-default', SITE + _dil_url('tr', tr_yol))]
+GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>'
+def dil_secici(kod, tr_yol):
+    if len(DILLER_AKTIF) < 2:
+        return ''
+    ad = dict(DILLER)
+    li = ''.join(
+        f'<li><a href="{_dil_url(k, tr_yol)}" hreflang="{k}" lang="{k}"' + (' aria-current="true"' if k == kod else '') +
+        f'><b>{k.upper()}</b><span>{ad[k]}</span>' + ('<i aria-hidden="true">✓</i>' if k == kod else '') + '</a></li>'
+        for k in DILLER_AKTIF)
+    return (f'<div class="dil"><button type="button" class="dil-btn" aria-expanded="false" aria-controls="dil-menu" aria-label="Dil / Language: {ad[kod]}">{GLOBE}<span>{kod.upper()}</span>{CHEV}</button>'
+            f'<ul class="dil-menu" id="dil-menu" hidden><li class="dil-k">Language · Dil seçimi</li>{li}</ul></div>')
+_AKTIF_YOL = 'index.html'
+
 # YouTube kanalı (@sahdalaman) kısa videoları: (video kimliği, başlık)
 YT_VIDEOLAR = [
     ('WaUzee7TJWg', 'Botoks nasıl çalışır?'),
@@ -192,7 +222,10 @@ STRIP_ICONS = {
 
 # ---------- ortak parçalar ----------
 def head(title, desc, path, jsonld=(), ana=False):
+    global _AKTIF_YOL
+    _AKTIF_YOL = path
     canon = SITE + '/' + ('' if path == 'index.html' else path)
+    alts = ''.join(f'<link rel="alternate" hreflang="{a}" href="{u}">\n' for a, u in dil_alternatifleri(path))
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>\n' for j in jsonld)
     pre = '<meta name="google-site-verification" content="j1ewpaDGzOrH53RCQDf-I1G7c3NNeFV4ue6knv6GDRc">\n<meta name="msvalidate.01" content="99A4D23A4A831A587446854AAC1865BB">\n<link rel="preload" as="image" href="img/hero.jpg" media="(min-width:761px)">\n<link rel="preload" as="image" href="img/hero-mobil.jpg" media="(max-width:760px)">\n' if ana else ''
     return f'''<!DOCTYPE html>
@@ -203,7 +236,7 @@ def head(title, desc, path, jsonld=(), ana=False):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
-<meta property="og:type" content="website">
+{alts}<meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="{AD}">
 <meta property="og:title" content="{e(title)}">
@@ -234,7 +267,6 @@ def nav(aktif=''):
     return f'''<header class="hdr">
  <div class="wrap">
   <a class="logo" href="index.html"><img src="img/logo-beyaz.png" alt="{AD}, Medikal Estetik" width="420" height="134"></a>
-  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu">Menü</button>
   <nav class="menu" id="menu" aria-label="Ana menü">
    <a href="index.html#hakkimda">Hakkımda</a>
    <div class="dd"><button type="button" aria-expanded="false" aria-controls="p-uyg"{cur('uyg')}>Uygulamalar {CHEV}</button>
@@ -246,6 +278,8 @@ def nav(aktif=''):
    <a href="blog.html"{cur('blog')}>Blog</a>
    <a href="index.html#iletisim">İletişim</a>
   </nav>
+  {dil_secici('tr', _AKTIF_YOL)}
+  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu" data-ac="Menü" data-kapat="Kapat">Menü</button>
  </div>
 </header>
 '''
@@ -791,6 +825,7 @@ def sitemap():
     urls = [SITE + '/', SITE + '/sik-sorulan-sorular.html', SITE + '/sozluk.html'] + [f'{SITE}/{t["slug"]}.html' for t in T] + [SITE + '/kvkk.html', SITE + '/ozgecmis.html', SITE + '/uygulamalar.html', SITE + '/videolar.html']
     if YAYIN:
         urls += [SITE + '/blog.html'] + [f'{SITE}/{y["slug"]}.html' for y in YAYIN]
+    urls += EK_URLS
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{u}</loc><lastmod>{BUGUN.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     write('sitemap.xml', xml)
@@ -1009,5 +1044,6 @@ if __name__ == '__main__':
     uygulamalar_sayfa()
     videolar_sayfa()
     notfound()
+    runpy.run_path(os.path.join(B, 'cokdil.py'), init_globals=globals())
     sitemap()
     print('uygulama', len(T), 'toplam soru', TOPLAM, 'soru dosyası olan', sum(1 for t in T if t['sss']))

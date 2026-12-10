@@ -234,3 +234,18 @@
     $$("[data-gyorum]", gm).forEach(a => a.addEventListener("click", () => olay("google_yorum_yaz")));
   }
 })();
+
+/* belge büyütme */
+(function(){
+  var d=document.getElementById("belgemodal"); if(!d||!d.showModal) return;
+  var im=d.querySelector("img"), cap=d.querySelector(".bm-cap");
+  document.querySelectorAll("[data-belge]").forEach(function(b){
+    b.addEventListener("click",function(){
+      im.src=b.getAttribute("data-belge"); im.alt=b.querySelector("img").alt; cap.textContent=b.getAttribute("data-belge-ad")||"";
+      d.showModal(); document.body.classList.add("modal-acik");
+    });
+  });
+  d.querySelector(".bm-x").addEventListener("click",function(){d.close();});
+  d.addEventListener("click",function(e){ if(e.target===d) d.close(); });
+  d.addEventListener("close",function(){ document.body.classList.remove("modal-acik"); });
+})();

@@ -652,9 +652,11 @@ def ozgecmis():
 <h2 id="uzmanlik">Uzmanlık eğitimi ve akademik çalışmalar</h2>
 <p>2016 yılında Hacettepe Üniversitesi Tıp Fakültesinden mezun oldum. Uzmanlık eğitimimi Eskişehir Osmangazi Üniversitesi Tıp Fakültesi Aile Hekimliği Anabilim Dalında tamamlayarak 2020 yılında Aile Hekimliği Uzmanı unvanını aldım.</p>
 <p>Uzmanlık eğitimim süresince koruyucu hekimlik, kronik hastalıkların yönetimi ve bütüncül hasta değerlendirmesi alanlarında çalışmalar yürüttüm. Uzmanlık tezimi, 65 yaş üzerindeki bireylerde çoklu ilaç kullanımı ve uygunsuz ilaç kullanımı üzerine hazırladım.</p>
+<p><strong>Uzmanlık tezi:</strong></p>
+<ul class="list"><li>Şahdalaman M. <em>Eskişehir aile sağlığı merkezlerine başvuran 65 yaş ve üstü hastalarda çoklu ve uygunsuz ilaç kullanımı sıklığı.</em> Tıpta Uzmanlık Tezi. Eskişehir Osmangazi Üniversitesi Tıp Fakültesi, Aile Hekimliği Anabilim Dalı, 2020. Danışmanlar: Prof. Dr. İlhami Ünlüoğlu, Doç. Dr. Hüseyin Balcıoğlu. <a href="https://tez.yok.gov.tr/UlusalTezMerkezi/" target="_blank" rel="noopener">YÖK Ulusal Tez Merkezi</a>, Tez No: 648423.</li></ul>
 <p>Uzmanlık tezimden üretilen ve Eskişehir'deki aile sağlığı merkezlerine başvuran 65 yaş üzeri hastalarda çoklu ve uygunsuz ilaç kullanımı sıklığını ele alan çalışmamız, 7. Güneydoğu Avrupa Aile Hekimliği Konferansı'nda (A GP/FM SEE, Ohri, 2022) özet bildiri olarak yayımlandı:</p>
 <ul class="list"><li><a href="https://avesis.ogu.edu.tr/yayin/9b1774aa-f365-41b5-906d-49015bd05511/frequency-of-multipl-and-inappropriate-drug-use-in-patients-over-65-years-of-age-who-applied-to-eskisehir-family-health-centers" target="_blank" rel="noopener">Şahdalaman M., Ünlüoğlu İ. Frequency of Multiple and Inappropriate Drug Use in Patients over 65 Years of Age Who Applied to Eskisehir Family Health Centers. 7th Conference of A GP/FM SEE, 2022, s. 71.</a> (Eskişehir Osmangazi Üniversitesi akademik veri sistemi AVESİS)</li></ul>
-<p>Tıpta uzmanlık tezleri <a href="https://tez.yok.gov.tr/UlusalTezMerkezi/" target="_blank" rel="noopener">YÖK Ulusal Tez Merkezi</a> üzerinden aranabilir.</p>
+
 <h2 id="estetik">Medikal estetik</h2>
 <p>Mesleki gelişimimi medikal estetik alanında sürdürerek 2026 yılında T.C. Sağlık Bakanlığı Sağlık Hizmetleri Genel Müdürlüğü tarafından düzenlenen Estetik ve Kozmetik Uygulamaları Sertifikasını aldım. Bu kapsamda botulinum toksini, dermal dolgu, mezoterapi ve lazer uygulamalarına yönelik eğitimlerimi tamamladım.</p>
 <h2 id="yaklasim">Yaklaşımım</h2>

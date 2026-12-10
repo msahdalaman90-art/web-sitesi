@@ -201,7 +201,7 @@ def nav(aktif=''):
   <nav class="menu" id="menu" aria-label="Ana menü">
    <a href="index.html#hakkimda">Hakkımda</a>
    <div class="dd"><button type="button" aria-expanded="false" aria-controls="p-uyg"{cur('uyg')}>Uygulamalar {CHEV}</button>
-    <div class="panel" id="p-uyg"><div class="cols">{gruplar}</div><a class="all" href="index.html#uygulamalar">Tüm uygulamalara genel bakış</a></div></div>
+    <div class="panel" id="p-uyg"><div class="cols">{gruplar}</div><a class="all" href="uygulamalar.html">Tüm uygulamalara genel bakış</a></div></div>
    <div class="dd"><button type="button" aria-expanded="false" aria-controls="p-sss"{cur('sss')}>Sık sorulan sorular {CHEV}</button>
     <div class="panel" id="p-sss"><div class="cols three">{sss_cols}</div><a class="all" href="sik-sorulan-sorular.html">Tüm sorular ve arama</a></div></div>
    <a href="sozluk.html"{cur('soz')}>Sözlük</a>
@@ -222,7 +222,7 @@ def foot():
    <img class="flogo" src="img/logo-beyaz.png" alt="{AD}, Medikal Estetik" width="420" height="134" loading="lazy">
    <p>Bu sitedeki yazı, video ve cevaplar genel bilgilendirme amaçlıdır; tanı, tedavi önerisi ya da bir işleme davet değildir. Kendi durumunuz için yüz yüze muayene olun.</p>
   </div>
-  <div><h3>Uygulamalar</h3><ul>{li}<li><a href="index.html#uygulamalar">Tüm uygulamalar</a></li></ul></div>
+  <div><h3>Uygulamalar</h3><ul>{li}<li><a href="uygulamalar.html">Tüm uygulamalar</a></li></ul></div>
   <div><h3>Bilgi</h3><ul><li><a href="sik-sorulan-sorular.html">Sık sorulan sorular</a></li><li><a href="sozluk.html">Medikal estetik sözlüğü</a></li><li><a href="index.html#hakkimda">Hakkımda</a></li><li><a href="ozgecmis.html">Detaylı özgeçmiş</a></li><li><a href="index.html#videolar">Videolar</a></li><li><a href="blog.html">Blog</a></li><li><a href="kvkk.html">KVKK ve çerez politikası</a></li></ul></div>
   <div><h3>İletişim</h3><ul><li>Ankara</li><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>: <span data-tel></span></li>{f'<li><a href="mailto:{EPOSTA}">{EPOSTA}</a></li>' if EPOSTA else ''}<li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram</a></li><li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">YouTube</a></li><li><a href="index.html#iletisim">Soru ve bilgi formu</a></li></ul></div>
  </div>
@@ -300,16 +300,38 @@ KISA = {
 }
 
 
-def index():
-    cards = ''
+def kart(t):
+    return (f'<article class="card kart"><img src="img/kart/{t["slug"]}.jpg" alt="" loading="lazy" width="480" height="360">'
+            f'<div class="kb"><h4><a href="{t["slug"]}.html">{e(t["ad"])}</a></h4><p>{e(KISA.get(t["slug"], t["ozet"]))}</p>'
+            f'<span class="more">Ayrıntılı bilgi <span aria-hidden="true">→</span></span></div></article>')
+
+ONE_CIKAN = ['botoks', 'dolgu', 'sivi-yuz-germe', 'somon-dna', 'genclik-asisi', 'eksozom']
+
+def one_cikanlar():
+    ts = {t['slug']: t for t in T}
+    h = '<div class="cards">' + ''.join(kart(ts[k]) for k in ONE_CIKAN if k in ts) + '</div>'
+    return h + f'<p class="tum-uyg"><a class="btn" href="uygulamalar.html">Tüm {len(T)} uygulamayı inceleyin <span aria-hidden="true">→</span></a></p>'
+
+def tum_kartlar():
+    h = ''
     for g in GR:
         ts = [t for t in T if t['grup'] == g]
-        cards += f'<div class="grp"><h3>{e(g)}<small>{len(ts)} uygulama</small></h3><div class="cards">'
-        for t in ts:
-            cards += (f'<article class="card kart"><img src="img/kart/{t["slug"]}.jpg" alt="" loading="lazy" width="480" height="360">'
-                      f'<div class="kb"><h4><a href="{t["slug"]}.html">{e(t["ad"])}</a></h4><p>{e(KISA.get(t["slug"], t["ozet"]))}</p>'
-                      f'<span class="more">Ayrıntılı bilgi <span aria-hidden="true">→</span></span></div></article>')
-        cards += '</div></div>'
+        h += f'<div class="grp" id="{tslug(g)}"><h3>{e(g)}<small>{len(ts)} uygulama</small></h3><div class="cards">' + ''.join(kart(t) for t in ts) + '</div></div>'
+    return h
+
+def uygulamalar_sayfa():
+    s = head(f'Medikal Estetik Uygulamaları (Tümü) | {AD}', f'Botoks, dolgu, sıvı yüz germe ve diğer {len(T)} medikal estetik uygulaması hakkında ayrıntılı bilgi: ne yapar, ne yapamaz, sık sorulan sorular.', 'uygulamalar.html')
+    s += nav()
+    s += f'''<main id="icerik">
+<section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">Uygulamalar</li></ol><h1>Medikal estetik uygulamaları</h1><p class="lead">{len(T)} uygulama, {len(GR)} kategoride. Her uygulamanın ne yaptığını ve neyi yapamadığını bilmek, gerçekçi bir beklentiyle karar vermenin ilk adımı.</p></div></section>
+<section class="band ivory uyg-tum"><div class="wrap">{tum_kartlar()}</div></section>
+</main>
+'''
+    s += foot()
+    write('uygulamalar.html', s)
+
+def index():
+    cards = one_cikanlar()
     chips = ''.join(f'<a href="sik-sorulan-sorular.html#{t["slug"]}">{e(t["ad"])}<small>{soru_etiketi(t)}</small></a>' for t in T)
     yt_uzun, yt_kisa = youtube_guncel()
     vids = ''.join(
@@ -403,7 +425,7 @@ def index():
 <section class="band ivory" id="uygulamalar" aria-labelledby="h-apps">
  <div class="wrap">
   <h2 class="sec-title" id="h-apps">Medikal estetik uygulamaları</h2>
-  <p class="sec-lead">Her uygulamanın ne yaptığını ve neyi yapamadığını bilmek, gerçekçi bir beklentiyle karar vermenin ilk adımı. Bir uygulamaya tıklayarak ayrıntılı bilgiye ve sık sorulan sorularına ulaşabilirsiniz. Süreler genel aralıklardır; kişiye ve ürüne göre değişir.</p>
+  <p class="sec-lead">En çok merak edilen altı uygulama. Bir uygulamaya tıklayarak ayrıntılı bilgiye ve sık sorulan sorularına ulaşabilirsiniz.</p>
   {cards}
  </div>
 </section>
@@ -508,7 +530,7 @@ def treatment(t):
          "author": {"@type": "Physician", "name": AD, "url": SITE + '/'}, "reviewedBy": {"@type": "Physician", "name": AD}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Anasayfa", "item": SITE + '/'},
-            {"@type": "ListItem", "position": 2, "name": "Uygulamalar", "item": SITE + '/#uygulamalar'},
+            {"@type": "ListItem", "position": 2, "name": "Uygulamalar", "item": SITE + '/uygulamalar.html'},
             {"@type": "ListItem", "position": 3, "name": ad, "item": url}]},
     ]
     if n:
@@ -519,7 +541,7 @@ def treatment(t):
     s += f'''<main id="icerik">
 <section class="phero">
  <div class="wrap">
-  <ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li><a href="index.html#uygulamalar">Uygulamalar</a></li><li aria-current="page">{e(ad)}</li></ol>
+  <ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li><a href="uygulamalar.html">Uygulamalar</a></li><li aria-current="page">{e(ad)}</li></ol>
   <h1>Ankara'da {e(adl)}</h1>
   <p class="lead">{e(t['ozet'])} Bu sayfada {e(adl)} hakkında Ankara'dan bir hekim olarak bilmeniz gerekenleri tarafsız bir dille anlatıyorum.</p>
   <dl class="facts"><div><dt>Etkisi ne zaman görülür?</dt><dd>{e(t['etki'])}</dd></div><div><dt>Ne kadar sürer?</dt><dd>{e(t['sure'])}</dd></div><div><dt>Neyi yapamaz?</dt><dd>{e(t['yapamaz'])}</dd></div></dl>
@@ -679,7 +701,7 @@ def notfound():
     write('404.html', s)
 
 def sitemap():
-    urls = [SITE + '/', SITE + '/sik-sorulan-sorular.html', SITE + '/sozluk.html'] + [f'{SITE}/{t["slug"]}.html' for t in T] + [SITE + '/kvkk.html', SITE + '/ozgecmis.html']
+    urls = [SITE + '/', SITE + '/sik-sorulan-sorular.html', SITE + '/sozluk.html'] + [f'{SITE}/{t["slug"]}.html' for t in T] + [SITE + '/kvkk.html', SITE + '/ozgecmis.html', SITE + '/uygulamalar.html']
     if YAYIN:
         urls += [SITE + '/blog.html'] + [f'{SITE}/{y["slug"]}.html' for y in YAYIN]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
@@ -897,6 +919,7 @@ if __name__ == '__main__':
     sss_page()
     kvkk()
     ozgecmis()
+    uygulamalar_sayfa()
     notfound()
     sitemap()
     print('uygulama', len(T), 'toplam soru', TOPLAM, 'soru dosyası olan', sum(1 for t in T if t['sss']))

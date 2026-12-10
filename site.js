@@ -249,3 +249,14 @@
   d.addEventListener("click",function(e){ if(e.target===d) d.close(); });
   d.addEventListener("close",function(){ document.body.classList.remove("modal-acik"); });
 })();
+
+/* belge galerisi sayfa göstergesi (mobil) */
+(function(){
+  var l=document.querySelector(".yt-list"), d=document.querySelectorAll(".yt-dots span");
+  if(!l||!d.length) return;
+  var t; l.addEventListener("scroll",function(){ clearTimeout(t); t=setTimeout(function(){
+    var items=l.children, c=l.scrollLeft+l.clientWidth/2, best=0, bd=1e9;
+    for(var i=0;i<items.length;i++){ var m=items[i].offsetLeft+items[i].offsetWidth/2, x=Math.abs(m-c); if(x<bd){bd=x;best=i;} }
+    d.forEach(function(s,i){ s.classList.toggle("on", i===best); });
+  },60); },{passive:true});
+})();

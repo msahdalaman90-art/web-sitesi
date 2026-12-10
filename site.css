@@ -678,3 +678,16 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 .dijital{padding:clamp(24px,2.6vw,32px) 0}
 .dj-k{margin-bottom:10px}
 .dj-alt{margin-bottom:20px}
+/* Belgeler: mobilde yatay kaydırmalı galeri */
+.yt-dots{display:none}
+@media(max-width:760px){
+ .yt-list{display:flex;grid-template-columns:none;max-width:none;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:4px 20px 6px;scroll-padding:0 20px}
+ .yt-list::-webkit-scrollbar{display:none}
+ .yt-list li{flex:0 0 84%;scroll-snap-align:center}
+ .yt-cap{margin-top:14px;font-size:16px}
+ .yt-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+ .yt-dots span{width:7px;height:7px;border-radius:50%;background:rgb(200 178 140/.35);transition:background .2s,transform .2s}
+ .yt-dots span.on{background:#c8b28c;transform:scale(1.25)}
+ .yetkin{padding:44px 0}
+ .yt-div{margin-bottom:28px}
+}

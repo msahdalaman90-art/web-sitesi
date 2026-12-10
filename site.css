@@ -659,3 +659,9 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 .bm-list svg{width:12px;height:12px;transform:rotate(-90deg);color:rgb(255 255 255/.7)}
 .bm-list a:hover .bm-ad{color:#e6d2ae}
 @media(max-width:820px){.bm-grid{grid-template-columns:minmax(0,1fr)}}
+/* Bilgi merkezi ince ayar */
+.bilgi-merkezi h2{font:400 clamp(28px,3vw,38px)/1.2 Marcellus,Georgia,serif;letter-spacing:0}
+.bm-sayi{font:400 64px/1 Marcellus,Georgia,serif;color:#c8b28c;margin:20px 0 10px}
+.bm-btn{display:inline-flex;padding:0 28px}
+.bm-list a{font-size:18px}
+@media(max-width:820px){.bm-sayi{font-size:48px}.bm-btn{display:flex;width:100%}.bm-list a{font-size:17px}}

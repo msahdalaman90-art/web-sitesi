@@ -699,27 +699,30 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 }
 /* Dil seçici */
 .hdr .logo{margin-right:auto}
-.dil{position:relative;display:flex;align-items:center;order:3;padding-left:22px;margin-left:6px;border-left:1px solid rgb(212 194 166/.45);align-self:center;height:34px}
-.dil-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:#c8b28c;font:500 14px "DM Sans",sans-serif;letter-spacing:.04em;cursor:pointer;padding:6px 2px;min-height:40px}
-.dil-btn svg:first-child{width:16px;height:16px}
-.dil-btn svg:last-child{width:9px;height:9px;transition:transform .2s}
+.dil{position:relative;display:flex;align-items:center;order:3;padding-left:20px;margin-left:8px;border-left:1px solid rgb(200 178 140/.35);align-self:center}
+.dil-btn{display:inline-flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;background:transparent;border:1px solid rgb(200 178 140/.75);border-radius:6px;color:#c8b28c;font:600 14px/1 "DM Sans",sans-serif;letter-spacing:.06em;cursor:pointer;padding:0 12px;height:40px;white-space:nowrap;-webkit-appearance:none;appearance:none;box-shadow:none}
+.dil-btn svg{display:block;flex:none;color:currentColor}
+.dil-btn svg:first-child{width:17px;height:17px}
+.dil-btn svg:last-child{width:10px;height:10px;transition:transform .2s}
 .dil-btn[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
-.dil-btn:hover,.dil-btn[aria-expanded=true]{color:#e6d2ae}
+.dil-btn:hover,.dil-btn[aria-expanded=true]{color:#e6d2ae;border-color:#e6d2ae;background:rgb(200 178 140/.06)}
 .dil-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.dil-menu{position:absolute;top:calc(100% + 18px);right:0;z-index:60;min-width:230px;list-style:none;margin:0;padding:10px 8px;background:var(--deep);border:1px solid rgb(212 194 166/.3);border-radius:10px;box-shadow:0 20px 40px -20px rgb(0 0 0/.7)}
+.dil-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:60;min-width:220px;list-style:none;margin:0;padding:4px 10px;background:#121a2b;border:1px solid rgb(200 178 140/.35);border-radius:8px;box-shadow:0 20px 40px -20px rgb(0 0 0/.7)}
 .dil-menu[hidden]{display:none}
-.dil-k{padding:6px 12px 10px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#c8a27a}
-.dil-menu a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:6px;color:#fff;text-decoration:none;font-size:16px}
+.dil-k{display:none}
+.dil-menu li+li:not(.dil-k){border-top:1px solid rgb(255 255 255/.08)}
+.dil-menu li.dil-k+li{border-top:0}
+.dil-menu a{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 8px;color:#fff;text-decoration:none;font-size:15.5px}
 .dil-menu a b{width:24px;color:#c8b28c;font-weight:600;font-size:14px}
 .dil-menu a span{flex:1}
-.dil-menu a i{font-style:normal;color:#c8b28c}
-.dil-menu a:hover,.dil-menu a:focus-visible{background:rgb(255 255 255/.06);outline:none}
+.dil-menu a i{font-style:normal;color:#c8b28c;font-size:14px}
+.dil-menu a:hover,.dil-menu a:focus-visible{background:rgb(255 255 255/.05);outline:none}
 .mbtn{order:4}
 .menu{order:2}
 @media(max-width:1100px){
  .dil{border-left:0;padding-left:0;margin-left:0;margin-right:10px}
- .dil{position:static}
- .dil-menu{position:absolute;top:100%;left:0;right:0;min-width:0;border-radius:0 0 12px 12px;border-top:0;padding:10px max(5vw,16px) 16px}
+ .dil-btn{height:40px;padding:0 10px}
+ .dil-menu{right:auto;left:50%;transform:translateX(-50%);min-width:210px}
 }
 .dil-iletisim .dil-tel{font:400 26px/1.2 Marcellus,Georgia,serif;margin:6px 0}
 .dil-iletisim .dil-tel a{color:var(--navy);text-decoration:none}

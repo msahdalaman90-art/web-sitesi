@@ -726,3 +726,7 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 }
 .dil-iletisim .dil-tel{font:400 26px/1.2 Marcellus,Georgia,serif;margin:6px 0}
 .dil-iletisim .dil-tel a{color:var(--navy);text-decoration:none}
+
+/* Yabancı dillerde unvan satırı */
+.hero .who-u::before{content:" · "}
+@media(max-width:760px){.hero .who-u{display:block;margin-top:6px;letter-spacing:.08em}.hero .who-u::before{content:none}}

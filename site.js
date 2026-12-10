@@ -23,7 +23,13 @@
   const olay = (ad, p = {}) => { if (window.gaYuklendi && window.gtag) gtag("event", ad, p); };
 
   /* Bağlantılar */
-  const wa = "https://wa.me/" + AYARLAR.whatsapp + "?text=" + encodeURIComponent(AYARLAR.whatsappMesaj);
+  const WA_DIL = {
+    en: "Hello, I am contacting you through your website. I have a question.",
+    de: "Guten Tag, ich habe eine Frage zu den Informationen auf Ihrer Website.",
+    ru: "Здравствуйте! У меня есть вопрос по информации на вашем сайте."
+  };
+  const waMesaj = WA_DIL[(document.documentElement.lang || "tr").slice(0, 2)] || AYARLAR.whatsappMesaj;
+  const wa = "https://wa.me/" + AYARLAR.whatsapp + "?text=" + encodeURIComponent(waMesaj);
   $$("[data-wa]").forEach(a => { a.href = wa; a.addEventListener("click", () => olay("whatsapp_tiklama", { sayfa: location.pathname })); });
   $$("a[href^='mailto:']").forEach(a => a.addEventListener("click", () => olay("eposta_tiklama", { sayfa: location.pathname })));
   $$("[data-ig]").forEach(a => { a.href = AYARLAR.instagram; a.addEventListener("click", () => olay("instagram_tiklama")); });

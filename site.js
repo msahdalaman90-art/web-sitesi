@@ -151,7 +151,7 @@
   if (form) form.addEventListener("submit", async e => {
     e.preventDefault();
     const m = $("#fmsg"); m.className = "msg";
-    if (!form.checkValidity()) { m.textContent = "Lütfen tüm alanları doldurun ve açık rıza kutusunu işaretleyin."; m.className = "msg err"; return; }
+    if (!form.checkValidity()) { m.textContent = "Lütfen tüm alanları doldurun ve iki onay kutusunu da işaretleyin."; m.className = "msg err"; return; }
     if (!AYARLAR.formAdresi) { m.textContent = "Form henüz bir gönderim adresine bağlanmadı. Şimdilik WhatsApp'tan yazabilirsiniz."; m.className = "msg err"; return; }
     const btn = $("button[type=submit]", form); btn.disabled = true;
     try {

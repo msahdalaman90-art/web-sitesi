@@ -626,3 +626,4 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 .vids.shorts.uc .vid.short h3{font-size:15px}
 @media(max-width:900px){.vid-ikili{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.vids.shorts.uc{gap:8px}.vids.shorts.uc .vid.short .cap{padding:8px 8px 10px}.vids.shorts.uc .vid.short h3{font-size:12.5px}.vids.shorts.uc .playbtn svg{width:36px;height:36px}}
+.f-uyari{margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--grey)}

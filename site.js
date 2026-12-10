@@ -47,7 +47,7 @@
   /* Menü */
   const menu = $("#menu"), mbtn = $("#mbtn");
   const closeDd = except => $$(".dd.open").forEach(d => { if (d !== except) { d.classList.remove("open"); $("button", d).setAttribute("aria-expanded", "false"); } });
-  const setMenu = o => { menu.classList.toggle("open", o); mbtn.setAttribute("aria-expanded", o); mbtn.textContent = o ? "Kapat" : "Menü"; document.body.classList.toggle("menu-acik", o); };
+  const setMenu = o => { menu.classList.toggle("open", o); mbtn.setAttribute("aria-expanded", o); mbtn.textContent = o ? (mbtn.dataset.kapat || "Kapat") : (mbtn.dataset.ac || "Menü"); document.body.classList.toggle("menu-acik", o); };
   if (mbtn) mbtn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
   window.addEventListener("resize", () => { if (window.innerWidth > 1100 && menu && menu.classList.contains("open")) setMenu(false); });
   $$(".dd>button").forEach(b => b.addEventListener("click", e => {
@@ -259,4 +259,14 @@
     for(var i=0;i<items.length;i++){ var m=items[i].offsetLeft+items[i].offsetWidth/2, x=Math.abs(m-c); if(x<bd){bd=x;best=i;} }
     d.forEach(function(s,i){ s.classList.toggle("on", i===best); });
   },60); },{passive:true});
+})();
+
+/* dil seçici */
+(function(){
+  var b=document.querySelector(".dil-btn"), m=document.getElementById("dil-menu");
+  if(!b||!m) return;
+  function ac(o){ m.hidden=!o; b.setAttribute("aria-expanded", o); }
+  b.addEventListener("click",function(e){ e.stopPropagation(); ac(m.hidden); });
+  document.addEventListener("click",function(e){ if(!m.hidden && !m.contains(e.target)) ac(false); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !m.hidden){ ac(false); b.focus(); } });
 })();

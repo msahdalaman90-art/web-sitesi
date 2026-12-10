@@ -415,7 +415,7 @@ def uygulamalar_sayfa():
 def index():
     cards = one_cikanlar()
     _ts = {t['slug']: t for t in T}
-    chips = ''.join(f'<a href="sik-sorulan-sorular.html#{t["slug"]}"><b>{e(KISA_AD.get(t["slug"], t["ad"]))}</b><small>{soru_etiketi(t)}</small></a>' for t in (_ts[k] for k in ONE_CIKAN if k in _ts))
+    chips = ''.join(f'<li><a href="sik-sorulan-sorular.html#{t["slug"]}"><span class="bm-ad">{e(KISA_AD.get(t["slug"], t["ad"]))}</span><small>{soru_etiketi(t)}</small>{CHEV}</a></li>' for t in (_ts[k] for k in ONE_CIKAN if k in _ts))
     yt_uzun, yt_kisa = youtube_guncel()
     vids = ''.join(yt_kart(v, a) for v, a in yt_kisa[:3])
     igvids = ''.join(ig_kart(k, a) for k, a in IG_VIDEOLAR[:3])
@@ -514,15 +514,16 @@ def index():
  </div>
 </section>
 
-<section class="band ivory faqband" aria-labelledby="h-faq">
- <div class="wrap">
-  <div class="faq-kutu">
-   <h2 id="h-faq">Sık sorulan sorular</h2>
-   <p class="big">{say(TOPLAM)}</p>
-   <p class="faq-alt">{len(T)} medikal estetik uygulaması hakkında kapsamlı soru ve cevap</p>
-   <div class="faq-grid">{chips}</div>
-   <a class="btn faq-tum" href="sik-sorulan-sorular.html">Tüm {say(TOPLAM)} soruyu inceleyin <span aria-hidden="true">→</span></a>
+<section class="bilgi-merkezi" aria-labelledby="h-faq">
+ <div class="wrap bm-grid">
+  <div class="bm-sol">
+   <p class="bm-k">Bilgi merkezi</p>
+   <h2 id="h-faq">Merak ettikleriniz, bilimsel yanıtlar.</h2>
+   <p class="bm-sayi">{say(TOPLAM)}</p>
+   <p class="bm-alt">{len(T)} medikal estetik uygulaması hakkında soru ve cevap.</p>
+   <a class="bm-btn" href="sik-sorulan-sorular.html">Tüm soruları inceleyin <span aria-hidden="true">→</span></a>
   </div>
+  <ul class="bm-list">{chips}</ul>
  </div>
 </section>
 

@@ -486,6 +486,7 @@ def index():
    <li><button type="button" class="yt-frame" data-belge="img/belge/sertifika-3.jpg" data-belge-ad="2026 · Estetik ve Kozmetik Uygulamaları Sertifikası" aria-label="Estetik ve Kozmetik Uygulamaları Sertifikası – büyüt"><img src="img/belge/sertifika-3k.jpg" srcset="img/belge/sertifika-3k.jpg 1000w, img/belge/sertifika-3.jpg 2000w" sizes="(max-width:760px) 92vw, 30vw" width="1000" height="707" loading="lazy" alt="T.C. Sağlık Bakanlığı Estetik ve Kozmetik Uygulamaları Sertifikası, 2026"></button>
     <p class="yt-cap"><span>2026</span>Estetik ve Kozmetik Uygulamaları Sertifikası<small>T.C. Sağlık Bakanlığı</small></p></li>
   </ul>
+  <div class="yt-dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
  </div>
  <dialog class="belgemodal" id="belgemodal" aria-label="Belge görüntüleyici">
   <button type="button" class="bm-x" aria-label="Kapat">×</button>

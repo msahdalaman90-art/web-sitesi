@@ -501,12 +501,12 @@ def index():
  <div class="wrap grid">
   <div>
    <h2 class="sec-title" id="h-contact">İletişim</h2>
-   <p class="sec-lead">Bir uygulama hakkında daha ayrıntılı bilgi almak istiyorsanız ya da yaptırdığınız bir işlemden sonra yaşadığınız bir sorun varsa formu doldurarak bana yazabilirsiniz. Mesajınızı okuyup size dönüş yapacağım.</p>
+   <p class="sec-lead">Medikal estetik uygulamaları hakkında genel bilgi almak için formu doldurabilir ya da WhatsApp'tan yazabilirsiniz. Bu kanallar üzerinden muayene, tanı ya da tedavi önerisi yapılmaz; kişisel değerlendirme yalnızca yüz yüze muayenede mümkündür.</p>
    <div class="wabox">
-    <h3>WhatsApp'tan sorun</h3>
-    <p>Acil olarak sormak istediğiniz ya da kafanıza takılan bir şey olursa WhatsApp'tan bana yazabilirsiniz. Memnuniyetle yardımcı olurum.</p>
+    <h3>WhatsApp</h3>
+    <p>Uygulamalar hakkındaki genel sorularınız için WhatsApp'tan yazabilirsiniz. WhatsApp hattı acil durum değerlendirmesi için kullanılmaz ve mesajlara anında dönüş yapılamayabilir. Lütfen sağlık bilgisi ve fotoğraf paylaşmayın.</p>
     <a class="wabtn" data-wa href="#" target="_blank" rel="noopener">{WA}WhatsApp'tan yaz</a>
-    <p class="urgent"><b>Acil durumda:</b> nefes darlığı, yutma güçlüğü, uygulama bölgesinde şiddetli ağrı, ciltte solukluk ya da morarma veya görme bozukluğu olursa mesaj beklemeden 112'yi arayın ya da en yakın acil servise başvurun.</p>
+    <p class="urgent"><b>Acil durumda WhatsApp'tan yazmayın.</b> Nefes darlığı, yutma güçlüğü, uygulama bölgesinde şiddetli ağrı, ciltte solukluk ya da morarma veya görme bozukluğu olursa mesaj beklemeden 112'yi arayın ya da en yakın acil servise başvurun.</p>
    </div>
   </div>
   <form class="form" id="form" novalidate>
@@ -514,9 +514,11 @@ def index():
    <div class="f"><label for="f-ad">Adınız soyadınız</label><input id="f-ad" name="ad" autocomplete="name" required></div>
    <div class="f"><label for="f-tel">Telefon ya da e-posta</label><input id="f-tel" name="iletisim" autocomplete="tel" required></div>
    <div class="f full"><label for="f-konu">Konu</label>
-    <select id="f-konu" name="konu" required><option value="">Seçin</option>{konu}<option>Yaptırdığım bir işlemden sonra yaşadığım sorun</option><option>Diğer</option></select></div>
-   <div class="f full"><label for="f-mesaj">Mesajınız</label><textarea id="f-mesaj" name="mesaj" required placeholder="Sorunuzu ya da yaşadığınız durumu kısaca anlatın"></textarea></div>
-   <label class="chk"><input type="checkbox" id="f-kvkk" name="acik_riza" required><span>Paylaştığım sağlık bilgileri dahil kişisel verilerimin, sorumun yanıtlanması amacıyla işlenmesine ve bu amaçla form hizmeti sağlayıcısına aktarılmasına <a href="kvkk.html">aydınlatma metnini</a> okuyarak açık rıza veriyorum.</span></label>
+    <select id="f-konu" name="konu" required><option value="">Seçin</option>{konu}<option>Diğer</option></select></div>
+   <div class="f full"><label for="f-mesaj">Mesajınız</label><textarea id="f-mesaj" name="mesaj" required maxlength="1000" aria-describedby="f-uyari" placeholder="Genel sorunuzu kısaca yazın"></textarea>
+    <p class="f-uyari" id="f-uyari">Lütfen hastalık, ilaç, tahlil gibi sağlık bilgilerinizi, kimlik numaranızı ve fotoğraf paylaşmayın. Form fotoğraf ya da dosya kabul etmez.</p></div>
+   <label class="chk"><input type="checkbox" id="f-aydinlatma" name="aydinlatma_okundu" required><span><a href="kvkk.html">KVKK aydınlatma metnini</a> okudum.</span></label>
+   <label class="chk"><input type="checkbox" id="f-kvkk" name="yurtdisi_aktarim_acik_riza" required><span>Mesajımın iletilebilmesi için ad, iletişim bilgisi ve mesajımın, sunucuları yurt dışında bulunan form ve e-posta hizmet sağlayıcılarına aktarılmasına <a href="kvkk.html#aktarim">açık rıza veriyorum</a>. Rıza vermek istemezseniz 0538 207 05 32 numaralı telefonu arayabilirsiniz.</span></label>
    <p class="msg" id="fmsg" role="status"></p>
    <button class="btn" type="submit">Gönder</button>
   </form>
@@ -669,15 +671,19 @@ def kvkk():
 <h2 id="sorumlu">Veri sorumlusu</h2>
 <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu {AD}'dır (Ankara). Başvurularınız için {f'e-posta: <a href="mailto:{EPOSTA}">{EPOSTA}</a>' if EPOSTA else '<a href="index.html#iletisim">iletişim formunu</a> kullanabilirsiniz'}.</p>
 <h2 id="veriler">Hangi verileri işliyorum?</h2>
-<ul class="list"><li>Soru ve bilgi formunu doldurursanız: adınız soyadınız, telefon numaranız ya da e-posta adresiniz, seçtiğiniz konu ve mesajınız. Mesajınız sağlık bilgisi içerebilir.</li><li>WhatsApp'tan yazarsanız: telefon numaranız ve yazışma içeriği. Bu yazışmalar WhatsApp'ın kendi gizlilik koşullarına da tabidir.</li><li>Onay verirseniz: siteyi nasıl kullandığınıza dair istatistiksel bilgiler (Google Analytics).</li></ul>
+<ul class="list"><li><b>Soru ve bilgi formu:</b> adınız soyadınız, telefon numaranız ya da e-posta adresiniz, seçtiğiniz konu, mesajınız ve onay kutularına ilişkin tercihiniz.</li><li><b>WhatsApp:</b> telefon numaranız ve yazışma içeriği.</li><li><b>Onay verirseniz:</b> siteyi nasıl kullandığınıza dair istatistiksel bilgiler (Google Analytics).</li></ul>
+<p>Form ve WhatsApp yalnızca uygulamalar hakkında <b>genel bilgi</b> içindir. Bu kanallardan sağlık verisi (hastalık, ilaç, tahlil bilgisi vb.), kimlik numarası ya da fotoğraf istenmez; formda dosya ya da fotoğraf yükleme alanı yoktur. Mesajınızda yine de sağlık bilgisi yer alırsa, bu bilgi hekimlik sır saklama yükümlülüğü kapsamında yalnızca sorunuzu yanıtlamak için kullanılır, başka bir amaçla işlenmez ve aşağıdaki saklama süresi sonunda silinir. Muayene, tanı ve tedavi önerisi bu kanallar üzerinden yapılmaz.</p>
 <h2 id="amac">Hangi amaçla ve hangi hukuki sebeple?</h2>
-<p>Form ve WhatsApp ile ilettiğiniz bilgiler yalnızca sorunuzu yanıtlamak ve size dönüş yapmak amacıyla işlenir. Sağlık bilgileri özel nitelikli kişisel veri olduğundan, bu bilgiler KVKK'nın 6. maddesi uyarınca açık rızanıza dayanılarak işlenir. Analiz çerezleri de yalnızca açık rızanızla kullanılır.</p>
+<p>İletişim bilgileriniz ve mesajınız, sorunuzu yanıtlamak ve size dönüş yapmak amacıyla, KVKK'nın 5. maddesinin 2. fıkrasının (f) bendi uyarınca temel hak ve özgürlüklerinize zarar vermemek kaydıyla veri sorumlusunun meşru menfaati hukuki sebebine dayanılarak işlenir. Verilerinizin yurt dışındaki hizmet sağlayıcılara aktarılması ise KVKK'nın 9. maddesi kapsamında açık rızanıza dayanır. Analiz çerezleri yalnızca açık rızanızla kullanılır.</p>
 <h2 id="aktarim">Verileriniz kimlere aktarılır?</h2>
-<p>Verileriniz satılmaz ve tanıtım amacıyla kullanılmaz. Form mesajlarının iletilmesi için kullanılan form hizmeti sağlayıcısı ve onay vermeniz halinde Google Analytics, sunucuları yurt dışında bulunan hizmetlerdir; bu aktarım açık rızanıza dayanır. Kanunen yetkili kurumların talebi halinde ilgili mevzuat çerçevesinde paylaşım yapılabilir.</p>
+<p>Verileriniz satılmaz ve tanıtım ya da reklam amacıyla kullanılmaz. Aşağıdaki hizmet sağlayıcıların sunucuları yurt dışındadır (ağırlıklı olarak ABD):</p>
+<ul class="list"><li><b>Form iletimi:</b> FormSubmit (formsubmit.co). Formu gönderdiğinizde bilgileriniz bu hizmet aracılığıyla e-posta olarak iletilir.</li><li><b>E-posta:</b> Google (Gmail). Form mesajları bu e-posta hesabında saklanır.</li><li><b>WhatsApp:</b> WhatsApp yazışmaları Meta Platforms tarafından sağlanan hizmet üzerinden iletilir ve WhatsApp'ın kendi gizlilik koşullarına da tabidir.</li><li><b>Google Analytics:</b> yalnızca çerez onayı verirseniz.</li></ul>
+<p>Formdan yurt dışına aktarım için açık rıza vermek istemezseniz formu kullanmak zorunda değilsiniz; 0538 207 05 32 numaralı telefonu arayabilirsiniz. Kanunen yetkili kurum ve kuruluşların talebi halinde ilgili mevzuat çerçevesinde paylaşım yapılabilir.</p>
 <h2 id="sure">Ne kadar süre saklanır?</h2>
-<p>Verileriniz, işlenme amacının gerektirdiği süre boyunca saklanır; bu süre sona erdiğinde silinir, yok edilir ya da anonim hale getirilir.</p>
-<h2 id="haklar">Haklarınız</h2>
-<p>KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, şartları oluştuğunda silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme haklarına sahipsiniz. Açık rızanızı dilediğiniz zaman geri alabilirsiniz. Başvurularınızı {f'<a href="mailto:{EPOSTA}">{EPOSTA}</a> adresine' if EPOSTA else '<a href="index.html#iletisim">iletişim formu</a> aracılığıyla'} iletebilirsiniz.</p>
+<p>Form ve WhatsApp mesajları, sorunuz yanıtlandıktan sonra en geç 6 ay içinde silinir. Yasal bir saklama yükümlülüğü doğması halinde ilgili mevzuatta öngörülen süre uygulanır. Süre sona erdiğinde verileriniz silinir, yok edilir ya da anonim hale getirilir.</p>
+<h2 id="haklar">Haklarınız ve başvuru</h2>
+<p>KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, şartları oluştuğunda silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme haklarına sahipsiniz. Açık rızanızı dilediğiniz zaman geri alabilirsiniz; geri alma, o tarihe kadar yapılan işlemleri etkilemez.</p>
+<p>Başvurularınızı {f'<a href="mailto:{EPOSTA}">{EPOSTA}</a> adresine' if EPOSTA else '<a href="index.html#iletisim">iletişim formu</a> aracılığıyla'} yazılı olarak iletebilirsiniz. Başvurunuz, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>
 <h2 id="cerezler">Çerez politikası</h2>
 <p>Bu site, tercihinizi hatırlamak için tarayıcınızda küçük bir kayıt tutar. Onay vermeniz halinde, sitenin nasıl kullanıldığını anlamak için Google Analytics çerezleri kullanılır; bu çerezler sağlık bilgisi toplamaz, reklam ve kişiselleştirme amacıyla kullanılmaz. Onay vermezseniz analiz çerezleri hiç yüklenmez. Tercihinizi sayfanın en altındaki "çerez tercihleri" bağlantısından istediğiniz zaman değiştirebilirsiniz.</p>
 </article><aside class="side"><div class="box soft"><h3>Sorunuz mu var?</h3><p>Kişisel verilerinizle ilgili her türlü soru için e-posta ile yazabilirsiniz.</p><a class="btn" href="{f'mailto:{EPOSTA}' if EPOSTA else 'index.html#iletisim'}">{'E-posta gönder' if EPOSTA else 'Formdan yazın'}</a></div></aside></div>

@@ -603,3 +603,7 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 .bm-cap{margin:12px 0 0;text-align:center;color:#ece3d2;font:400 16px/1.4 Marcellus,Georgia,serif}
 .bm-x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:1px solid #c8b28c;background:#0a1020;color:#fff;font-size:24px;line-height:1;cursor:pointer}
 @media(max-width:600px){.bm-x{top:-48px;right:0}}
+/* öne çıkan uzun YouTube videosu */
+.vid-one{max-width:880px;margin:0 auto 22px}
+.vid.short.uzun .frame{aspect-ratio:16/9}
+.vid.short.uzun h3{font-size:19px}

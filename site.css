@@ -617,3 +617,6 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 .cv-list strong{display:block;color:var(--navy)}
 .cv-list p{margin:2px 0 0;color:var(--grey)}
 .cv blockquote{margin:28px 0 0;padding:16px 20px;border-left:3px solid var(--gold);font-style:italic;color:var(--navy);background:rgb(212 194 166/.12)}
+/* ana sayfa öne çıkan uygulamalar */
+.tum-uyg{margin:30px 0 0;text-align:center}
+.uyg-tum .grp:first-child{margin-top:0}

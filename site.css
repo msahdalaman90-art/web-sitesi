@@ -691,3 +691,9 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
  .yetkin{padding:44px 0}
  .yt-div{margin-bottom:28px}
 }
+.yt-ipucu{display:none}
+@media(max-width:760px){
+ .yt-ipucu{display:block;margin:8px 0 0;font-size:12.5px;color:rgb(255 255 255/.45)}
+ .yt-k{letter-spacing:.12em;gap:10px;font-size:12px;white-space:nowrap}
+ .yt-k span{width:24px}
+}

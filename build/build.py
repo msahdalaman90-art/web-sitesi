@@ -56,6 +56,54 @@ YT_VIDEOLAR = [
     ('UK74jH3SBto', 'Güneş sadece bronzlaştırmaz, yaşlandırır da'),
 ]
 
+# YouTube kanalı: her derlemede RSS'ten en son videolar çekilir (erişilemezse YT_VIDEOLAR kullanılır)
+YT_KANAL = 'UCLjer8fIlHCnFLVrXM0GbYA'
+# YouTube'daki başlığı sitede farklı göstermek için: video kimliği → başlık
+YT_BASLIK = {
+    'q4R1N4c5l1A': 'Botoks yaptırmazsan!',
+    '-Fz_N4f9iAY': 'Botoks sadece ünite değil, uygulama biçimidir',
+    'Tp5jzbXQr9A': '0,7 cc çok şey değiştirebilir',
+    'jJpJuSW_lfI': 'Dolgu neden her zaman işe yaramaz?',
+    'PoGxm-yp7aI': 'Botoks uygulanan yüz kasları',
+    'pFGTJZwYpv0': 'Botoks sonrası yapılmaması gerekenler',
+}
+def youtube_guncel():
+    import urllib.request, urllib.error, xml.etree.ElementTree as ET, re as _r
+    basliklar = dict(YT_VIDEOLAR); basliklar.update(YT_BASLIK)
+    try:
+        req = urllib.request.Request(f'https://www.youtube.com/feeds/videos.xml?channel_id={YT_KANAL}', headers={'User-Agent': 'Mozilla/5.0'})
+        xml_ = os.environ.get('YT_RSS_FILE') and open(os.environ['YT_RSS_FILE'], 'rb').read() or urllib.request.urlopen(req, timeout=20).read()
+        ns = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015', 'm': 'http://search.yahoo.com/mrss/'}
+        kok = ET.fromstring(xml_)
+        liste = []
+        for en in kok.findall('a:entry', ns):
+            vid = en.find('yt:videoId', ns).text
+            t = basliklar.get(vid) or html.unescape(en.find('a:title', ns).text or '')
+            t = _r.sub(r'\s*\|\s*Uzm\.? ?Dr\.?.*$', '', t).strip(' "“”')
+            liste.append((vid, t))
+    except Exception as ex:
+        print('youtube RSS alınamadı:', ex)
+        return [], list(YT_VIDEOLAR)
+    class _NR(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k): return None
+    op = urllib.request.build_opener(_NR)
+    uzun, kisa = [], []
+    for vid, t in liste:
+        tur = os.environ.get('YT_TUR_' + vid.replace('-', '_'))
+        if not tur:
+            try:
+                r = op.open(urllib.request.Request(f'https://www.youtube.com/shorts/{vid}', method='HEAD', headers={'User-Agent': 'Mozilla/5.0'}), timeout=15)
+                tur = 'kisa' if r.status == 200 else 'uzun'
+            except urllib.error.HTTPError as he:
+                tur = 'uzun' if 300 <= he.code < 400 else 'kisa'
+            except Exception:
+                tur = 'kisa'
+        (kisa if tur == 'kisa' else uzun).append((vid, t))
+    if not kisa:  # kısa/uzun ayrımı yapılamadıysa hepsini kısa say
+        kisa, uzun = uzun, []
+    print('youtube:', len(uzun), 'uzun,', len(kisa), 'kısa video')
+    return uzun, (kisa or list(YT_VIDEOLAR))
+
 # Instagram (@uzmdrmehmetsah) reels: (gönderi kodu, başlık)
 IG_VIDEOLAR = [
     ('DgZWFhRxRCA', 'Sıvı yüz germe: ameliyatsız yüz gençleştirme'),
@@ -263,10 +311,16 @@ def index():
                       f'<span class="more">Ayrıntılı bilgi <span aria-hidden="true">→</span></span></div></article>')
         cards += '</div></div>'
     chips = ''.join(f'<a href="sik-sorulan-sorular.html#{t["slug"]}">{e(t["ad"])}<small>{soru_etiketi(t)}</small></a>' for t in T)
+    yt_uzun, yt_kisa = youtube_guncel()
     vids = ''.join(
         f'<article class="vid short"><button type="button" class="frame yt" data-yt-id="{vid}" aria-label="{e(a)} videosunu oynat">'
         f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="playbtn">{PLAY}</span></button>'
-        f'<div class="cap"><h3>{e(a)}</h3></div></article>' for vid, a in YT_VIDEOLAR)
+        f'<div class="cap"><h3>{e(a)}</h3></div></article>' for vid, a in yt_kisa[:6])
+    vid_one = ''.join(
+        f'<article class="vid short uzun"><button type="button" class="frame yt" data-yt-id="{vid}" aria-label="{e(a)} videosunu oynat">'
+        f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="playbtn">{PLAY}</span></button>'
+        f'<div class="cap"><h3>{e(a)}</h3></div></article>' for vid, a in yt_uzun[:1])
+    if vid_one: vid_one = f'<div class="vid-one">{vid_one}</div>'
     igvids = ''.join(
         f'<article class="vid short ig"><button type="button" class="frame igf" data-ig-id="{kod}" aria-label="{e(a)} Instagram videosunu aç">'
         f'<img src="img/ig/{kod}.jpg" alt="" loading="lazy" width="357" height="637"><span class="igf-in"><span class="igf-logo">{IG}</span></span><span class="playbtn">{PLAY}</span></button>'
@@ -361,6 +415,7 @@ def index():
   <h2 class="sec-title" id="h-vid">Videolar</h2>
   <p class="sec-lead">Uygulamaları ve en çok sorulan soruları kısa videolarla anlatıyorum.</p>
   <h3 class="vid-kaynak">YouTube</h3>
+  {vid_one}
   <div class="vids shorts">{vids}</div>
   <p style="margin-top:20px"><a class="btn line" data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">Tüm videolar YouTube'da</a></p>
   <h3 class="vid-kaynak">Instagram</h3>

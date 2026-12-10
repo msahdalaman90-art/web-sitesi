@@ -276,3 +276,14 @@
   document.addEventListener("click",function(e){ if(!m.hidden && !m.contains(e.target)) ac(false); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !m.hidden){ ac(false); b.focus(); } });
 })();
+
+/* Güncel yazılar: mobil kaydırma noktaları */
+(function(){
+  var l=document.querySelector(".pk-list"), d=document.querySelectorAll(".pk-dots i");
+  if(!l||!d.length) return;
+  l.addEventListener("scroll",function(){
+    var k=l.querySelectorAll(".pk"), m=l.scrollLeft+l.clientWidth/2, en=0, f=1e9;
+    k.forEach(function(c,i){var x=Math.abs(c.offsetLeft+c.offsetWidth/2-m); if(x<f){f=x;en=i;}});
+    d.forEach(function(n,i){n.classList.toggle("on",i===en);});
+  },{passive:true});
+})();

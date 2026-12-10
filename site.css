@@ -607,3 +607,4 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 .vid-one{max-width:880px;margin:0 auto 22px}
 .vid.short.uzun .frame{aspect-ratio:16/9}
 .vid.short.uzun h3{font-size:19px}
+.yt-cap small{display:block;margin-top:4px;font:400 clamp(13px,1.1vw,15px)/1.4 "DM Sans",sans-serif;letter-spacing:.04em;color:#bda983}

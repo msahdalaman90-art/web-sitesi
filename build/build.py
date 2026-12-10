@@ -454,7 +454,8 @@ def index():
     vids = ''.join(yt_kart(v, a) for v, a in yt_kisa[:3])
     igvids = ''.join(ig_kart(k, a) for k, a in IG_VIDEOLAR[:3])
     if YAYIN:
-        posts = ''.join(post_kart(y) for y in YAYIN[:3])
+        _kul = set()
+        posts = ''.join(post_kart_ana(y, _kul) for y in YAYIN[:3])
     else:
         posts = ''.join(f'<article class="post"><span class="tag">{e(k)}</span><h3>{e(a)}</h3><p>{e(b)}</p><span class="d">Yakında</span></article>' for k, a, b in YAZILAR)
     strip = [('botoks.html', 'botoks', 'Botoks'), ('dolgu.html', 'dolgu', 'Dolgu'), ('sivi-yuz-germe.html', 'sivi-yuz-germe', 'Sıvı yüz germe'), ('sik-sorulan-sorular.html', 'sss', 'Sık sorulan sorular')]
@@ -563,12 +564,12 @@ def index():
  </div>
 </section>
 
-<section class="band" id="blog" aria-labelledby="h-blog">
+<section class="blogsec" id="blog" aria-labelledby="h-blog">
  <div class="wrap">
-  <h2 class="sec-title" id="h-blog">Güncel yazılar</h2>
-  <p class="sec-lead">Her yazıda işlemin artılarını, eksilerini, risklerini ve kimler için uygun olmadığını aynı açıklıkla anlatıyorum.</p>
-  <div class="posts">{posts}</div>
-  {'<p style="margin-top:28px"><a class="btn line" href="blog.html">Tüm yazılar</a></p>' if YAYIN else ''}
+  <div class="bs-bas"><h2 id="h-blog">Güncel yazılar</h2>{'<a class="bs-tum" href="blog.html">Tüm yazılar <span aria-hidden="true">→</span></a>' if YAYIN else ''}</div>
+  <p class="bs-lead">Medikal estetik hakkında bilimsel kaynaklara dayalı güncel bilgiler.</p>
+  <div class="pk-list">{posts}</div>
+  <div class="pk-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
  </div>
 </section>
 
@@ -891,6 +892,38 @@ def tarih_tr(d):
 def post_kart(y):
     return (f'<article class="post"><span class="tag">{e(y["konu"])}</span><h3><a href="{y["slug"]}.html">{e(y["baslik"])}</a></h3>'
             f'<p>{e(y["ozet"])}</p><span class="d"><time datetime="{y["tarih"]}">{tarih_tr(y["_tarih"])}</time></span></article>')
+
+def kisa_baslik(y):
+    if y.get('kisa'):
+        return y['kisa']
+    t = y['baslik']
+    if ':' in t:
+        t = t.split(':')[0]
+    elif '? ' in t:
+        t = t.split('? ')[0] + '?'
+    t = _re.sub(r"\s*\(Ankara\)$", '', t)
+    t = _re.sub(r"^Ankara'da\s+", '', t)
+    t = _re.sub(r",?\s+Ankara'da\s+", ' ', t)
+    return t.strip()
+
+def post_kapak(y, kullanilan):
+    # yazının ilgili uygulamalarından, bölümde henüz kullanılmamış ilk kapak görseli
+    for s in y.get('ilgili', []):
+        if s not in kullanilan and os.path.exists(os.path.join(STATIK or O, 'img', 'kart', s + '.jpg')):
+            kullanilan.add(s)
+            return f'img/kart/{s}.jpg'
+    s = (y.get('ilgili') or ['dolgu'])[0]
+    return f'img/kart/{s}.jpg'
+
+def post_kart_ana(y, kullanilan):
+    img = post_kapak(y, kullanilan)
+    return (f'<article class="pk"><a class="pk-a" href="{y["slug"]}.html">'
+            f'<span class="pk-img"><img src="{img}" alt="" width="800" height="500" loading="lazy"></span>'
+            f'<span class="pk-ic"><span class="pk-tag">{e(y["konu"])}</span>'
+            f'<span class="pk-h">{e(kisa_baslik(y))}</span>'
+            f'<span class="pk-p">{e(y["ozet"])}</span>'
+            f'<time class="pk-d" datetime="{y["tarih"]}">{tarih_tr(y["_tarih"])}</time>'
+            f'<span class="pk-l">Yazıyı okuyun <span aria-hidden="true">→</span></span></span></a></article>')
 
 def konu_yazilari(slug):
     ys = [y for y in YAYIN if slug in y.get('ilgili', [])][:5]

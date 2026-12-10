@@ -589,7 +589,7 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 .yt-div i{width:6px;height:6px;background:#c8b28c;transform:rotate(45deg)}
 .yt-list{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);max-width:1240px}
 .yt-frame{display:block;width:100%;padding:7px;border:1px solid #8a7550;border-radius:2px;background:linear-gradient(180deg,#b9a27a,#9c8460);box-shadow:0 18px 40px -18px rgb(0 0 0/.7);cursor:zoom-in;transition:transform .2s,box-shadow .2s}
-.yt-frame img{display:block;width:100%;height:auto;aspect-ratio:1400/990;object-fit:cover;outline:1px solid rgb(60 45 20/.45);background:#f3efe6}
+.yt-frame img{display:block;width:100%;height:auto;aspect-ratio:1000/707;object-fit:cover;outline:1px solid rgb(60 45 20/.45);background:#f3efe6}
 .yt-frame:hover{transform:translateY(-3px);box-shadow:0 26px 50px -20px rgb(0 0 0/.8)}
 .yt-frame:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .yt-cap{margin:18px 0 0;font:400 clamp(16px,1.5vw,19px)/1.4 Marcellus,Georgia,serif;color:#ece3d2}
@@ -597,9 +597,9 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 .yt-cap span::after{content:"•";margin-left:.55em;color:#8f7a58}
 @media(max-width:760px){.yt-list{grid-template-columns:minmax(0,1fr);max-width:520px;gap:34px}.yt-k{letter-spacing:.22em}}
 @media(prefers-reduced-motion:reduce){.yt-frame,.yt-frame:hover{transition:none;transform:none}}
-.belgemodal{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:94vh;overflow:visible}
+.belgemodal{border:0;padding:0;background:transparent;max-width:min(96vw,1600px);max-height:94vh;overflow:visible}
 .belgemodal::backdrop{background:rgb(6 10 22/.9)}
-.belgemodal img{display:block;max-width:min(96vw,1400px);max-height:84vh;width:auto;height:auto;margin:0 auto;border:6px solid #b39b72;border-radius:2px}
+.belgemodal img{display:block;max-width:min(96vw,1600px);max-height:84vh;width:auto;height:auto;margin:0 auto;border:6px solid #b39b72;border-radius:2px}
 .bm-cap{margin:12px 0 0;text-align:center;color:#ece3d2;font:400 16px/1.4 Marcellus,Georgia,serif}
 .bm-x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:1px solid #c8b28c;background:#0a1020;color:#fff;font-size:24px;line-height:1;cursor:pointer}
 @media(max-width:600px){.bm-x{top:-48px;right:0}}

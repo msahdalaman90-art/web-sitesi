@@ -345,7 +345,7 @@ def index():
                            "recognizedBy": {"@type": "GovernmentOrganization", "name": "T.C. Sağlık Bakanlığı"}}],
         **({"email": EPOSTA} if EPOSTA else {}), "areaServed": "Ankara"}]
     s = head(f'{AD} | Medikal Estetik Bilgilendirme, Ankara',
-             'Botoks, dolgu, sıvı yüz germe, somon DNA, gençlik aşısı ve diğer medikal estetik uygulamalar hakkında Ankara\'dan bir aile hekiminin tarafsız bilgilendirme sayfası. Fiyat ve kampanya yok, yalnızca bilgi.',
+             'Botoks, dolgu, sıvı yüz germe, somon DNA, gençlik aşısı ve diğer medikal estetik uygulamalar hakkında Ankara\'dan bir aile hekiminin tarafsız bilgilendirme sayfası. Bilimsel kaynaklara dayalı, tarafsız bilgi.',
              'index.html', ld, ana=True)
     s += nav('ana')
     s += f'''<main id="icerik">
@@ -354,10 +354,10 @@ def index():
  <div class="wrap"><div class="txt">
   <p class="who">{AD}</p>
   <h1 id="h1">Medikal estetikte doğru bilgi, gerçekçi beklenti</h1>
-  <p>Medikal estetik sertifikalı bir hekim olarak botoks, dolgu, sıvı yüz germe ve diğer uygulamaların ne yaptığını, nerede yetersiz kaldığını ve hangi riskleri taşıdığını sade bir dille anlatıyorum.</p>
-  <p>Amacım sizi bir işleme yönlendirmek değil; karar verirken elinizde doğru bilgi olmasını sağlamak.</p>
+  <p>Medikal estetik sertifikalı bir hekim olarak botoks, dolgu ve sıvı yüz germe gibi uygulamaların etkilerini, sınırlarını ve risklerini sade bir dille anlatıyorum.</p>
+  <p>Amacım, karar verirken elinizde doğru bilgi olması.</p>
   <div class="acts"><a class="btn gold" href="#uygulamalar">Uygulamaları inceleyin</a><a class="btn ghost" href="sik-sorulan-sorular.html">Sık sorulan sorular</a></div>
-  <ul><li>{len(T)} uygulama hakkında ayrıntılı bilgi</li><li>{say(TOPLAM)} soru ve cevap</li><li>Fiyat ve kampanya yok</li></ul>
+  <ul><li>{len(T)} uygulama hakkında ayrıntılı bilgi</li><li>{say(TOPLAM)} soru ve cevap</li><li>Bilimsel kaynaklara dayalı bilgiler</li></ul>
  </div></div>
 </section>
 

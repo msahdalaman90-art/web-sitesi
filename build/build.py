@@ -223,7 +223,7 @@ def foot():
    <p>Bu sitedeki yazı, video ve cevaplar genel bilgilendirme amaçlıdır; tanı, tedavi önerisi ya da bir işleme davet değildir. Kendi durumunuz için yüz yüze muayene olun.</p>
   </div>
   <div><h3>Uygulamalar</h3><ul>{li}<li><a href="index.html#uygulamalar">Tüm uygulamalar</a></li></ul></div>
-  <div><h3>Bilgi</h3><ul><li><a href="sik-sorulan-sorular.html">Sık sorulan sorular</a></li><li><a href="sozluk.html">Medikal estetik sözlüğü</a></li><li><a href="index.html#hakkimda">Hakkımda</a></li><li><a href="index.html#videolar">Videolar</a></li><li><a href="blog.html">Blog</a></li><li><a href="kvkk.html">KVKK ve çerez politikası</a></li></ul></div>
+  <div><h3>Bilgi</h3><ul><li><a href="sik-sorulan-sorular.html">Sık sorulan sorular</a></li><li><a href="sozluk.html">Medikal estetik sözlüğü</a></li><li><a href="index.html#hakkimda">Hakkımda</a></li><li><a href="ozgecmis.html">Detaylı özgeçmiş</a></li><li><a href="index.html#videolar">Videolar</a></li><li><a href="blog.html">Blog</a></li><li><a href="kvkk.html">KVKK ve çerez politikası</a></li></ul></div>
   <div><h3>İletişim</h3><ul><li>Ankara</li><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>: <span data-tel></span></li>{f'<li><a href="mailto:{EPOSTA}">{EPOSTA}</a></li>' if EPOSTA else ''}<li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram</a></li><li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">YouTube</a></li><li><a href="index.html#iletisim">Soru ve bilgi formu</a></li></ul></div>
  </div>
  <div class="copy">© <span data-yil>{BUGUN.year}</span> {AD}. Tüm hakları saklıdır.<span class="cerez-wrap">, <button type="button" data-cerez>çerez tercihleri</button></span></div>
@@ -341,7 +341,7 @@ def index():
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Hacettepe Üniversitesi Tıp Fakültesi"},
                      {"@type": "CollegeOrUniversity", "name": "Eskişehir Osmangazi Üniversitesi Tıp Fakültesi"}],
         "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Aile Hekimliği Uzmanlığı", "dateCreated": "2020"},
-                          {"@type": "EducationalOccupationalCredential", "name": "Estetik ve Kozmetoloji Sertifikası", "dateCreated": "2026",
+                          {"@type": "EducationalOccupationalCredential", "name": "Estetik ve Kozmetik Uygulamaları Sertifikası", "dateCreated": "2026",
                            "recognizedBy": {"@type": "GovernmentOrganization", "name": "T.C. Sağlık Bakanlığı"}}],
         **({"email": EPOSTA} if EPOSTA else {}), "areaServed": "Ankara"}]
     s = head(f'{AD} | Medikal Estetik Bilgilendirme, Ankara',
@@ -370,18 +370,16 @@ def index():
    <p class="kicker">Hakkımda</p>
    <h2 id="h-about">{AD}</h2>
    <p class="role">Medikal Estetik</p>
-   <p>2008 yılında Mersin Fen Lisesinden, 2016 yılında Hacettepe Üniversitesi Tıp Fakültesinden mezun oldum. Uzmanlık eğitimimi Eskişehir Osmangazi Üniversitesi Tıp Fakültesi Aile Hekimliği Anabilim Dalında tamamlayarak 2020 yılında Aile Hekimliği Uzmanı unvanını aldım.</p>
-   <p>Uzmanlık eğitimim süresince koruyucu hekimlik, kronik hastalıkların yönetimi ve bütüncül hasta değerlendirmesi alanlarında çalışmalar yürüttüm. Akademik çalışmalarım kapsamında, 65 yaş üzerindeki bireylerde çoklu ilaç kullanımı ve uygunsuz ilaç kullanımı üzerine uzmanlık tezimi hazırladım.</p>
-   <p>Mesleki gelişimimi medikal estetik alanında sürdürerek 2026 yılında T.C. Sağlık Bakanlığı onaylı Estetik ve Kozmetoloji Sertifikasını aldım. Bu kapsamda botulinum toksini, dermal dolgu, mezoterapi ve lazer uygulamalarına yönelik eğitimlerimi tamamladım.</p>
-   <p>Medikal estetiğe yaklaşımımın temelinde bilimsel kanıtlar, hasta güvenliği, doğal görünüm, yüz anatomisine saygı ve kişiye özgü değerlendirme yer almaktadır.</p>
-   <p>Bu web sitesini, medikal estetik uygulamaları hakkında doğru ve anlaşılır bilgiye ulaşmak isteyen bireyler için hazırladım. Amacım, uygulamaların olası faydalarını, risklerini ve sınırlılıklarını bilimsel ve tarafsız bir bakış açısıyla aktarmaktır.</p>
-   <p>Mesleki çalışmalarımı Ankara'da sürdürmekteyim.</p>
+   <p>2016 yılında Hacettepe Üniversitesi Tıp Fakültesinden mezun oldum; 2020 yılında Eskişehir Osmangazi Üniversitesi Tıp Fakültesinde Aile Hekimliği uzmanlığımı tamamladım.</p>
+   <p>2026 yılında T.C. Sağlık Bakanlığı Estetik ve Kozmetik Uygulamaları Sertifikasını aldım. Yaklaşımımın temelinde bilimsel kanıtlar, hasta güvenliği ve doğal görünüm yer alır.</p>
+   <p>Bu siteyi, medikal estetik uygulamalarının faydalarını, risklerini ve sınırlılıklarını tarafsız bir bakışla aktarmak için hazırladım. Mesleki çalışmalarımı Ankara'da sürdürüyorum.</p>
    <blockquote>Her yüz kendine özgüdür. Doğru yaklaşım, doğru bilgi ve gerçekçi beklentilerle başlar.</blockquote>
+   <p class="cv-link"><a class="btn line" href="ozgecmis.html">Detaylı özgeçmiş</a></p>
   </div>
  </div>
 </section>
 
-<section class="yetkin" aria-labelledby="h-yetkin">
+<section class="yetkin" id="yetkinlikler" aria-labelledby="h-yetkin">
  <div class="wrap">
   <p class="yt-k"><span aria-hidden="true"></span>Uzm. Dr. Mehmet Şahdalaman<span aria-hidden="true"></span></p>
   <h2 id="h-yetkin">Eğitim ve Mesleki Yetkinliklerim</h2>
@@ -634,6 +632,42 @@ def kvkk():
     s += foot()
     write('kvkk.html', s)
 
+def ozgecmis():
+    ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "/ozgecmis.html",
+          "mainEntity": {"@type": "Physician", "name": AD, "url": SITE + "/",
+                          "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Hacettepe Üniversitesi"}, {"@type": "CollegeOrUniversity", "name": "Eskişehir Osmangazi Üniversitesi"}]}}
+    s = head('Detaylı Özgeçmiş | ' + AD, AD + ' – eğitim, uzmanlık, akademik çalışmalar ve Estetik ve Kozmetik Uygulamaları Sertifikası.', 'ozgecmis.html', jsonld=[ld])
+    s += nav()
+    s += f'''<main id="icerik">
+<section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">Detaylı özgeçmiş</li></ol><h1>Detaylı özgeçmiş</h1><p class="lead">{AD} – Medikal Estetik, Ankara</p></div></section>
+<div class="wrap page"><article class="art cv">
+<h2 id="egitim">Eğitim ve yetkinlikler</h2>
+<ol class="cv-list">
+ <li><span class="cv-y">2008</span><div><strong>Mersin Fen Lisesi</strong><p>Lise eğitimi</p></div></li>
+ <li><span class="cv-y">2016</span><div><strong>Hacettepe Üniversitesi Tıp Fakültesi</strong><p>Tıp Fakültesi Diploması</p></div></li>
+ <li><span class="cv-y">2020</span><div><strong>Eskişehir Osmangazi Üniversitesi Tıp Fakültesi</strong><p>Aile Hekimliği Anabilim Dalı – Aile Hekimliği Uzmanlık Belgesi</p></div></li>
+ <li><span class="cv-y">2026</span><div><strong>T.C. Sağlık Bakanlığı, Sağlık Hizmetleri Genel Müdürlüğü</strong><p>Estetik ve Kozmetik Uygulamaları Sertifikası (eğitim programı: 20.04.2026 – 07.05.2026; tescil tarihi: 18.05.2026)</p></div></li>
+</ol>
+<p><a href="index.html#yetkinlikler">Belgeleri görüntüleyin</a></p>
+<h2 id="uzmanlik">Uzmanlık eğitimi ve akademik çalışmalar</h2>
+<p>2016 yılında Hacettepe Üniversitesi Tıp Fakültesinden mezun oldum. Uzmanlık eğitimimi Eskişehir Osmangazi Üniversitesi Tıp Fakültesi Aile Hekimliği Anabilim Dalında tamamlayarak 2020 yılında Aile Hekimliği Uzmanı unvanını aldım.</p>
+<p>Uzmanlık eğitimim süresince koruyucu hekimlik, kronik hastalıkların yönetimi ve bütüncül hasta değerlendirmesi alanlarında çalışmalar yürüttüm. Uzmanlık tezimi, 65 yaş üzerindeki bireylerde çoklu ilaç kullanımı ve uygunsuz ilaç kullanımı üzerine hazırladım.</p>
+<p>Bu konudaki çalışmamız, Eskişehir'deki aile sağlığı merkezlerine başvuran 65 yaş üzeri hastalarda çoklu ve uygunsuz ilaç kullanımı sıklığını ele alan bir özet bildiri olarak 7. Güneydoğu Avrupa Aile Hekimliği Konferansı'nda (A GP/FM SEE, Ohri, 2022) yer aldı:</p>
+<ul class="list"><li><a href="https://avesis.ogu.edu.tr/yayin/9b1774aa-f365-41b5-906d-49015bd05511/frequency-of-multipl-and-inappropriate-drug-use-in-patients-over-65-years-of-age-who-applied-to-eskisehir-family-health-centers" target="_blank" rel="noopener">Şahdalaman M., Ünlüoğlu İ. Frequency of Multiple and Inappropriate Drug Use in Patients over 65 Years of Age Who Applied to Eskisehir Family Health Centers. 7th Conference of A GP/FM SEE, 2022, s. 71.</a> (Eskişehir Osmangazi Üniversitesi akademik veri sistemi AVESİS)</li></ul>
+<p>Tıpta uzmanlık tezleri <a href="https://tez.yok.gov.tr/UlusalTezMerkezi/" target="_blank" rel="noopener">YÖK Ulusal Tez Merkezi</a> üzerinden aranabilir.</p>
+<h2 id="estetik">Medikal estetik</h2>
+<p>Mesleki gelişimimi medikal estetik alanında sürdürerek 2026 yılında T.C. Sağlık Bakanlığı Sağlık Hizmetleri Genel Müdürlüğü tarafından düzenlenen Estetik ve Kozmetik Uygulamaları Sertifikasını aldım. Bu kapsamda botulinum toksini, dermal dolgu, mezoterapi ve lazer uygulamalarına yönelik eğitimlerimi tamamladım.</p>
+<h2 id="yaklasim">Yaklaşımım</h2>
+<p>Medikal estetiğe yaklaşımımın temelinde bilimsel kanıtlar, hasta güvenliği, doğal görünüm, yüz anatomisine saygı ve kişiye özgü değerlendirme yer almaktadır.</p>
+<p>Bu web sitesini, medikal estetik uygulamaları hakkında doğru ve anlaşılır bilgiye ulaşmak isteyen bireyler için hazırladım. Amacım, uygulamaların olası faydalarını, risklerini ve sınırlılıklarını bilimsel ve tarafsız bir bakış açısıyla aktarmaktır.</p>
+<p>Mesleki çalışmalarımı Ankara'da sürdürmekteyim.</p>
+<blockquote>Her yüz kendine özgüdür. Doğru yaklaşım, doğru bilgi ve gerçekçi beklentilerle başlar.</blockquote>
+</article><aside class="side"><div class="box soft"><h3>İletişim</h3><p>Medikal estetik uygulamalarıyla ilgili sorularınızı iletebilirsiniz.</p><a class="btn" href="index.html#iletisim">İletişim</a></div></aside></div>
+</main>
+'''
+    s += foot()
+    write('ozgecmis.html', s)
+
 def notfound():
     s = head('Sayfa bulunamadı | ' + AD, 'Aradığınız sayfa bulunamadı.', '404.html')
     s += nav()
@@ -643,7 +677,7 @@ def notfound():
     write('404.html', s)
 
 def sitemap():
-    urls = [SITE + '/', SITE + '/sik-sorulan-sorular.html', SITE + '/sozluk.html'] + [f'{SITE}/{t["slug"]}.html' for t in T] + [SITE + '/kvkk.html']
+    urls = [SITE + '/', SITE + '/sik-sorulan-sorular.html', SITE + '/sozluk.html'] + [f'{SITE}/{t["slug"]}.html' for t in T] + [SITE + '/kvkk.html', SITE + '/ozgecmis.html']
     if YAYIN:
         urls += [SITE + '/blog.html'] + [f'{SITE}/{y["slug"]}.html' for y in YAYIN]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
@@ -860,6 +894,7 @@ if __name__ == '__main__':
         treatment(t)
     sss_page()
     kvkk()
+    ozgecmis()
     notfound()
     sitemap()
     print('uygulama', len(T), 'toplam soru', TOPLAM, 'soru dosyası olan', sum(1 for t in T if t['sss']))

@@ -327,11 +327,25 @@ def index():
  </div>
 </section>
 
-<section class="belgeler" aria-labelledby="h-belge">
- <h2 id="h-belge" class="sr-only">Eğitim ve mesleki yetkinliklerim</h2>
- <a class="bl-img" href="img/belgeler.jpg" target="_blank" rel="noopener" title="Büyük görüntüle">
-  <img src="img/belgeler.jpg" srcset="img/belgeler-900.jpg 900w, img/belgeler.jpg 1672w" sizes="(max-width:1400px) 100vw, 1400px" width="1672" height="941" loading="lazy" alt="Uzm. Dr. Mehmet Şahdalaman – Eğitim ve mesleki yetkinlikler: 2016 Hacettepe Üniversitesi Tıp Fakültesi diploması, 2020 T.C. Sağlık Bakanlığı Aile Hekimliği uzmanlık belgesi, 2026 T.C. Sağlık Bakanlığı Estetik ve Kozmetik Uygulamaları Sertifikası">
- </a>
+<section class="yetkin" aria-labelledby="h-yetkin">
+ <div class="wrap">
+  <p class="yt-k"><span aria-hidden="true"></span>Uzm. Dr. Mehmet Şahdalaman<span aria-hidden="true"></span></p>
+  <h2 id="h-yetkin">Eğitim ve Mesleki Yetkinliklerim</h2>
+  <div class="yt-div" aria-hidden="true"><span></span><i></i><span></span></div>
+  <ul class="yt-list">
+   <li><button type="button" class="yt-frame" data-belge="img/belge/diploma.jpg" data-belge-ad="2016 · Tıp Fakültesi Diploması" aria-label="Tıp Fakültesi Diploması – büyüt"><img src="img/belge/diploma-k.jpg" srcset="img/belge/diploma-k.jpg 700w, img/belge/diploma.jpg 1400w" sizes="(max-width:760px) 92vw, 30vw" width="700" height="495" loading="lazy" alt="Hacettepe Üniversitesi Tıp Fakültesi diploması, 2016"></button>
+    <p class="yt-cap"><span>2016</span>Tıp Fakültesi Diploması</p></li>
+   <li><button type="button" class="yt-frame" data-belge="img/belge/uzmanlik.jpg" data-belge-ad="2020 · Aile Hekimliği Uzmanlık Belgesi" aria-label="Aile Hekimliği Uzmanlık Belgesi – büyüt"><img src="img/belge/uzmanlik-k.jpg" srcset="img/belge/uzmanlik-k.jpg 700w, img/belge/uzmanlik.jpg 1400w" sizes="(max-width:760px) 92vw, 30vw" width="700" height="495" loading="lazy" alt="T.C. Sağlık Bakanlığı Aile Hekimliği uzmanlık belgesi, 2020"></button>
+    <p class="yt-cap"><span>2020</span>Aile Hekimliği Uzmanlık Belgesi</p></li>
+   <li><button type="button" class="yt-frame" data-belge="img/belge/sertifika.jpg" data-belge-ad="2026 · Estetik ve Kozmetik Uygulamaları Sertifikası" aria-label="Estetik ve Kozmetik Uygulamaları Sertifikası – büyüt"><img src="img/belge/sertifika-k.jpg" srcset="img/belge/sertifika-k.jpg 700w, img/belge/sertifika.jpg 1400w" sizes="(max-width:760px) 92vw, 30vw" width="700" height="495" loading="lazy" alt="T.C. Sağlık Bakanlığı Estetik ve Kozmetik Uygulamaları Sertifikası, 2026"></button>
+    <p class="yt-cap"><span>2026</span>Estetik ve Kozmetik Uygulamaları Sertifikası</p></li>
+  </ul>
+ </div>
+ <dialog class="belgemodal" id="belgemodal" aria-label="Belge görüntüleyici">
+  <button type="button" class="bm-x" aria-label="Kapat">×</button>
+  <img alt="" src="">
+  <p class="bm-cap"></p>
+ </dialog>
 </section>
 
 <section class="band ivory" id="uygulamalar" aria-labelledby="h-apps">

@@ -387,6 +387,7 @@ def kart(t):
             f'<span class="more">Ayrıntılı bilgi <span aria-hidden="true">→</span></span></div></article>')
 
 ONE_CIKAN = ['botoks', 'dolgu', 'sivi-yuz-germe', 'somon-dna', 'genclik-asisi', 'eksozom']
+KISA_AD = {'dolgu': 'Dolgu'}
 
 def one_cikanlar():
     ts = {t['slug']: t for t in T}
@@ -413,7 +414,8 @@ def uygulamalar_sayfa():
 
 def index():
     cards = one_cikanlar()
-    chips = ''.join(f'<a href="sik-sorulan-sorular.html#{t["slug"]}">{e(t["ad"])}<small>{soru_etiketi(t)}</small></a>' for t in T)
+    _ts = {t['slug']: t for t in T}
+    chips = ''.join(f'<a href="sik-sorulan-sorular.html#{t["slug"]}"><b>{e(KISA_AD.get(t["slug"], t["ad"]))}</b><small>{soru_etiketi(t)}</small></a>' for t in (_ts[k] for k in ONE_CIKAN if k in _ts))
     yt_uzun, yt_kisa = youtube_guncel()
     vids = ''.join(yt_kart(v, a) for v, a in yt_kisa[:3])
     igvids = ''.join(ig_kart(k, a) for k, a in IG_VIDEOLAR[:3])
@@ -513,14 +515,14 @@ def index():
 </section>
 
 <section class="band ivory faqband" aria-labelledby="h-faq">
- <div class="wrap grid">
-  <div>
-   <h2 class="sec-title" id="h-faq">Sık sorulan sorular</h2>
+ <div class="wrap">
+  <div class="faq-kutu">
+   <h2 id="h-faq">Sık sorulan sorular</h2>
    <p class="big">{say(TOPLAM)}</p>
-   <p>soru ve cevap, {len(T)} uygulama için ayrı ayrı. İstediğiniz uygulamayı seçin ya da tüm sorularda arama yapın.</p>
-   <a class="btn" href="sik-sorulan-sorular.html">Tüm sorular ve arama</a>
+   <p class="faq-alt">{len(T)} medikal estetik uygulaması hakkında kapsamlı soru ve cevap</p>
+   <div class="faq-grid">{chips}</div>
+   <a class="btn faq-tum" href="sik-sorulan-sorular.html">Tüm {say(TOPLAM)} soruyu inceleyin <span aria-hidden="true">→</span></a>
   </div>
-  <div class="chips">{chips}</div>
  </div>
 </section>
 

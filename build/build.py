@@ -60,14 +60,28 @@ YT_VIDEOLAR = [
 YT_KANAL = 'UCLjer8fIlHCnFLVrXM0GbYA'
 # YouTube'daki başlığı sitede farklı göstermek için: video kimliği → başlık
 YT_BASLIK = {
-    'q4R1N4c5l1A': 'Botoks yaptırmazsan!',
-    '-Fz_N4f9iAY': 'Botoks sadece ünite değil, uygulama biçimidir',
-    'Tp5jzbXQr9A': '0,7 cc çok şey değiştirebilir',
-    'jJpJuSW_lfI': 'Dolgu neden her zaman işe yaramaz?',
+    'c7ZHNnbVZDg': 'Sıvı yüz germe nedir?',
+    'q4R1N4c5l1A': 'Mimik çizgileri ve botoks',
+    'WaUzee7TJWg': 'Botoks nasıl etki eder?',
+    'QPfq6UX_Zm0': 'Cilt yaşlanması nasıl gerçekleşir?',
+    'ofges67DVJU': 'Botoks uygulanmadığında mimik çizgileri',
+    'N_WKlxz3CiE': 'Botoksun etkisi neden kişiden kişiye değişir?',
+    'QKvGua0umY0': 'Gıdı ve çene hattı sarkmasının nedenleri',
+    'UK74jH3SBto': 'Güneş ışığı ve cilt yaşlanması',
+    '-Fz_N4f9iAY': 'Botoksta doz ve uygulama tekniği',
+    'Tp5jzbXQr9A': 'Küçük hacimli dolgunun etkisi',
+    'jJpJuSW_lfI': 'Dolgu her durumda uygun mu?',
     'PoGxm-yp7aI': 'Botoks uygulanan yüz kasları',
-    'pFGTJZwYpv0': 'Botoks sonrası yapılmaması gerekenler',
+    'pFGTJZwYpv0': 'Botoks sonrası dikkat edilmesi gerekenler',
 }
+_YT_CACHE = None
 def youtube_guncel():
+    global _YT_CACHE
+    if _YT_CACHE is None:
+        _YT_CACHE = _youtube_guncel()
+    return _YT_CACHE
+
+def _youtube_guncel():
     import urllib.request, urllib.error, xml.etree.ElementTree as ET, re as _r
     basliklar = dict(YT_VIDEOLAR); basliklar.update(YT_BASLIK)
     try:
@@ -83,7 +97,7 @@ def youtube_guncel():
             liste.append((vid, t))
     except Exception as ex:
         print('youtube RSS alınamadı:', ex)
-        return [], list(YT_VIDEOLAR)
+        return [], [(v, YT_BASLIK.get(v, a)) for v, a in YT_VIDEOLAR]
     class _NR(urllib.request.HTTPRedirectHandler):
         def redirect_request(self, *a, **k): return None
     op = urllib.request.build_opener(_NR)
@@ -102,7 +116,7 @@ def youtube_guncel():
     if not kisa:  # kısa/uzun ayrımı yapılamadıysa hepsini kısa say
         kisa, uzun = uzun, []
     print('youtube:', len(uzun), 'uzun,', len(kisa), 'kısa video')
-    return uzun, (kisa or list(YT_VIDEOLAR))
+    return uzun, (kisa or [(v, YT_BASLIK.get(v, a)) for v, a in YT_VIDEOLAR])
 
 # Instagram (@uzmdrmehmetsah) reels: (gönderi kodu, başlık)
 IG_VIDEOLAR = [
@@ -205,7 +219,7 @@ def nav(aktif=''):
    <div class="dd"><button type="button" aria-expanded="false" aria-controls="p-sss"{cur('sss')}>Sık sorulan sorular {CHEV}</button>
     <div class="panel" id="p-sss"><div class="cols three">{sss_cols}</div><a class="all" href="sik-sorulan-sorular.html">Tüm sorular ve arama</a></div></div>
    <a href="sozluk.html"{cur('soz')}>Sözlük</a>
-   <a href="index.html#videolar">Videolar</a>
+   <a href="videolar.html">Videolar</a>
    <a href="blog.html"{cur('blog')}>Blog</a>
    <a href="index.html#iletisim">İletişim</a>
   </nav>
@@ -223,7 +237,7 @@ def foot():
    <p>Bu sitedeki yazı, video ve cevaplar genel bilgilendirme amaçlıdır; tanı, tedavi önerisi ya da bir işleme davet değildir. Kendi durumunuz için yüz yüze muayene olun.</p>
   </div>
   <div><h3>Uygulamalar</h3><ul>{li}<li><a href="uygulamalar.html">Tüm uygulamalar</a></li></ul></div>
-  <div><h3>Bilgi</h3><ul><li><a href="sik-sorulan-sorular.html">Sık sorulan sorular</a></li><li><a href="sozluk.html">Medikal estetik sözlüğü</a></li><li><a href="index.html#hakkimda">Hakkımda</a></li><li><a href="ozgecmis.html">Detaylı özgeçmiş</a></li><li><a href="index.html#videolar">Videolar</a></li><li><a href="blog.html">Blog</a></li><li><a href="kvkk.html">KVKK ve çerez politikası</a></li></ul></div>
+  <div><h3>Bilgi</h3><ul><li><a href="sik-sorulan-sorular.html">Sık sorulan sorular</a></li><li><a href="sozluk.html">Medikal estetik sözlüğü</a></li><li><a href="index.html#hakkimda">Hakkımda</a></li><li><a href="ozgecmis.html">Detaylı özgeçmiş</a></li><li><a href="videolar.html">Videolar</a></li><li><a href="blog.html">Blog</a></li><li><a href="kvkk.html">KVKK ve çerez politikası</a></li></ul></div>
   <div><h3>İletişim</h3><ul><li>Ankara</li><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>: <span data-tel></span></li>{f'<li><a href="mailto:{EPOSTA}">{EPOSTA}</a></li>' if EPOSTA else ''}<li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram</a></li><li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">YouTube</a></li><li><a href="index.html#iletisim">Soru ve bilgi formu</a></li></ul></div>
  </div>
  <div class="copy">© <span data-yil>{BUGUN.year}</span> {AD}. Tüm hakları saklıdır.<span class="cerez-wrap">, <button type="button" data-cerez>çerez tercihleri</button></span></div>
@@ -300,6 +314,37 @@ KISA = {
 }
 
 
+def yt_kart(vid, a, uzun=False):
+    return (f'<article class="vid short{" uzun" if uzun else ""}"><button type="button" class="frame yt" data-yt-id="{vid}" aria-label="{e(a)} videosunu oynat">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="playbtn">{PLAY}</span></button>'
+            f'<div class="cap"><h3>{e(a)}</h3></div></article>')
+
+def ig_kart(kod, a):
+    return (f'<article class="vid short ig"><button type="button" class="frame igf" data-ig-id="{kod}" aria-label="{e(a)} Instagram videosunu aç">'
+            f'<img src="img/ig/{kod}.jpg" alt="" loading="lazy" width="357" height="637"><span class="igf-in"><span class="igf-logo">{IG}</span></span><span class="playbtn">{PLAY}</span></button>'
+            f'<div class="cap"><h3>{e(a)}</h3></div></article>')
+
+def videolar_sayfa():
+    yt_uzun, yt_kisa = youtube_guncel()
+    uz = ''.join(yt_kart(v, a, True) for v, a in yt_uzun[:2])
+    s = head(f'Videolar | {AD}', 'Botoks, dolgu, sıvı yüz germe ve diğer medikal estetik konularında kısa bilgilendirici videolar.', 'videolar.html')
+    s += nav()
+    s += f'''<main id="icerik">
+<section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">Videolar</li></ol><h1>Video arşivi</h1><p class="lead">Medikal estetik uygulamaları ve en çok sorulan sorular hakkında kısa, bilgilendirici videolar.</p></div></section>
+<section class="band" id="videolar"><div class="wrap">
+  <h2 class="vid-kaynak">YouTube</h2>
+  {f'<div class="vid-one">{uz}</div>' if uz else ''}
+  <div class="vids shorts">{''.join(yt_kart(v, a) for v, a in yt_kisa)}</div>
+  <p style="margin-top:20px"><a class="btn line" data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">YouTube kanalına git</a></p>
+  <h2 class="vid-kaynak">Instagram</h2>
+  <div class="vids shorts">{''.join(ig_kart(k, a) for k, a in IG_VIDEOLAR)}</div>
+  <p style="margin-top:20px"><a class="btn line" data-ig href="https://www.instagram.com/uzmdrmehmetsah/reels/" target="_blank" rel="noopener">Instagram hesabına git</a></p>
+</div></section>
+</main>
+'''
+    s += foot()
+    write('videolar.html', s)
+
 def kart(t):
     return (f'<article class="card kart"><img src="img/kart/{t["slug"]}.jpg" alt="" loading="lazy" width="480" height="360">'
             f'<div class="kb"><h4><a href="{t["slug"]}.html">{e(t["ad"])}</a></h4><p>{e(KISA.get(t["slug"], t["ozet"]))}</p>'
@@ -334,19 +379,8 @@ def index():
     cards = one_cikanlar()
     chips = ''.join(f'<a href="sik-sorulan-sorular.html#{t["slug"]}">{e(t["ad"])}<small>{soru_etiketi(t)}</small></a>' for t in T)
     yt_uzun, yt_kisa = youtube_guncel()
-    vids = ''.join(
-        f'<article class="vid short"><button type="button" class="frame yt" data-yt-id="{vid}" aria-label="{e(a)} videosunu oynat">'
-        f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="playbtn">{PLAY}</span></button>'
-        f'<div class="cap"><h3>{e(a)}</h3></div></article>' for vid, a in yt_kisa[:6])
-    vid_one = ''.join(
-        f'<article class="vid short uzun"><button type="button" class="frame yt" data-yt-id="{vid}" aria-label="{e(a)} videosunu oynat">'
-        f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="playbtn">{PLAY}</span></button>'
-        f'<div class="cap"><h3>{e(a)}</h3></div></article>' for vid, a in yt_uzun[:1])
-    if vid_one: vid_one = f'<div class="vid-one">{vid_one}</div>'
-    igvids = ''.join(
-        f'<article class="vid short ig"><button type="button" class="frame igf" data-ig-id="{kod}" aria-label="{e(a)} Instagram videosunu aç">'
-        f'<img src="img/ig/{kod}.jpg" alt="" loading="lazy" width="357" height="637"><span class="igf-in"><span class="igf-logo">{IG}</span></span><span class="playbtn">{PLAY}</span></button>'
-        f'<div class="cap"><h3>{e(a)}</h3></div></article>' for kod, a in IG_VIDEOLAR)
+    vids = ''.join(yt_kart(v, a) for v, a in yt_kisa[:3])
+    igvids = ''.join(ig_kart(k, a) for k, a in IG_VIDEOLAR[:3])
     if YAYIN:
         posts = ''.join(post_kart(y) for y in YAYIN[:3])
     else:
@@ -434,13 +468,11 @@ def index():
  <div class="wrap">
   <h2 class="sec-title" id="h-vid">Videolar</h2>
   <p class="sec-lead">Uygulamaları ve en çok sorulan soruları kısa videolarla anlatıyorum.</p>
-  <h3 class="vid-kaynak">YouTube</h3>
-  {vid_one}
-  <div class="vids shorts">{vids}</div>
-  <p style="margin-top:20px"><a class="btn line" data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">Tüm videolar YouTube'da</a></p>
-  <h3 class="vid-kaynak">Instagram</h3>
-  <div class="vids shorts">{igvids}</div>
-  <p style="margin-top:20px"><a class="btn line" data-ig href="https://www.instagram.com/uzmdrmehmetsah/reels/" target="_blank" rel="noopener">Tüm videolar Instagram'da</a></p>
+  <div class="vid-ikili">
+   <div><h3 class="vid-kaynak">YouTube</h3><div class="vids shorts uc">{vids}</div></div>
+   <div><h3 class="vid-kaynak">Instagram</h3><div class="vids shorts uc">{igvids}</div></div>
+  </div>
+  <p class="tum-uyg"><a class="btn" href="videolar.html">Tüm videolar <span aria-hidden="true">→</span></a></p>
  </div>
 </section>
 
@@ -701,7 +733,7 @@ def notfound():
     write('404.html', s)
 
 def sitemap():
-    urls = [SITE + '/', SITE + '/sik-sorulan-sorular.html', SITE + '/sozluk.html'] + [f'{SITE}/{t["slug"]}.html' for t in T] + [SITE + '/kvkk.html', SITE + '/ozgecmis.html', SITE + '/uygulamalar.html']
+    urls = [SITE + '/', SITE + '/sik-sorulan-sorular.html', SITE + '/sozluk.html'] + [f'{SITE}/{t["slug"]}.html' for t in T] + [SITE + '/kvkk.html', SITE + '/ozgecmis.html', SITE + '/uygulamalar.html', SITE + '/videolar.html']
     if YAYIN:
         urls += [SITE + '/blog.html'] + [f'{SITE}/{y["slug"]}.html' for y in YAYIN]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
@@ -920,6 +952,7 @@ if __name__ == '__main__':
     kvkk()
     ozgecmis()
     uygulamalar_sayfa()
+    videolar_sayfa()
     notfound()
     sitemap()
     print('uygulama', len(T), 'toplam soru', TOPLAM, 'soru dosyası olan', sum(1 for t in T if t['sss']))

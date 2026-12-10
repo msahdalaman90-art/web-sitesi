@@ -487,6 +487,7 @@ def index():
     <p class="yt-cap"><span>2026</span>Estetik ve Kozmetik Uygulamaları Sertifikası<small>T.C. Sağlık Bakanlığı</small></p></li>
   </ul>
   <div class="yt-dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+  <p class="yt-ipucu">Diğer belgeler için yana kaydırın</p>
  </div>
  <dialog class="belgemodal" id="belgemodal" aria-label="Belge görüntüleyici">
   <button type="button" class="bm-x" aria-label="Kapat">×</button>

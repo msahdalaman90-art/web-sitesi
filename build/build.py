@@ -678,6 +678,7 @@ def kvkk():
 <h2 id="aktarim">Verileriniz kimlere aktarılır?</h2>
 <p>Verileriniz satılmaz ve tanıtım ya da reklam amacıyla kullanılmaz. Aşağıdaki hizmet sağlayıcıların sunucuları yurt dışındadır (ağırlıklı olarak ABD):</p>
 <ul class="list"><li><b>Form iletimi:</b> FormSubmit (formsubmit.co). Formu gönderdiğinizde bilgileriniz bu hizmet aracılığıyla e-posta olarak iletilir.</li><li><b>E-posta:</b> Google (Gmail). Form mesajları bu e-posta hesabında saklanır.</li><li><b>WhatsApp:</b> WhatsApp yazışmaları Meta Platforms tarafından sağlanan hizmet üzerinden iletilir ve WhatsApp'ın kendi gizlilik koşullarına da tabidir.</li><li><b>Google Analytics:</b> yalnızca çerez onayı verirseniz.</li></ul>
+<p><b>Olası riskler:</b> Bu ülkeler için Türkiye'de bir yeterlilik kararı bulunmamaktadır; verileriniz Türkiye'deki koruma düzeyine eşdeğer bir korumaya tabi olmayabilir ve bulunduğu ülkenin mevzuatı kapsamında yetkili makamların erişimine açık olabilir.</p>
 <p>Formdan yurt dışına aktarım için açık rıza vermek istemezseniz formu kullanmak zorunda değilsiniz; 0538 207 05 32 numaralı telefonu arayabilirsiniz. Kanunen yetkili kurum ve kuruluşların talebi halinde ilgili mevzuat çerçevesinde paylaşım yapılabilir.</p>
 <h2 id="sure">Ne kadar süre saklanır?</h2>
 <p>Form ve WhatsApp mesajları, sorunuz yanıtlandıktan sonra en geç 6 ay içinde silinir. Yasal bir saklama yükümlülüğü doğması halinde ilgili mevzuatta öngörülen süre uygulanır. Süre sona erdiğinde verileriniz silinir, yok edilir ya da anonim hale getirilir.</p>

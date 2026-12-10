@@ -125,7 +125,7 @@ def _ana(L):
 <section class="hero" aria-labelledby="h1">
  <picture><source media="(max-width:760px)" srcset="img/hero-mobil.jpg"><img src="img/hero.jpg" alt="{AD}" width="1672" height="941" fetchpriority="high"></picture>
  <div class="wrap"><div class="txt">
-  <p class="who">{AD}</p>
+  <p class="who"><span>{AD}<span class="who-u">{e(L['unvan'])}</span></span></p>
   <h1 id="h1">{e(L['hero_h1'])}</h1>
   <p>{e(L['hero_p1'])}</p>
   <p>{e(L['hero_p2'])}</p>
@@ -343,6 +343,7 @@ def _gizlilik(L):
     s += _foot(L)
     _yaz(k, 'privacy.html', s)
 
+AD = 'Dr. Mehmet Şahdalaman'  # yabancı dillerde 'Uzm.' yerine unvan ayrıca yazılır
 for _kod in DILLER_AKTIF:
     if _kod == 'tr':
         continue

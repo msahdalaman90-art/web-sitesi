@@ -608,3 +608,12 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 .vid.short.uzun .frame{aspect-ratio:16/9}
 .vid.short.uzun h3{font-size:19px}
 .yt-cap small{display:block;margin-top:4px;font:400 clamp(13px,1.1vw,15px)/1.4 "DM Sans",sans-serif;letter-spacing:.04em;color:#bda983}
+/* detaylı özgeçmiş */
+.about .cv-link{margin-top:28px}
+.cv-list{list-style:none;margin:0 0 18px;padding:0;border-left:1px solid var(--line)}
+.cv-list li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:0 0 22px 20px;position:relative}
+.cv-list li::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.cv-y{font-weight:600;color:var(--gold-d)}
+.cv-list strong{display:block;color:var(--navy)}
+.cv-list p{margin:2px 0 0;color:var(--grey)}
+.cv blockquote{margin:28px 0 0;padding:16px 20px;border-left:3px solid var(--gold);font-style:italic;color:var(--navy);background:rgb(212 194 166/.12)}

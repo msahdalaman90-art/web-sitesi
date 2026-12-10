@@ -1,6 +1,7 @@
 # Deutsch: Oberfläche und Seitentexte
 UI = dict(
  kod="de", html_lang="de", locale="de_DE", dil_adi="Deutsch",
+ unvan="Facharzt für Allgemeinmedizin",
  skip="Zum Inhalt springen", menu="Menü", kapat="Schließen",
  nav_hakkimda="Über mich", nav_uyg="Behandlungen", nav_ozgecmis="Lebenslauf", nav_iletisim="Kontakt",
  tum_uyg="Alle Behandlungen", tum_uyg_n="Alle {n} Behandlungen ansehen",
@@ -13,13 +14,13 @@ UI = dict(
  hero_p2="Mein Ziel ist, dass Sie bei Ihrer Entscheidung die richtigen Informationen haben.",
  hero_btn1="Behandlungen ansehen", hero_btn2="Über mich",
  hero_li=["Leitfäden zu {n} Behandlungen", "Antworten auf die wichtigsten Fragen", "Informationen auf Grundlage wissenschaftlicher Quellen"],
- hk_kicker="Über mich", hk_rol="Medizinische Ästhetik",
+ hk_kicker="Über mich", hk_rol="Facharzt für Allgemeinmedizin · Medizinische Ästhetik",
  hk_p=["Ich habe 2016 mein Studium an der Medizinischen Fakultät der Hacettepe-Universität abgeschlossen und 2020 meine Facharztweiterbildung in Allgemeinmedizin an der Medizinischen Fakultät der Eskişehir-Osmangazi-Universität beendet.",
        "2026 erhielt ich das Zertifikat für ästhetische und kosmetische Anwendungen des Gesundheitsministeriums der Republik Türkei. Mein Ansatz beruht auf wissenschaftlicher Evidenz, Patientensicherheit und einem natürlichen Ergebnis.",
        "Ich habe diese Website erstellt, um Nutzen, Risiken und Grenzen ästhetisch-medizinischer Behandlungen unabhängig darzustellen. Ich bin in Ankara tätig."],
  alinti="Jedes Gesicht ist einzigartig. Der richtige Ansatz beginnt mit genauen Informationen und realistischen Erwartungen.",
  cv_btn="Ausführlicher Lebenslauf",
- yt_k="Uzm. Dr. Mehmet Şahdalaman", yt_h2="Ausbildung und berufliche Qualifikationen",
+ yt_k="Dr. Mehmet Şahdalaman", yt_h2="Ausbildung und berufliche Qualifikationen",
  belgeler=[("2016", "Diplom der Medizinischen Fakultät", "Hacettepe-Universität"),
            ("2020", "Facharzturkunde Allgemeinmedizin", "Eskişehir-Osmangazi-Universität"),
            ("2026", "Zertifikat für ästhetische und kosmetische Anwendungen", "Gesundheitsministerium der Republik Türkei")],

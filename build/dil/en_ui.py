@@ -1,6 +1,7 @@
 # English: interface and page texts
 UI = dict(
  kod="en", html_lang="en", locale="en_US", dil_adi="English",
+ unvan="Specialist in Family Medicine",
  skip="Skip to content", menu="Menu", kapat="Close",
  nav_hakkimda="About", nav_uyg="Treatments", nav_ozgecmis="CV", nav_iletisim="Contact",
  tum_uyg="All treatments", tum_uyg_n="Explore all {n} treatments",
@@ -13,13 +14,13 @@ UI = dict(
  hero_p2="My aim is for you to have the right information when you make a decision.",
  hero_btn1="Explore treatments", hero_btn2="About me",
  hero_li=["Guides to {n} treatments", "Core questions answered", "Information based on scientific sources"],
- hk_kicker="About", hk_rol="Medical Aesthetics",
+ hk_kicker="About", hk_rol="Specialist in Family Medicine · Medical Aesthetics",
  hk_p=["I graduated from Hacettepe University Faculty of Medicine in 2016 and completed my specialist training in Family Medicine at Eskişehir Osmangazi University Faculty of Medicine in 2020.",
        "In 2026 I received the Aesthetic and Cosmetic Applications Certificate of the Ministry of Health of the Republic of Turkey. My approach is based on scientific evidence, patient safety and a natural look.",
        "I created this website to present the benefits, risks and limitations of medical aesthetic treatments from an impartial perspective. I practise in Ankara."],
  alinti="Every face is unique. The right approach begins with accurate information and realistic expectations.",
  cv_btn="Detailed CV",
- yt_k="Uzm. Dr. Mehmet Şahdalaman", yt_h2="Education and Professional Qualifications",
+ yt_k="Dr. Mehmet Şahdalaman", yt_h2="Education and Professional Qualifications",
  belgeler=[("2016", "Diploma of the Faculty of Medicine", "Hacettepe University"),
            ("2020", "Specialist Certificate in Family Medicine", "Eskişehir Osmangazi University"),
            ("2026", "Aesthetic and Cosmetic Applications Certificate", "Ministry of Health of the Republic of Turkey")],

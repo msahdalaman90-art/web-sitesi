@@ -9,7 +9,7 @@ UI = dict(
  # home
  ana_title="Dr. Mehmet Şahdalaman | Informationen zur medizinischen Ästhetik, Ankara",
  ana_desc="Unabhängige, evidenzbasierte Informationen über Botox, Filler, das Liquid Lifting und andere ästhetisch-medizinische Behandlungen von einem zertifizierten Arzt in Ankara, Türkei.",
- hero_h1="Genaue Informationen und realistische Erwartungen in der medizinischen Ästhetik",
+ hero_h1="Medizinische Ästhetik: Fakten und realistische Erwartungen",
  hero_p1="Als Arzt mit einem Zertifikat in medizinischer Ästhetik erkläre ich in verständlicher Sprache, was Botox, Filler, das Liquid Lifting und andere Behandlungen leisten können, wo ihre Grenzen liegen und welche Risiken sie haben.",
  hero_p2="Mein Ziel ist, dass Sie bei Ihrer Entscheidung die richtigen Informationen haben.",
  hero_btn1="Behandlungen ansehen", hero_btn2="Über mich",

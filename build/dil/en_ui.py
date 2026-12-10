@@ -9,7 +9,7 @@ UI = dict(
  # home
  ana_title="Dr. Mehmet Şahdalaman | Medical Aesthetics Information, Ankara",
  ana_desc="Impartial, evidence-based information about Botox, fillers, the liquid facelift and other medical aesthetic treatments from a certified physician in Ankara, Turkey.",
- hero_h1="Accurate information and realistic expectations in medical aesthetics",
+ hero_h1="Medical aesthetics: facts and realistic expectations",
  hero_p1="As a physician certified in medical aesthetics, I explain in plain language what Botox, fillers, the liquid facelift and other treatments can do, where their limits are and what risks they carry.",
  hero_p2="My aim is for you to have the right information when you make a decision.",
  hero_btn1="Explore treatments", hero_btn2="About me",

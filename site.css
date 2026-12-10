@@ -674,3 +674,7 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 .dj-list{gap:clamp(22px,3.4vw,34px)}
 .dj-list a{color:#fff;font-size:15px}
 .dj-c{width:60px;height:60px;border-color:#a88d62;color:#c8b28c}
+.dijital h2{font-size:clamp(30px,3.2vw,42px);margin-bottom:12px}
+.dijital{padding:clamp(24px,2.6vw,32px) 0}
+.dj-k{margin-bottom:10px}
+.dj-alt{margin-bottom:20px}

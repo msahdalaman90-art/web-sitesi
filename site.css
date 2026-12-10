@@ -665,3 +665,12 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 .bm-btn{display:inline-flex;padding:0 28px}
 .bm-list a{font-size:18px}
 @media(max-width:820px){.bm-sayi{font-size:48px}.bm-btn{display:flex;width:100%}.bm-list a{font-size:17px}}
+/* Dijital platformlar — tasarım güncellemesi */
+.dijital{background:var(--deep);border-top:0}
+.dijital::before,.dijital::after{display:none}
+.dj-k{font-size:12.5px;font-weight:500;letter-spacing:.32em;color:#c8a27a;margin-bottom:14px}
+.dijital h2{font:400 clamp(32px,5vw,56px)/1.15 Marcellus,Georgia,serif;color:#fff;margin:0 0 18px}
+.dj-alt{margin:0 0 26px;color:rgb(255 255 255/.82);font-size:15px}
+.dj-list{gap:clamp(22px,3.4vw,34px)}
+.dj-list a{color:#fff;font-size:15px}
+.dj-c{width:60px;height:60px;border-color:#a88d62;color:#c8b28c}

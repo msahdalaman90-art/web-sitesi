@@ -57,6 +57,29 @@ YT_VIDEOLAR = [
 ]
 
 # YouTube kanalı: her derlemede RSS'ten en son videolar çekilir (erişilemezse YT_VIDEOLAR kullanılır)
+# Yazar kimliği (Google E-E-A-T): tüm sayfalarda aynı @id ile Person
+KISI_ID = SITE + '/ozgecmis.html#kisi'
+KISI = {
+    "@type": "Person", "@id": KISI_ID, "name": "Mehmet Şahdalaman", "honorificPrefix": "Uzm. Dr.",
+    "jobTitle": "Aile Hekimliği Uzmanı", "url": SITE + '/ozgecmis.html', "image": SITE + '/img/doktor.jpg',
+    "knowsAbout": ["Medikal estetik", "Botulinum toksini", "Dermal dolgu", "Sıvı yüz germe", "Aile hekimliği"],
+    "sameAs": ["https://www.instagram.com/uzmdrmehmetsah/", "https://www.youtube.com/@sahdalaman", "https://www.linkedin.com/in/mehmet-%C5%9Fahdalaman-609371279/"],
+    "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Hacettepe Üniversitesi Tıp Fakültesi"},
+                 {"@type": "CollegeOrUniversity", "name": "Eskişehir Osmangazi Üniversitesi Tıp Fakültesi"}],
+    "hasCredential": [
+        {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Tıp Fakültesi Diploması", "dateCreated": "2016",
+         "recognizedBy": {"@type": "CollegeOrUniversity", "name": "Hacettepe Üniversitesi"}},
+        {"@type": "EducationalOccupationalCredential", "credentialCategory": "Uzmanlık belgesi", "name": "Aile Hekimliği Uzmanlık Belgesi", "dateCreated": "2020",
+         "recognizedBy": {"@type": "GovernmentOrganization", "name": "T.C. Sağlık Bakanlığı"}},
+        {"@type": "EducationalOccupationalCredential", "credentialCategory": "Sertifika", "name": "Estetik ve Kozmetik Uygulamaları Sertifikası", "dateCreated": "2026",
+         "recognizedBy": {"@type": "GovernmentOrganization", "name": "T.C. Sağlık Bakanlığı"}}],
+    "workLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Ankara", "addressCountry": "TR"}},
+}
+YAZAR = {"@type": "Person", "@id": KISI_ID, "name": AD, "url": SITE + '/ozgecmis.html'}
+
+KAYNAK_UYG = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kaynaklar_uyg.py'))['KAYNAK']
+UYG_GUNCELLEME = '2026-12-10'  # uygulama sayfalarının son gözden geçirme tarihi
+
 YT_KANAL = 'UCLjer8fIlHCnFLVrXM0GbYA'
 # YouTube'daki başlığı sitede farklı göstermek için: video kimliği → başlık
 YT_BASLIK = {
@@ -273,7 +296,20 @@ def qitems(sss):
 def ul(items, cls='list'):
     return f'<ul class="{cls}">' + ''.join(f'<li>{e(x)}</li>' for x in items) + '</ul>'
 
+import re as _rw
+def _webp(s):
+    # HTML'deki yerel jpg/png görselleri, WebP karşılığı varsa WebP ile değiştirir (og:image gibi tam URL'lere dokunmaz)
+    def tek(m):
+        yol = m.group(0)
+        w = yol.rsplit('.', 1)[0] + '.webp'
+        return w if os.path.exists(os.path.join(O, w)) else yol
+    def attr(m):
+        return m.group(1) + '="' + _rw.sub(r'(?<![\w/:.])img/[\w/.-]+\.(?:jpg|png)', tek, m.group(2)) + '"'
+    return _rw.sub(r'\b(src|srcset)="([^"]*)"', attr, s)
+
 def write(name, s):
+    if name.endswith('.html'):
+        s = _webp(s)
     with open(os.path.join(O, name), 'w', encoding='utf-8') as fh:
         fh.write(s)
 
@@ -389,7 +425,7 @@ def index():
     strip_html = ''.join(f'<li><a href="{h}">{STRIP_ICONS[i]}<span>{e(n)}</span></a></li>' for h, i, n in strip)
     konu = ''.join(f'<option>{e(t["ad"])} hakkında bilgi</option>' for t in T)
     ld = [{
-        "@context": "https://schema.org", "@type": "Physician", "name": AD, "url": SITE + '/',
+        "@context": "https://schema.org", "@type": "Physician", "@id": SITE + '/#hekim', "name": AD, "url": SITE + '/', "founder": {"@id": KISI_ID}, "employee": KISI,
         "image": SITE + '/img/doktor.jpg', "logo": SITE + '/img/logo.png', "medicalSpecialty": "Aile hekimliği",
         "description": "Ankara'da aile hekimliği uzmanı ve medikal estetik sertifikalı hekim. Botoks, dolgu, sıvı yüz germe ve diğer uygulamalar hakkında tarafsız bilgilendirme.",
         "address": {"@type": "PostalAddress", "addressLocality": "Ankara", "addressCountry": "TR"},
@@ -546,6 +582,12 @@ def index():
 def trlow(x):
     return ('i' if x[0]=='İ' else 'ı' if x[0]=='I' else x[0].lower()) + x[1:]
 
+def kaynak_html(slug):
+    ks = KAYNAK_UYG.get(slug)
+    if not ks: return ''
+    li = ''.join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(a)}</a></li>' for a, u in ks)
+    return f'<section class="kaynak" id="kaynaklar" aria-labelledby="h-kay"><h2 id="h-kay">Kaynaklar</h2><p>Bu sayfadaki bilgiler aşağıdaki bilimsel yayınlar ve resmî kuruluş kaynakları gözetilerek hazırlanmıştır.</p><ol>{li}</ol></section>'
+
 def treatment(t):
     slug, ad = t['slug'], t['ad']
     adl = trlow(ad)
@@ -560,8 +602,8 @@ def treatment(t):
         faq = f'<div class="qlist"><p class="empty">{e(ad)} hakkındaki sorular hazırlanıyor. Merak ettiğiniz bir şey varsa <a href="index.html#iletisim">formdan</a> ya da WhatsApp\'tan sorabilirsiniz.</p></div>'
     ld = [
         {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": t['baslik'], "description": t['aciklama'], "url": url, "inLanguage": "tr",
-         "lastReviewed": BUGUN.isoformat(), "about": {"@type": "MedicalProcedure", "name": ad},
-         "author": {"@type": "Physician", "name": AD, "url": SITE + '/'}, "reviewedBy": {"@type": "Physician", "name": AD}},
+         "lastReviewed": UYG_GUNCELLEME, "about": {"@type": "MedicalProcedure", "name": ad},
+         "author": YAZAR, "reviewedBy": YAZAR, **({"citation": [u for _, u in KAYNAK_UYG[slug]]} if KAYNAK_UYG.get(slug) else {})},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Anasayfa", "item": SITE + '/'},
             {"@type": "ListItem", "position": 2, "name": "Uygulamalar", "item": SITE + '/uygulamalar.html'},
@@ -579,7 +621,7 @@ def treatment(t):
   <h1>Ankara'da {e(adl)}</h1>
   <p class="lead">{e(t['ozet'])} Bu sayfada {e(adl)} hakkında Ankara'dan bir hekim olarak bilmeniz gerekenleri tarafsız bir dille anlatıyorum.</p>
   <dl class="facts"><div><dt>Etkisi ne zaman görülür?</dt><dd>{e(t['etki'])}</dd></div><div><dt>Ne kadar sürer?</dt><dd>{e(t['sure'])}</dd></div><div><dt>Neyi yapamaz?</dt><dd>{e(t['yapamaz'])}</dd></div></dl>
-  <p class="meta">Yazan ve gözden geçiren {AD}. Son güncelleme {TARIH}.</p>
+  <p class="meta">Yazan ve gözden geçiren <a href="ozgecmis.html">{AD}</a>. Son gözden geçirme {tarih_tr(datetime.date.fromisoformat(UYG_GUNCELLEME))}.</p>
  </div>
 </section>
 <div class="wrap page">
@@ -603,14 +645,15 @@ def treatment(t):
   <p>Ankara'da {e(adl)} için karar vermeden önce yalnızca fiyata ya da sosyal medyadaki görsellere bakmak yerine, uygulamanın kim tarafından, nerede ve hangi ürünle yapılacağını sormanız önemlidir.</p>
   {ul(['Uygulamanın Sağlık Bakanlığı ruhsatlı bir sağlık kuruluşunda ve yetkili bir hekim tarafından yapıldığından emin olun', 'Kullanılacak ürünün adını ve Türkiye\'de onaylı olup olmadığını sorun', 'Muayenede beklentinizi, sağlık geçmişinizi ve kullandığınız ilaçları konuşun', 'Olası yan etkiler ve bir sorun olursa kime, nasıl ulaşacağınız hakkında bilgi alın', 'Kontrol randevusunun planlanıp planlanmadığını sorun'])}
   <div class="infobox"><p>Bu sayfa genel bilgilendirme amaçlıdır; muayene ve kişisel değerlendirmenin yerini tutmaz. Süreler ve etkiler kişiye, kullanılan ürüne ve uygulama tekniğine göre değişir.</p></div>
-  <div class="author"><img src="img/doktor-kucuk.jpg" alt="" width="58" height="58" loading="lazy"><p><b>{AD}</b>{ROL}</p></div>
+  {kaynak_html(slug)}
+  <div class="author"><img src="img/doktor-kucuk.jpg" alt="" width="58" height="58" loading="lazy"><p><b><a href="ozgecmis.html">{AD}</a></b>{ROL}</p></div>
   <section class="faq" id="sss" aria-labelledby="h-sss">
    <div class="faqhead"><h2 id="h-sss">{e(ad)} hakkında sık sorulan sorular</h2><span class="cnt" id="faq-cnt">{soru_etiketi(t)}</span></div>
    {faq}
   </section>
  </article>
  <aside class="side" aria-label="Sayfa yan menüsü">
-  <div class="box"><h3>Bu sayfada</h3><ol><li><a href="#nedir">Nedir?</a></li><li><a href="#nasil">Nasıl uygulanır?</a></li><li><a href="#kimler">Kimler için uygun?</a></li><li><a href="#uygun-degil">Kimler için uygun değil?</a></li><li><a href="#arti-eksi">Artıları ve eksileri</a></li><li><a href="#yan-etkiler">Olası yan etkiler</a></li><li><a href="#sonrasi">Uygulama sonrası</a></li><li><a href="#ankara">Ankara'da {e(adl)}</a></li><li><a href="#sss">Sık sorulan sorular</a></li></ol></div>
+  <div class="box"><h3>Bu sayfada</h3><ol><li><a href="#nedir">Nedir?</a></li><li><a href="#nasil">Nasıl uygulanır?</a></li><li><a href="#kimler">Kimler için uygun?</a></li><li><a href="#uygun-degil">Kimler için uygun değil?</a></li><li><a href="#arti-eksi">Artıları ve eksileri</a></li><li><a href="#yan-etkiler">Olası yan etkiler</a></li><li><a href="#sonrasi">Uygulama sonrası</a></li><li><a href="#ankara">Ankara'da {e(adl)}</a></li>{'<li><a href="#kaynaklar">Kaynaklar</a></li>' if KAYNAK_UYG.get(slug) else ''}<li><a href="#sss">Sık sorulan sorular</a></li></ol></div>
   {f'<div class="box"><h3>{e(t["grup"])}</h3><ul>{benzer_html}</ul></div>' if benzer else ''}
   {konu_yazilari(slug)}
   <div class="box soft"><h3>Aklınıza takılan bir şey mi var?</h3><p>Bu uygulamayla ilgili sorunuzu WhatsApp'tan ya da formdan iletebilirsiniz.</p><a class="wabtn" data-wa href="#" target="_blank" rel="noopener">{WA}WhatsApp'tan yaz</a></div>
@@ -695,8 +738,7 @@ def kvkk():
 
 def ozgecmis():
     ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "/ozgecmis.html",
-          "mainEntity": {"@type": "Physician", "name": AD, "url": SITE + "/",
-                          "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Hacettepe Üniversitesi"}, {"@type": "CollegeOrUniversity", "name": "Eskişehir Osmangazi Üniversitesi"}]}}
+          "mainEntity": KISI}
     s = head('Detaylı Özgeçmiş | ' + AD, AD + ' – eğitim, uzmanlık, akademik çalışmalar ve Estetik ve Kozmetik Uygulamaları Sertifikası.', 'ozgecmis.html', jsonld=[ld])
     s += nav()
     s += f'''<main id="icerik">
@@ -848,7 +890,7 @@ def blog_post(y):
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": y['baslik'], "description": y['aciklama'], "url": url,
          "mainEntityOfPage": url, "inLanguage": "tr", "datePublished": y['tarih'], "dateModified": y['tarih'],
          "image": SITE + '/img/hero.jpg', "about": [{"@type": "MedicalProcedure", "name": t['ad']} for t in ilg],
-         "author": {"@type": "Physician", "name": AD, "url": SITE + '/'},
+         "author": YAZAR,
          "publisher": {"@type": "Organization", "name": AD, "logo": {"@type": "ImageObject", "url": SITE + '/img/logo.png'}},
          "citation": [k['url'] for k in y.get('kaynaklar', [])]},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -897,7 +939,7 @@ def blog_post(y):
 
 def blog_index():
     ld = [{"@context": "https://schema.org", "@type": "Blog", "name": f'{AD} blog', "url": SITE + '/blog.html', "inLanguage": "tr",
-           "author": {"@type": "Physician", "name": AD},
+           "author": YAZAR,
            "blogPost": [{"@type": "BlogPosting", "headline": y['baslik'], "url": f'{SITE}/{y["slug"]}.html', "datePublished": y['tarih']} for y in YAYIN]}]
     s = head(f'Blog: Ankara medikal estetik yazıları | {AD}', 'Ankara\'da botoks, dolgu, sıvı yüz germe, eksozom ve somon DNA hakkında kaynaklı, tarafsız bilgilendirme yazıları. Artılar, eksiler ve riskler.', 'blog.html', ld)
     s += nav('blog')

@@ -916,6 +916,9 @@ KAPAK = {  # konu -> img/kapak/ altındaki görseller (Unsplash lisansı, ortak 
 _YEDEK = ['sivi-1', 'sivi-2', 'sivi-3', 'sivi-4', 'cilt-bakimi', 'cilt-kalitesi', 'hasta-bilgilendirme']
 
 def post_kapak(y, kullanilan):
+    if y.get('kapak') and y['kapak'] not in kullanilan:  # yazıya özel kapak: img/kapak/<kapak>.webp
+        kullanilan.add(y['kapak'])
+        return f"img/kapak/{y['kapak']}.webp"
     havuz = KAPAK.get(y.get('konu'), [])
     if havuz:  # aynı konudaki yazılar havuzda sırayla farklı görsel alır
         i = int(_hl.md5(y['slug'].encode()).hexdigest(), 16) % len(havuz)

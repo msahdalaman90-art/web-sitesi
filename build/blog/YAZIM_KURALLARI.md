@@ -67,3 +67,9 @@ Başka dosyaya dokunma.
 2027-01-22 kilo-verme-sonrasi-sivi-yuz-germe
 2027-01-23 sivi-yuz-germe-oncesi-yuz-analizi
 2027-01-24 estetik-uygulamalarda-gunes-korumasi
+
+
+## Kapak görseli
+- Her yeni yazıya konuya özel bir kapak görseli hazırlanır ve `img/kapak/<ad>.webp` olarak yüklenir; yazı dosyasına `"kapak": "<ad>"` eklenir.
+- Görsel 1200×750 (16:10), aydınlık beyaz-bej klinik tonda; aynı renk ayarı uygulanır (saturate .85, brightness 1.04, contrast .96, sepia .08).
+- Öncesi-sonrası fotoğrafı, sonuç vaadi, marka/logo ve tanınabilir kamu figürü kullanılmaz. Ücretsiz ticari lisanslı kaynak (ör. Unsplash) tercih edilir.

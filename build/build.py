@@ -906,19 +906,30 @@ def kisa_baslik(y):
     t = _re.sub(r",?\s+Ankara'da\s+", ' ', t)
     return t.strip()
 
+KAPAK = {  # konu -> img/kapak/ altındaki görseller (Unsplash lisansı, ortak renk tonuyla işlendi)
+    'Botoks': ['botoks'], 'Dolgu': ['dolgu'], 'Dolgu güvenliği': ['dolgu-guvenligi'],
+    'Sıvı yüz germe': ['sivi-1', 'sivi-2', 'sivi-3', 'sivi-4'], 'Hasta bilgilendirme': ['hasta-bilgilendirme'],
+    'Eksozom': ['eksozom'], 'Somon DNA': ['somon-dna'], 'PRP': ['prp'], 'Dermapen': ['dermapen'],
+    'Saç dökülmesi': ['sac'], 'Göz altı ışık dolgusu': ['goz-alti'], 'Cilt bakımı': ['cilt-bakimi'],
+    'Cilt kalitesi': ['cilt-kalitesi'], 'Kimyasal peeling': ['kimyasal-peeling'],
+}
+_YEDEK = ['sivi-1', 'sivi-2', 'sivi-3', 'sivi-4', 'cilt-bakimi', 'cilt-kalitesi', 'hasta-bilgilendirme']
+
 def post_kapak(y, kullanilan):
-    # yazının ilgili uygulamalarından, bölümde henüz kullanılmamış ilk kapak görseli
-    for s in y.get('ilgili', []):
-        if s not in kullanilan and os.path.exists(os.path.join(STATIK or O, 'img', 'kart', s + '.jpg')):
-            kullanilan.add(s)
-            return f'img/kart/{s}.jpg'
-    s = (y.get('ilgili') or ['dolgu'])[0]
-    return f'img/kart/{s}.jpg'
+    havuz = KAPAK.get(y.get('konu'), [])
+    if havuz:  # aynı konudaki yazılar havuzda sırayla farklı görsel alır
+        i = int(_hl.md5(y['slug'].encode()).hexdigest(), 16) % len(havuz)
+        havuz = havuz[i:] + havuz[:i]
+    for k in havuz + _YEDEK:
+        if k not in kullanilan:
+            kullanilan.add(k)
+            return f'img/kapak/{k}.webp'
+    return f'img/kapak/{(havuz or _YEDEK)[0]}.webp'
 
 def post_kart_ana(y, kullanilan):
     img = post_kapak(y, kullanilan)
     return (f'<article class="pk"><a class="pk-a" href="{y["slug"]}.html">'
-            f'<span class="pk-img"><img src="{img}" alt="" width="800" height="500" loading="lazy"></span>'
+            f'<span class="pk-img"><img src="{img}" alt="" width="1200" height="750" loading="lazy"></span>'
             f'<span class="pk-ic"><span class="pk-tag">{e(y["konu"])}</span>'
             f'<span class="pk-h">{e(kisa_baslik(y))}</span>'
             f'<span class="pk-p">{e(y["ozet"])}</span>'

@@ -766,3 +766,5 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 @media(prefers-reduced-motion:reduce){.pk,.pk-img img{transition:none}.pk:hover{transform:none}}
 
 .blogsec+.contact{padding-top:clamp(42px,6vw,84px)}
+
+.bs-tum,.pk-l{color:#6b4f22}

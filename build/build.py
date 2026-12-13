@@ -463,10 +463,10 @@ def index():
     konu = ''.join(f'<option>{e(t["ad"])} hakkında bilgi</option>' for t in T)
     ld = [{
         "@context": "https://schema.org", "@type": "Physician", "@id": SITE + '/#hekim', "name": AD, "url": SITE + '/', "founder": {"@id": KISI_ID}, "employee": KISI,
-        "image": SITE + '/img/doktor.jpg', "logo": SITE + '/img/logo.png', "medicalSpecialty": "Aile hekimliği",
+        "image": SITE + '/img/doktor.jpg', "logo": SITE + '/img/logo.png', "medicalSpecialty": "https://schema.org/PrimaryCare", "hasMap": "https://maps.google.com/?cid=4412768080414819847",
         "description": "Ankara'da aile hekimliği uzmanı ve medikal estetik sertifikalı hekim. Botoks, dolgu, sıvı yüz germe ve diğer uygulamalar hakkında tarafsız bilgilendirme.",
         "address": {"@type": "PostalAddress", "addressLocality": "Ankara", "addressCountry": "TR"},
-        "sameAs": ["https://www.instagram.com/uzmdrmehmetsah/", "https://www.youtube.com/@sahdalaman", "https://www.linkedin.com/in/mehmet-%C5%9Fahdalaman-609371279/"],
+        "sameAs": ["https://maps.google.com/?cid=4412768080414819847", "https://www.instagram.com/uzmdrmehmetsah/", "https://www.youtube.com/@sahdalaman", "https://www.linkedin.com/in/mehmet-%C5%9Fahdalaman-609371279/"],
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Hacettepe Üniversitesi Tıp Fakültesi"},
                      {"@type": "CollegeOrUniversity", "name": "Eskişehir Osmangazi Üniversitesi Tıp Fakültesi"}],
         "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Aile Hekimliği Uzmanlığı", "dateCreated": "2020"},

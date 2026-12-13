@@ -34,7 +34,7 @@ TARIH = f'{BUGUN.day} {AYLAR[BUGUN.month - 1]} {BUGUN.year}'
 e = lambda s: html.escape(str(s), quote=True)
 
 T = []
-for f in ('icerik1.py', 'icerik2.py', 'icerik3.py'):
+for f in ('icerik1.py', 'icerik2.py', 'icerik3.py', 'icerik4.py'):
     T += runpy.run_path(os.path.join(B, f))['TEDAVILER']
 for t in T:
     p = os.path.join(B, 'sss', t['slug'] + '.py')
@@ -52,7 +52,8 @@ DILLER = [('tr', 'Türkçe'), ('en', 'English'), ('ru', 'Русский'), ('de'
 DILLER_AKTIF = [k for k, _ in DILLER if k == 'tr' or os.path.exists(os.path.join(B, 'dil', f'{k}_ui.py'))]
 EK_URLS = []
 _DIL_EQ = {'index.html': 'index.html', 'uygulamalar.html': 'treatments.html', 'ozgecmis.html': 'cv.html', 'kvkk.html': 'privacy.html'}
-_DIL_EQ.update({f'{t["slug"]}.html': f'{t["slug"]}.html' for t in T})
+YALNIZ_TR = {'dudak-dolgusu', 'cene-dolgusu'}  # henüz çevirisi olmayan sayfalar
+_DIL_EQ.update({f'{t["slug"]}.html': f'{t["slug"]}.html' for t in T if t['slug'] not in YALNIZ_TR})
 def _dil_url(kod, tr_yol):
     if kod == 'tr':
         return '/' if tr_yol in ('index.html', '') else '/' + tr_yol
@@ -360,6 +361,8 @@ YAZILAR = [
 ]
 
 KISA = {
+    'dudak-dolgusu': 'Dudak hacmi, sınırı ve asimetrisi için dolgu.',
+    'cene-dolgusu': 'Çene ucu ve çene hattı (jawline) dolgusu.',
     'botoks': 'Mimik çizgileri ve botulinum toksini hakkında bilgiler.',
     'masseter-botoksu': 'Diş sıkma, çene kası ve yüz hattı üzerine bilgiler.',
     'terleme-botoksu': 'Aşırı terleme (hiperhidroz) ve botoks yaklaşımı.',
@@ -415,8 +418,9 @@ def videolar_sayfa():
     s += foot()
     write('videolar.html', s)
 
+KART_IMG = {'dudak-dolgusu': 'img/kart/dolgu.jpg', 'cene-dolgusu': 'img/kapak/sivi-2.webp'}
 def kart(t):
-    return (f'<article class="card kart"><img src="img/kart/{t["slug"]}.jpg" alt="" loading="lazy" width="480" height="360">'
+    return (f'<article class="card kart"><img src="{KART_IMG.get(t["slug"], "img/kart/" + t["slug"] + ".jpg")}" alt="" loading="lazy" width="480" height="360">'
             f'<div class="kb"><h4><a href="{t["slug"]}.html">{e(t["ad"])}</a></h4><p>{e(KISA.get(t["slug"], t["ozet"]))}</p>'
             f'<span class="more">Ayrıntılı bilgi <span aria-hidden="true">→</span></span></div></article>')
 
@@ -974,10 +978,13 @@ def blog_post(y):
     if len(diger) < 3:
         diger += [x for x in YAYIN if x['slug'] != slug and x not in diger][:3 - len(diger)]
     diger_html = ''.join(f'<li><a href="{x["slug"]}.html">{e(x["baslik"])}</a></li>' for x in diger)
+    _kul = {post_kapak(y, set()).rsplit('/', 1)[1][:-5]}
+    ilgili_html = ('<section class="ilgili-y" aria-labelledby="h-ilg"><h2 id="h-ilg">İlgili yazılar</h2><div class="pk-list">'
+                   + ''.join(post_kart_ana(x, _kul) for x in diger[:3]) + '</div></section>') if diger else ''
     ld = [
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": y['baslik'], "description": y['aciklama'], "url": url,
          "mainEntityOfPage": url, "inLanguage": "tr", "datePublished": y['tarih'], "dateModified": y['tarih'],
-         "image": SITE + '/img/hero.jpg', "about": [{"@type": "MedicalProcedure", "name": t['ad']} for t in ilg],
+         "image": SITE + '/' + post_kapak(y, set()), "about": [{"@type": "MedicalProcedure", "name": t['ad']} for t in ilg],
          "author": YAZAR,
          "publisher": {"@type": "Organization", "name": AD, "logo": {"@type": "ImageObject", "url": SITE + '/img/logo.png'}},
          "citation": [k['url'] for k in y.get('kaynaklar', [])]},
@@ -1014,6 +1021,7 @@ def blog_post(y):
   <div class="infobox"><p>Ben {AD}; aile hekimliği uzmanı ve medikal estetik sertifikalı bir hekimim. Bu yazı yalnızca genel bilgilendirme amacıyla hazırlanmıştır; tanı, tedavi önerisi ya da bir uygulamaya davet değildir ve muayenenin yerini tutmaz. Kendi durumunuz için mutlaka yüz yüze bir hekim değerlendirmesi alın. Acil bir belirti yaşıyorsanız 112'yi arayın ya da en yakın acil servise başvurun.</p></div>
   <div class="author"><img src="img/doktor-kucuk.jpg" alt="" width="58" height="58" loading="lazy"><p><b>{AD}</b>{ROL}, Ankara</p></div>
  </article>
+ {ilgili_html}
  <aside class="side" aria-label="Yazı yan menüsü">
   <div class="box"><h3>Bu yazıda</h3><ol>{toc}</ol></div>
   {f'<div class="box"><h3>Diğer yazılar</h3><ul>{diger_html}</ul></div>' if diger else ''}

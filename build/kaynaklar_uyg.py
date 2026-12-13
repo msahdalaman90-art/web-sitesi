@@ -101,3 +101,5 @@ KAYNAK = {
    ('Hong GW. ve ark. Thread Lifting Materials: A Review of Its Difference in Terms of Technical and Mechanical Perspective. Clin Cosmet Investig Dermatol, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11086642'),
    ('Wang CK. Complications of thread lift about skin dimpling and thread extrusion. Dermatol Ther, 2020', 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7507174/')],
 }
+KAYNAK['dudak-dolgusu'] = KAYNAK['dolgu']
+KAYNAK['cene-dolgusu'] = KAYNAK['dolgu']

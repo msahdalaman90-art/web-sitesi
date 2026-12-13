@@ -343,11 +343,13 @@ def _gizlilik(L):
     s += _foot(L)
     _yaz(k, 'privacy.html', s)
 
+_T_TUM = T
 AD = 'Dr. Mehmet Şahdalaman'  # yabancı dillerde 'Uzm.' yerine unvan ayrıca yazılır
 for _kod in DILLER_AKTIF:
     if _kod == 'tr':
         continue
     L, _TD, _GRUP, _SSS = _yukle(_kod)
+    T = [t for t in _T_TUM if t['slug'] in _TD]
     _ana(L); _uygulamalar(L); _ozgecmis(L); _gizlilik(L)
     for t in T:
         _tedavi(L, t)

@@ -472,7 +472,7 @@ def index():
         "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Aile Hekimliği Uzmanlığı", "dateCreated": "2020"},
                           {"@type": "EducationalOccupationalCredential", "name": "Estetik ve Kozmetik Uygulamaları Sertifikası", "dateCreated": "2026",
                            "recognizedBy": {"@type": "GovernmentOrganization", "name": "T.C. Sağlık Bakanlığı"}}],
-        **({"email": EPOSTA} if EPOSTA else {}), "areaServed": "Ankara"}]
+        **({"email": EPOSTA} if EPOSTA else {}), "telephone": "+90 538 207 05 32", "areaServed": "Ankara"}]
     s = head(f'{AD} | Medikal Estetik Bilgilendirme, Ankara',
              'Botoks, dolgu, sıvı yüz germe, somon DNA, gençlik aşısı ve diğer medikal estetik uygulamalar hakkında Ankara\'dan bir aile hekiminin tarafsız bilgilendirme sayfası. Bilimsel kaynaklara dayalı, tarafsız bilgi.',
              'index.html', ld, ana=True)

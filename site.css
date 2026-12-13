@@ -768,3 +768,7 @@ main:has(> .dijital:last-child) + .foot{border-top:1px solid rgb(212 194 166/.18
 .blogsec+.contact{padding-top:clamp(42px,6vw,84px)}
 
 .bs-tum,.pk-l{color:#6b4f22}
+
+/* Blog yazısı: ilgili yazılar */
+.ilgili-y{grid-column:1/-1;margin-top:clamp(28px,4vw,48px);padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--line)}
+.ilgili-y h2{margin:0 0 20px;font:400 clamp(24px,2.6vw,30px)/1.2 Marcellus,Georgia,serif;color:var(--navy)}

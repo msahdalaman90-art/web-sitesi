@@ -31,7 +31,7 @@ UI = dict(
  wa_h="WhatsApp", wa_p="You can write to me on WhatsApp with general questions about treatments. WhatsApp is not used for emergencies and replies may not be immediate. Please do not share health information or photos.",
  wa_btn="Write on WhatsApp", tel_h="Phone", tel="+90 538 207 05 32", konum="Ankara, Turkey",
  acil_b="Do not use WhatsApp in an emergency.", acil_p="If you have shortness of breath, difficulty swallowing, severe pain at the treatment site, pale or purplish skin, or visual disturbance, call 112 (the emergency number in Turkey) or go to the nearest emergency department without waiting for a reply.",
- tr_not="The full question-and-answer library (1,050 questions), the blog, the glossary and the contact form are currently available in Turkish.",
+ tr_not="The full question-and-answer library (over 1,000 questions), the blog, the glossary and the contact form are currently available in Turkish.",
  tr_not_link="View the Turkish site",
  dj_k="Digital platforms", dj_h2="We are together in the digital world too.", dj_p="Informative content and recent posts.",
  # treatments page

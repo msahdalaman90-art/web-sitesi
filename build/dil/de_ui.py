@@ -31,7 +31,7 @@ UI = dict(
  wa_h="WhatsApp", wa_p="Sie können mir auf WhatsApp allgemeine Fragen zu Behandlungen schreiben. WhatsApp ist nicht für Notfälle gedacht, und Antworten kommen nicht unbedingt sofort. Bitte senden Sie keine Gesundheitsdaten oder Fotos.",
  wa_btn="Auf WhatsApp schreiben", tel_h="Telefon", tel="+90 538 207 05 32", konum="Ankara, Türkei",
  acil_b="Nutzen Sie WhatsApp nicht im Notfall.", acil_p="Bei Atemnot, Schluckbeschwerden, starken Schmerzen im Behandlungsbereich, blasser oder bläulicher Haut oder Sehstörungen rufen Sie die 112 (Notruf in der Türkei) an oder gehen Sie sofort in die nächste Notaufnahme, ohne auf eine Antwort zu warten.",
- tr_not="Die vollständige Frage-und-Antwort-Sammlung (1.050 Fragen), der Blog, das Glossar und das Kontaktformular sind derzeit auf Türkisch verfügbar.",
+ tr_not="Die vollständige Frage-und-Antwort-Sammlung (über 1.000 Fragen), der Blog, das Glossar und das Kontaktformular sind derzeit auf Türkisch verfügbar.",
  tr_not_link="Zur türkischen Website",
  dj_k="Digitale Plattformen", dj_h2="Auch in der digitalen Welt sind wir zusammen.", dj_p="Informative Inhalte und aktuelle Beiträge.",
  # treatments page

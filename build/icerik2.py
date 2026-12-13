@@ -64,7 +64,7 @@ TEDAVILER = [
 },
 {
  "slug": "mezoterapi", "grup": "Cilt kalitesi ve gençleştirme", "ad": "Mezoterapi",
- "baslik": "Mezoterapi Ankara: Yüz, Saç ve Bölgesel Mezoterapi Hakkında Bilinmesi Gerekenler",
+ "baslik": "Mezoterapi Ankara: Yüz, Saç ve Bölgesel Mezoterapi",
  "aciklama": "Mezoterapi nedir, yüz, saç ve bölgesel incelme için nasıl uygulanır, kaç seans gerekir, ne beklenmeli? Tarafsız bilgilendirme.",
  "ozet": "Yüz, saç derisi ya da belirli vücut bölgelerine çok küçük miktarlarda vitamin, mineral ve etken madde karışımları uygulanır.",
  "etki": "Seanslar ilerledikçe", "sure": "Kür ve bakım seanslarına bağlı", "yapamaz": "Kilo verdirmez; saç dökülmesinin nedenini tedavi etmez",

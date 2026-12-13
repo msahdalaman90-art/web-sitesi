@@ -93,7 +93,7 @@ KISI = {
     "@type": "Person", "@id": KISI_ID, "name": "Mehmet Şahdalaman", "honorificPrefix": "Uzm. Dr.",
     "jobTitle": "Aile Hekimliği Uzmanı", "url": SITE + '/ozgecmis.html', "image": SITE + '/img/doktor.jpg',
     "knowsAbout": ["Medikal estetik", "Botulinum toksini", "Dermal dolgu", "Sıvı yüz germe", "Aile hekimliği"],
-    "sameAs": ["https://www.instagram.com/uzmdrmehmetsah/", "https://www.youtube.com/@sahdalaman", "https://www.linkedin.com/in/mehmet-%C5%9Fahdalaman-609371279/"],
+    "sameAs": ["https://www.doktorsitesi.com/mehmet-sahdalaman/sertifikali-medikal-estetik/ankara", "https://avesis.ogu.edu.tr/2552", "https://www.instagram.com/uzmdrmehmetsah/", "https://www.youtube.com/@sahdalaman", "https://www.linkedin.com/in/mehmet-%C5%9Fahdalaman-609371279/"],
     "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Hacettepe Üniversitesi Tıp Fakültesi"},
                  {"@type": "CollegeOrUniversity", "name": "Eskişehir Osmangazi Üniversitesi Tıp Fakültesi"}],
     "hasCredential": [
@@ -466,7 +466,7 @@ def index():
         "image": SITE + '/img/doktor.jpg', "logo": SITE + '/img/logo.png', "medicalSpecialty": "https://schema.org/PrimaryCare", "hasMap": "https://maps.google.com/?cid=4412768080414819847",
         "description": "Ankara'da aile hekimliği uzmanı ve medikal estetik sertifikalı hekim. Botoks, dolgu, sıvı yüz germe ve diğer uygulamalar hakkında tarafsız bilgilendirme.",
         "address": {"@type": "PostalAddress", "addressLocality": "Ankara", "addressCountry": "TR"},
-        "sameAs": ["https://maps.google.com/?cid=4412768080414819847", "https://www.instagram.com/uzmdrmehmetsah/", "https://www.youtube.com/@sahdalaman", "https://www.linkedin.com/in/mehmet-%C5%9Fahdalaman-609371279/"],
+        "sameAs": ["https://maps.google.com/?cid=4412768080414819847", "https://www.doktorsitesi.com/mehmet-sahdalaman/sertifikali-medikal-estetik/ankara", "https://avesis.ogu.edu.tr/2552", "https://www.instagram.com/uzmdrmehmetsah/", "https://www.youtube.com/@sahdalaman", "https://www.linkedin.com/in/mehmet-%C5%9Fahdalaman-609371279/"],
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Hacettepe Üniversitesi Tıp Fakültesi"},
                      {"@type": "CollegeOrUniversity", "name": "Eskişehir Osmangazi Üniversitesi Tıp Fakültesi"}],
         "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Aile Hekimliği Uzmanlığı", "dateCreated": "2020"},
@@ -474,7 +474,7 @@ def index():
                            "recognizedBy": {"@type": "GovernmentOrganization", "name": "T.C. Sağlık Bakanlığı"}}],
         **({"email": EPOSTA} if EPOSTA else {}), "telephone": "+90 538 207 05 32", "areaServed": "Ankara"}]
     s = head(f'{AD} | Medikal Estetik Bilgilendirme, Ankara',
-             'Botoks, dolgu, sıvı yüz germe, somon DNA, gençlik aşısı ve diğer medikal estetik uygulamalar hakkında Ankara\'dan bir aile hekiminin tarafsız bilgilendirme sayfası. Bilimsel kaynaklara dayalı, tarafsız bilgi.',
+             "Uzm. Dr. Mehmet Şahdalaman, Ankara'da aile hekimliği uzmanı ve medikal estetik sertifikalı hekim. Botoks, dolgu ve sıvı yüz germe hakkında bilimsel, tarafsız bilgiler.",
              'index.html', ld, ana=True)
     s += nav('ana')
     s += f'''<main id="icerik">
@@ -718,8 +718,8 @@ def sss_page():
         body = f'<div class="qlist">{qitems(t["sss"])}</div>' if t['sss'] else f'<div class="qlist"><p class="empty">{e(t["ad"])} hakkındaki sorular hazırlanıyor.</p></div>'
         panels += (f'<section class="tpanel" id="p-{t["slug"]}" data-slug="{t["slug"]}" aria-labelledby="h-{t["slug"]}">'
                    f'<h2 id="h-{t["slug"]}">{e(t["ad"])}</h2><p class="sub">{e(t["ozet"])} <a href="{t["slug"]}.html">{e(t["ad"])} sayfasını okuyun</a></p>{body}</section>')
-    s = head('Sık Sorulan Sorular: Botoks, Dolgu, Sıvı Yüz Germe ve Diğer Uygulamalar | ' + AD,
-             f'Medikal estetik uygulamaları hakkında {say(TOPLAM)} soru ve cevap: botoks, dolgu, sıvı yüz germe, somon DNA, gençlik aşısı, mezoterapi, lazer ve daha fazlası. Uygulamaya göre seçin ya da arayın.',
+    s = head('Medikal Estetik Sık Sorulan Sorular | ' + AD,
+             f'Botoks, dolgu, sıvı yüz germe, somon DNA, mezoterapi, lazer ve diğer medikal estetik uygulamaları hakkında {say(TOPLAM)} soru ve cevap. Uygulamaya göre seçin ya da arayın.',
              'sik-sorulan-sorular.html')
     s += nav('sss')
     s += f'''<main id="icerik">

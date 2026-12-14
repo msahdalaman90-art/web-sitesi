@@ -983,7 +983,7 @@ def blog_post(y):
                    + ''.join(post_kart_ana(x, _kul) for x in diger[:3]) + '</div></section>') if diger else ''
     ld = [
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": y['baslik'], "description": y['aciklama'], "url": url,
-         "mainEntityOfPage": url, "inLanguage": "tr", "datePublished": y['tarih'], "dateModified": y['tarih'],
+         "mainEntityOfPage": url, "inLanguage": "tr", "datePublished": y['tarih'] + 'T09:00:00+03:00', "dateModified": y['tarih'] + 'T09:00:00+03:00',
          "image": SITE + '/' + post_kapak(y, set()), "about": [{"@type": "MedicalProcedure", "name": t['ad']} for t in ilg],
          "author": YAZAR,
          "publisher": {"@type": "Organization", "name": AD, "logo": {"@type": "ImageObject", "url": SITE + '/img/logo.png'}},
@@ -1036,7 +1036,7 @@ def blog_post(y):
 def blog_index():
     ld = [{"@context": "https://schema.org", "@type": "Blog", "name": f'{AD} blog', "url": SITE + '/blog.html', "inLanguage": "tr",
            "author": YAZAR,
-           "blogPost": [{"@type": "BlogPosting", "headline": y['baslik'], "url": f'{SITE}/{y["slug"]}.html', "datePublished": y['tarih']} for y in YAYIN]}]
+           "blogPost": [{"@type": "BlogPosting", "headline": y['baslik'], "url": f'{SITE}/{y["slug"]}.html', "datePublished": y['tarih'] + 'T09:00:00+03:00'} for y in YAYIN]}]
     s = head(f'Blog: Ankara medikal estetik yazıları | {AD}', 'Ankara\'da botoks, dolgu, sıvı yüz germe, eksozom ve somon DNA hakkında kaynaklı, tarafsız bilgilendirme yazıları. Artılar, eksiler ve riskler.', 'blog.html', ld)
     s += nav('blog')
     kart = ''.join(post_kart(y) for y in YAYIN) or '<p>Yazılar çok yakında burada olacak.</p>'

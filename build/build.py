@@ -17,7 +17,11 @@ VER_CSS, VER_JS = _surum('site.css'), _surum('site.js')
 # Google İşletme Profili: puan ve yorum sayısı elle güncellenir (Google Haritalar'daki değerler)
 GOOGLE_PLACE_ID = 'ChIJ7-9EmjVP0xQRB8ZOdTBNPT0'
 GOOGLE_PUAN = '5,0'
-GOOGLE_YORUM = 52
+GOOGLE_YORUM = 54
+ADRES = {"@type": "PostalAddress", "streetAddress": "Seyranbağları, Bağlar Cd. No:77/A", "postalCode": "06690", "addressLocality": "Çankaya", "addressRegion": "Ankara", "addressCountry": "TR"}
+ADRES_METIN = 'Seyranbağları, Bağlar Cd. No:77/A, 06690 Çankaya/Ankara'
+HARITA = 'https://maps.google.com/?cid=4412768080414819847'
+GEO = {"@type": "GeoCoordinates", "latitude": 39.9143726, "longitude": 32.868859}
 SITE = 'https://drmehmetsahdalaman.com'
 AD = 'Uzm. Dr. Mehmet Şahdalaman'
 ROL = 'Aile hekimliği uzmanı, medikal estetik sertifikalı hekim'
@@ -104,7 +108,7 @@ KISI = {
          "recognizedBy": {"@type": "GovernmentOrganization", "name": "T.C. Sağlık Bakanlığı"}},
         {"@type": "EducationalOccupationalCredential", "credentialCategory": "Sertifika", "name": "Estetik ve Kozmetik Uygulamaları Sertifikası", "dateCreated": "2026",
          "recognizedBy": {"@type": "GovernmentOrganization", "name": "T.C. Sağlık Bakanlığı"}}],
-    "workLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Ankara", "addressCountry": "TR"}},
+    "workLocation": {"@type": "Place", "address": ADRES, "geo": GEO, "hasMap": HARITA},
 }
 YAZAR = {"@type": "Person", "@id": KISI_ID, "name": AD, "url": SITE + '/ozgecmis.html'}
 
@@ -184,12 +188,14 @@ IG_VIDEOLAR = [
 
 # ---------- blog yazıları: yalnızca tarihi gelmiş olanlar yayımlanır ----------
 TUM_YAZI = []
+_temiz_baslik = runpy.run_path(os.path.join(B, 'baslik_temiz.py'))['temiz']
 _bd = os.path.join(B, 'blog')
 if os.path.isdir(_bd):
     for f in sorted(os.listdir(_bd)):
         if f.endswith('.py'):
             y = runpy.run_path(os.path.join(_bd, f))['YAZI']
             y['_tarih'] = datetime.date.fromisoformat(y['tarih'])
+            y['baslik'] = _temiz_baslik(y['slug'], y['baslik'])
             TUM_YAZI.append(y)
 YAYIN = sorted([y for y in TUM_YAZI if y['_tarih'] <= BUGUN], key=lambda y: (y['_tarih'], y['slug']), reverse=True)
 YAYIN_SLUG = {y['slug'] for y in YAYIN}
@@ -295,8 +301,8 @@ def foot():
    <p>Bu sitedeki yazı, video ve cevaplar genel bilgilendirme amaçlıdır; tanı, tedavi önerisi ya da bir işleme davet değildir. Kendi durumunuz için yüz yüze muayene olun.</p>
   </div>
   <div><h3>Uygulamalar</h3><ul>{li}<li><a href="uygulamalar.html">Tüm uygulamalar</a></li></ul></div>
-  <div><h3>Bilgi</h3><ul><li><a href="sik-sorulan-sorular.html">Sık sorulan sorular</a></li><li><a href="sozluk.html">Medikal estetik sözlüğü</a></li><li><a href="index.html#hakkimda">Hakkımda</a></li><li><a href="ozgecmis.html">Detaylı özgeçmiş</a></li><li><a href="videolar.html">Videolar</a></li><li><a href="blog.html">Blog</a></li><li><a href="kvkk.html">KVKK ve çerez politikası</a></li></ul></div>
-  <div><h3>İletişim</h3><ul><li>Ankara</li><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>: <span data-tel></span></li>{f'<li><a href="mailto:{EPOSTA}">{EPOSTA}</a></li>' if EPOSTA else ''}<li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram</a></li><li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">YouTube</a></li><li><a href="index.html#iletisim">Soru ve bilgi formu</a></li></ul></div>
+  <div><h3>Bilgi</h3><ul><li><a href="sik-sorulan-sorular.html">Sık sorulan sorular</a></li><li><a href="sozluk.html">Medikal estetik sözlüğü</a></li><li><a href="index.html#hakkimda">Hakkımda</a></li><li><a href="ozgecmis.html">Detaylı özgeçmiş</a></li><li><a href="videolar.html">Videolar</a></li><li><a href="blog.html">Blog</a></li><li><a href="icerik-ilkeleri.html">İçerik ilkeleri</a></li><li><a href="kvkk.html">KVKK ve çerez politikası</a></li></ul></div>
+  <div><h3>İletişim</h3><ul><li><a href="{HARITA}" target="_blank" rel="noopener">{ADRES_METIN}</a></li><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>: <span data-tel></span></li>{f'<li><a href="mailto:{EPOSTA}">{EPOSTA}</a></li>' if EPOSTA else ''}<li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram</a></li><li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">YouTube</a></li><li><a href="index.html#iletisim">Soru ve bilgi formu</a></li></ul></div>
  </div>
  <div class="copy">© <span data-yil>{BUGUN.year}</span> {AD}. Tüm hakları saklıdır.<span class="cerez-wrap">, <button type="button" data-cerez>çerez tercihleri</button></span></div>
 </footer>
@@ -308,7 +314,7 @@ def foot():
   <button type="button" class="gm-x" aria-label="Yorumları kapat">×</button>
  </div>
  <div class="gm-list" id="gm-list"><p class="gm-yuk">Yorumlar yükleniyor…</p></div>
- <p class="gm-foot">Yorumlar Google İşletme Profili'nden alınmıştır ve Google tarafından doğrulanmaz. <a href="https://search.google.com/local/reviews?placeid={GOOGLE_PLACE_ID}" target="_blank" rel="noopener">Tümünü Google'da görün</a></p>
+ <p class="gm-foot">Bu yorumlar, Google İşletme Profilimde yayımlanan yorumlardan değiştirilmeden aktarılmıştır; isimler gizlilik için kısaltılmıştır. Güncel puanı ve yorumların tamamını Google'da görebilirsiniz. <a href="https://search.google.com/local/reviews?placeid={GOOGLE_PLACE_ID}" target="_blank" rel="noopener">Tümünü Google'da görün</a></p>
 </dialog>
 <dialog class="gmodal igmodal" id="igmodal" aria-label="Instagram videosu">
  <div class="gm-head"><div><h2 id="igm-h">Instagram</h2></div><a class="btn gm-yaz" id="igm-ac" href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram'da aç</a><button type="button" class="gm-x" aria-label="Videoyu kapat">×</button></div>
@@ -421,7 +427,7 @@ def videolar_sayfa():
 KART_IMG = {'dudak-dolgusu': 'img/kart/dolgu.jpg', 'cene-dolgusu': 'img/kapak/sivi-2.webp'}
 def kart(t):
     return (f'<article class="card kart"><img src="{KART_IMG.get(t["slug"], "img/kart/" + t["slug"] + ".jpg")}" alt="" loading="lazy" width="480" height="360">'
-            f'<div class="kb"><h4><a href="{t["slug"]}.html">{e(t["ad"])}</a></h4><p>{e(KISA.get(t["slug"], t["ozet"]))}</p>'
+            f'<div class="kb"><h3><a href="{t["slug"]}.html">{e(t["ad"])}</a></h3><p>{e(KISA.get(t["slug"], t["ozet"]))}</p>'
             f'<span class="more">Ayrıntılı bilgi <span aria-hidden="true">→</span></span></div></article>')
 
 ONE_CIKAN = ['botoks', 'dolgu', 'sivi-yuz-germe', 'somon-dna', 'genclik-asisi', 'eksozom']
@@ -469,7 +475,7 @@ def index():
         "@context": "https://schema.org", "@type": "Physician", "@id": SITE + '/#hekim', "name": AD, "url": SITE + '/', "founder": {"@id": KISI_ID}, "employee": KISI,
         "image": SITE + '/img/doktor.jpg', "logo": SITE + '/img/logo.png', "medicalSpecialty": "https://schema.org/PrimaryCare", "hasMap": "https://maps.google.com/?cid=4412768080414819847",
         "description": "Ankara'da aile hekimliği uzmanı ve medikal estetik sertifikalı hekim. Botoks, dolgu, sıvı yüz germe ve diğer uygulamalar hakkında tarafsız bilgilendirme.",
-        "address": {"@type": "PostalAddress", "addressLocality": "Ankara", "addressCountry": "TR"},
+        "address": ADRES, "geo": GEO, "telephone": "+90 538 207 05 32",
         "sameAs": ["https://maps.google.com/?cid=4412768080414819847", "https://www.doktorsitesi.com/mehmet-sahdalaman/sertifikali-medikal-estetik/ankara", "https://avesis.ogu.edu.tr/2552", "https://www.instagram.com/uzmdrmehmetsah/", "https://www.youtube.com/@sahdalaman", "https://www.linkedin.com/in/mehmet-%C5%9Fahdalaman-609371279/"],
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Hacettepe Üniversitesi Tıp Fakültesi"},
                      {"@type": "CollegeOrUniversity", "name": "Eskişehir Osmangazi Üniversitesi Tıp Fakültesi"}],
@@ -485,8 +491,8 @@ def index():
 <section class="hero" aria-labelledby="h1">
  <picture><source media="(max-width:760px)" srcset="img/hero-mobil.jpg"><img src="img/hero.jpg" alt="{AD}" width="1672" height="941" fetchpriority="high"></picture>
  <div class="wrap"><div class="txt">
-  <p class="who">{AD}</p>
-  <h1 id="h1">Medikal estetikte doğru bilgi, gerçekçi beklenti</h1>
+  <p class="who">{AD} · Aile hekimliği uzmanı, medikal estetik sertifikalı hekim · Ankara</p>
+  <h1 id="h1">Ankara'da medikal estetik: doğru bilgi, gerçekçi beklenti</h1>
   <p>Medikal estetik sertifikalı bir hekim olarak botoks, dolgu ve sıvı yüz germe gibi uygulamaların etkilerini, sınırlarını ve risklerini sade bir dille anlatıyorum.</p>
   <p>Amacım, karar verirken elinizde doğru bilgi olması.</p>
   <div class="acts"><a class="btn gold" href="#uygulamalar">Uygulamaları inceleyin</a><a class="btn ghost" href="sik-sorulan-sorular.html">Sık sorulan sorular</a></div>
@@ -587,6 +593,11 @@ def index():
     <p>Uygulamalar hakkındaki genel sorularınız için WhatsApp'tan yazabilirsiniz. WhatsApp hattı acil durum değerlendirmesi için kullanılmaz ve mesajlara anında dönüş yapılamayabilir. Lütfen sağlık bilgisi ve fotoğraf paylaşmayın.</p>
     <a class="wabtn" data-wa href="#" target="_blank" rel="noopener">{WA}WhatsApp'tan yaz</a>
     <p class="urgent"><b>Acil durumda WhatsApp'tan yazmayın.</b> Nefes darlığı, yutma güçlüğü, uygulama bölgesinde şiddetli ağrı, ciltte solukluk ya da morarma veya görme bozukluğu olursa mesaj beklemeden 112'yi arayın ya da en yakın acil servise başvurun.</p>
+   </div>
+   <div class="adresbox">
+    <h3>Adres</h3>
+    <address>{AD}<br>{ADRES_METIN}</address>
+    <p><a class="btn line" href="{HARITA}" target="_blank" rel="noopener">Google Haritalar'da yol tarifi</a></p>
    </div>
   </div>
   <form class="form" id="form" novalidate>
@@ -826,8 +837,43 @@ def notfound():
     s += foot()
     write('404.html', s)
 
+def icerik_ilkeleri():
+    s = head('Bu sitedeki bilgiler nasıl hazırlanıyor? | ' + AD, 'Bu sitedeki uygulama sayfaları, sık sorulan sorular ve blog yazılarının hangi ilkelerle ve hangi kaynaklara dayanarak hazırlandığı.', 'icerik-ilkeleri.html')
+    s += nav()
+    s += f"""<main id="icerik">
+<section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">İçerik ilkeleri</li></ol><h1>Bu sitedeki bilgiler nasıl hazırlanıyor?</h1><p class="lead">Sağlıkla ilgili bir bilgiye güvenebilmek için o bilginin nereden geldiğini bilmek gerekir. Bu sayfada sitedeki içeriklerin hangi ilkelerle hazırlandığını açıklıyorum.</p><p class="meta">Son güncelleme {TARIH}.</p></div></section>
+<div class="wrap page"><article class="art">
+<h2 id="amac">Sitenin amacı</h2>
+<p>Bu site bir bilgilendirme sitesidir. Amacı, medikal estetik uygulamalarının ne olduğunu, kimlere uygun olabileceğini, sınırlarını ve risklerini tarafsız bir dille anlatmaktır. Sitedeki bilgiler tanı ya da tedavi önerisi değildir ve muayenenin yerini tutmaz.</p>
+<h2 id="kaynaklar">Hangi kaynaklara dayanıyor?</h2>
+<p>İçerikler hazırlanırken öncelikle şu tür kaynaklar kullanılır:</p>
+<ul class="list">
+<li>Hakemli tıp dergilerinde yayımlanmış klinik çalışmalar, sistematik derlemeler ve meta-analizler (PubMed / PMC üzerinden erişilebilenler),</li>
+<li>Sağlık otoritelerinin yayınları ve güvenlik uyarıları (örneğin ABD Gıda ve İlaç Dairesi FDA),</li>
+<li>Meslek kuruluşlarının hasta bilgilendirme metinleri (örneğin Amerikan Dermatoloji Akademisi, Amerikan Plastik Cerrahlar Derneği),</li>
+<li>Türkiye'deki yasal düzenlemeler ve Sağlık Bakanlığı mevzuatı.</li>
+</ul>
+<p>Her blog yazısının ve uygulama sayfasının sonunda o içerikte başvurulan kaynakların listesi bağlantılarıyla birlikte yer alır. Kanıtın zayıf ya da tartışmalı olduğu konularda bu durum açıkça belirtilir.</p>
+<h2 id="ilkeler">Yazım ilkeleri</h2>
+<ul class="list">
+<li><b>Tarafsızlık:</b> Her uygulamanın olası faydaları kadar riskleri, sınırları ve alternatifleri de anlatılır.</li>
+<li><b>Vaat yok:</b> "Kesin sonuç", "garanti", "en iyi" gibi ifadeler kullanılmaz; sonuçların kişiden kişiye değiştiği vurgulanır.</li>
+<li><b>Fiyat ve kampanya yok:</b> Sitede fiyat, indirim ya da kampanya bilgisi yer almaz.</li>
+<li><b>Güvenlik önce:</b> Acil belirtiler ve hekime başvurulması gereken durumlar ilgili sayfalarda ayrıca belirtilir.</li>
+<li><b>Sade dil:</b> Tıbbi terimler açıklanır; terimler için ayrıca bir <a href="sozluk.html">sözlük</a> bulunur.</li>
+</ul>
+<h2 id="sorumluluk">Kim yayımlıyor?</h2>
+<p>Sitedeki içerikler, aile hekimliği uzmanı ve T.C. Sağlık Bakanlığı Estetik ve Kozmetik Uygulamaları Sertifikası sahibi {AD} sorumluluğunda yayımlanır. Eğitim ve mesleki geçmişim <a href="ozgecmis.html">detaylı özgeçmiş</a> sayfasında, belgelerimle birlikte yer alıyor.</p>
+<h2 id="guncelleme">Güncelleme ve düzeltme</h2>
+<p>Tıbbi bilgi zamanla değişir. Yeni çalışmalar ya da düzenlemeler çıktığında ilgili içerikler gözden geçirilir. Bir sayfada hata ya da eksik gördüğünüzü düşünüyorsanız <a href="index.html#iletisim">iletişim formundan</a> bildirebilirsiniz; gerekli düzeltme yapılır.</p>
+</article></div>
+</main>
+"""
+    s += foot()
+    write('icerik-ilkeleri.html', s)
+
 def sitemap():
-    urls = [SITE + '/', SITE + '/sik-sorulan-sorular.html', SITE + '/sozluk.html'] + [f'{SITE}/{t["slug"]}.html' for t in T] + [SITE + '/kvkk.html', SITE + '/ozgecmis.html', SITE + '/uygulamalar.html', SITE + '/videolar.html']
+    urls = [SITE + '/', SITE + '/sik-sorulan-sorular.html', SITE + '/sozluk.html'] + [f'{SITE}/{t["slug"]}.html' for t in T] + [SITE + '/kvkk.html', SITE + '/icerik-ilkeleri.html', SITE + '/ozgecmis.html', SITE + '/uygulamalar.html', SITE + '/videolar.html']
     if YAYIN:
         urls += [SITE + '/blog.html'] + [f'{SITE}/{y["slug"]}.html' for y in YAYIN]
     urls += EK_URLS
@@ -835,6 +881,14 @@ def sitemap():
         f'  <url><loc>{u}</loc><lastmod>{BUGUN.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     write('sitemap.xml', xml)
     write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+
+    llms = [f'# {AD}', '', f'> {AD}, Ankara\'da çalışan aile hekimliği uzmanı ve T.C. Sağlık Bakanlığı Estetik ve Kozmetik Uygulamaları Sertifikası sahibi bir hekimdir. Bu site medikal estetik uygulamaları hakkında kaynaklı, tarafsız bilgilendirme içerir; fiyat ya da kampanya bilgisi içermez.', '',
+            '## Hekim', f'- [Detaylı özgeçmiş]({SITE}/ozgecmis.html): eğitim (Hacettepe Üniversitesi Tıp Fakültesi 2016; Eskişehir Osmangazi Üniversitesi Aile Hekimliği uzmanlığı 2020), sertifika ve belgeler',
+            f'- [İçerik ilkeleri]({SITE}/icerik-ilkeleri.html): içeriklerin hangi kaynaklara ve ilkelere göre hazırlandığı', '',
+            '## Uygulama rehberleri'] + [f'- [{t["ad"]}]({SITE}/{t["slug"]}.html): {t["ozet"]}' for t in T] + ['',
+            '## Bilgi', f'- [Sık sorulan sorular]({SITE}/sik-sorulan-sorular.html)', f'- [Medikal estetik sözlüğü]({SITE}/sozluk.html)', f'- [Blog]({SITE}/blog.html)', '',
+            '## Diğer diller', f'- [English]({SITE}/en/)', f'- [Deutsch]({SITE}/de/)', f'- [Русский]({SITE}/ru/)', '']
+    write('llms.txt', '\n'.join(llms))
 
 HARFLER = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ'
 def trup(c):
@@ -944,7 +998,9 @@ def post_kart_ana(y, kullanilan):
             f'<span class="pk-l">Yazıyı okuyun <span aria-hidden="true">→</span></span></span></a></article>')
 
 def konu_yazilari(slug):
-    ys = [y for y in YAYIN if slug in y.get('ilgili', [])][:5]
+    _ad = BYSLUG[slug]['ad'].lower() if slug in BYSLUG else ''
+    _puan = lambda y: (0 if y.get('ilgili', [''])[0] == slug else 1 if _ad and _ad.split(' (')[0] in y['baslik'].lower() else 2)
+    ys = sorted([y for y in YAYIN if slug in y.get('ilgili', [])], key=lambda y: (_puan(y), -y['_tarih'].toordinal()))[:6]
     if not ys:
         return ''
     return '<div class="box"><h3>Bu konudaki yazılar</h3><ul>' + ''.join(f'<li><a href="{y["slug"]}.html">{e(y["baslik"])}</a></li>' for y in ys) + '</ul></div>'
@@ -1014,11 +1070,12 @@ def blog_post(y):
 </section>
 <div class="wrap page">
  <article class="art">
+  {f'<p class="ana-rehber">Bu yazı, <a href="{ilg[0]["slug"]}.html">{e(ilg[0]["ad"])} rehberinin</a> bir parçasıdır. Uygulamanın ne olduğu, kimlere uygun olduğu, riskleri ve sık sorulan sorular o sayfada bir arada.</p>' if ilg else ''}
   {bol}
   {f'<p class="tags">İlgili uygulama sayfaları: {tags}</p>' if tags else ''}
   {sss_html}
   <section class="kaynak" id="kaynaklar" aria-labelledby="h-kay"><h2 id="h-kay">Kaynaklar</h2><ol>{kay}</ol></section>
-  <div class="infobox"><p>Ben {AD}; aile hekimliği uzmanı ve medikal estetik sertifikalı bir hekimim. Bu yazı yalnızca genel bilgilendirme amacıyla hazırlanmıştır; tanı, tedavi önerisi ya da bir uygulamaya davet değildir ve muayenenin yerini tutmaz. Kendi durumunuz için mutlaka yüz yüze bir hekim değerlendirmesi alın. Acil bir belirti yaşıyorsanız 112'yi arayın ya da en yakın acil servise başvurun.</p></div>
+  <div class="infobox"><p>Ben {AD}; aile hekimliği uzmanı ve medikal estetik sertifikalı bir hekimim. Bu yazı yalnızca genel bilgilendirme amacıyla hazırlanmıştır (<a href="icerik-ilkeleri.html">içerik ilkeleri</a>); tanı, tedavi önerisi ya da bir uygulamaya davet değildir ve muayenenin yerini tutmaz. Kendi durumunuz için mutlaka yüz yüze bir hekim değerlendirmesi alın. Acil bir belirti yaşıyorsanız 112'yi arayın ya da en yakın acil servise başvurun.</p></div>
   <div class="author"><img src="img/doktor-kucuk.jpg" alt="" width="58" height="58" loading="lazy"><p><b>{AD}</b>{ROL}, Ankara</p></div>
  </article>
  {ilgili_html}
@@ -1095,6 +1152,7 @@ if __name__ == '__main__':
         treatment(t)
     sss_page()
     kvkk()
+    icerik_ilkeleri()
     ozgecmis()
     uygulamalar_sayfa()
     videolar_sayfa()

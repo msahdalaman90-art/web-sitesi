@@ -76,7 +76,7 @@ def _foot(L):
   </div>
   <div><h3>{e(L['nav_uyg'])}</h3><ul>{li}<li><a href="{k}/treatments.html">{e(L['tum_uyg'])}</a></li></ul></div>
   <div><h3>{e(L['f_bilgi'])}</h3><ul><li><a href="{k}/#hakkimda">{e(L['nav_hakkimda'])}</a></li><li><a href="{k}/cv.html">{e(L['nav_ozgecmis'])}</a></li><li><a href="{k}/privacy.html">{e(L['f_gizlilik'])}</a></li><li><a href="index.html" hreflang="tr" lang="tr">{e(L['f_tr'])}</a></li></ul></div>
-  <div><h3>{e(L['nav_iletisim'])}</h3><ul><li>{e(L['konum'])}</li><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>: {e(L['tel'])}</li><li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram</a></li><li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">YouTube</a></li></ul></div>
+  <div><h3>{e(L['nav_iletisim'])}</h3><ul><li><a href="https://maps.google.com/?cid=4412768080414819847" target="_blank" rel="noopener">Seyranbağları, Bağlar Cd. No:77/A, 06690 Çankaya/Ankara</a></li><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>: {e(L['tel'])}</li><li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram</a></li><li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">YouTube</a></li></ul></div>
  </div>
  <div class="copy">© <span data-yil>{BUGUN.year}</span> {AD}. {e(L['f_haklar'])}<span class="cerez-wrap">, <button type="button" data-cerez>{e(L['f_cerez'])}</button></span></div>
 </footer>

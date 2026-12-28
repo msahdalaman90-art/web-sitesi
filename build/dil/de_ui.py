@@ -1,7 +1,7 @@
 # Deutsch: Oberfläche und Seitentexte
 UI = dict(
  kod="de", html_lang="de", locale="de_DE", dil_adi="Deutsch",
- unvan="Facharzt für Allgemeinmedizin",
+ unvan="Arzt mit Zertifikat für Medizinische Ästhetik",
  skip="Zum Inhalt springen", menu="Menü", kapat="Schließen",
  nav_hakkimda="Über mich", nav_uyg="Behandlungen", nav_ozgecmis="Lebenslauf", nav_iletisim="Kontakt",
  tum_uyg="Alle Behandlungen", tum_uyg_n="Alle {n} Behandlungen ansehen",
@@ -14,7 +14,7 @@ UI = dict(
  hero_p2="Mein Ziel ist, dass Sie bei Ihrer Entscheidung die richtigen Informationen haben.",
  hero_btn1="Behandlungen ansehen", hero_btn2="Über mich",
  hero_li=["Leitfäden zu {n} Behandlungen", "Antworten auf die wichtigsten Fragen", "Informationen auf Grundlage wissenschaftlicher Quellen"],
- hk_kicker="Über mich", hk_rol="Facharzt für Allgemeinmedizin · Medizinische Ästhetik",
+ hk_kicker="Über mich", hk_rol="Arzt · Medizinische Ästhetik",
  hk_p=["Ich habe 2016 mein Studium an der Medizinischen Fakultät der Hacettepe-Universität abgeschlossen und 2020 meine Facharztweiterbildung in Allgemeinmedizin an der Medizinischen Fakultät der Eskişehir-Osmangazi-Universität beendet.",
        "2026 erhielt ich das Zertifikat für ästhetische und kosmetische Anwendungen des Gesundheitsministeriums der Republik Türkei. Mein Ansatz beruht auf wissenschaftlicher Evidenz, Patientensicherheit und einem natürlichen Ergebnis.",
        "Ich habe diese Website erstellt, um Nutzen, Risiken und Grenzen ästhetisch-medizinischer Behandlungen unabhängig darzustellen. Ich bin in Ankara tätig."],
@@ -54,7 +54,7 @@ UI = dict(
  h_sss="Wichtige Fragen zu {ad}", sss_daha="Weitere Fragen (auf Türkisch)",
  bu_sayfa="Auf dieser Seite", benzer="Ähnliche Behandlungen",
  soru_kutu_h="Haben Sie eine Frage?", soru_kutu_p="Eine allgemeine Frage zu dieser Behandlung können Sie über WhatsApp senden.",
- rol="Facharzt für Allgemeinmedizin · Zertifikat Medizinische Ästhetik",
+ rol="Arzt · Zertifikat Medizinische Ästhetik",
  # cv
  cv_title="Ausführlicher Lebenslauf | Dr. Mehmet Şahdalaman", cv_desc="Dr. Mehmet Şahdalaman: Ausbildung, Facharztweiterbildung, wissenschaftliche Arbeit und das Zertifikat für ästhetische und kosmetische Anwendungen.",
  cv_h1="Ausführlicher Lebenslauf", cv_lead="Dr. Mehmet Şahdalaman, Medizinische Ästhetik, Ankara",

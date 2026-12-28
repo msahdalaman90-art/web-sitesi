@@ -1,7 +1,7 @@
 # English: interface and page texts
 UI = dict(
  kod="en", html_lang="en", locale="en_US", dil_adi="English",
- unvan="Specialist in Family Medicine",
+ unvan="Physician, Medical Aesthetics Certificate",
  skip="Skip to content", menu="Menu", kapat="Close",
  nav_hakkimda="About", nav_uyg="Treatments", nav_ozgecmis="CV", nav_iletisim="Contact",
  tum_uyg="All treatments", tum_uyg_n="Explore all {n} treatments",
@@ -14,7 +14,7 @@ UI = dict(
  hero_p2="My aim is for you to have the right information when you make a decision.",
  hero_btn1="Explore treatments", hero_btn2="About me",
  hero_li=["Guides to {n} treatments", "Core questions answered", "Information based on scientific sources"],
- hk_kicker="About", hk_rol="Specialist in Family Medicine · Medical Aesthetics",
+ hk_kicker="About", hk_rol="Physician · Medical Aesthetics",
  hk_p=["I graduated from Hacettepe University Faculty of Medicine in 2016 and completed my specialist training in Family Medicine at Eskişehir Osmangazi University Faculty of Medicine in 2020.",
        "In 2026 I received the Aesthetic and Cosmetic Applications Certificate of the Ministry of Health of the Republic of Turkey. My approach is based on scientific evidence, patient safety and a natural look.",
        "I created this website to present the benefits, risks and limitations of medical aesthetic treatments from an impartial perspective. I practise in Ankara."],
@@ -54,7 +54,7 @@ UI = dict(
  h_sss="Core questions about {ad}", sss_daha="More questions (in Turkish)",
  bu_sayfa="On this page", benzer="Related treatments",
  soru_kutu_h="Have a question?", soru_kutu_p="You can send a general question about this treatment on WhatsApp.",
- rol="Specialist in Family Medicine · Medical Aesthetics Certificate",
+ rol="Physician · Medical Aesthetics Certificate",
  # cv
  cv_title="Detailed CV | Dr. Mehmet Şahdalaman", cv_desc="Dr. Mehmet Şahdalaman: education, specialist training, academic work and the Aesthetic and Cosmetic Applications Certificate.",
  cv_h1="Detailed CV", cv_lead="Dr. Mehmet Şahdalaman, Medical Aesthetics, Ankara",

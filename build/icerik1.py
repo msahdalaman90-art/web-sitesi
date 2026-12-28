@@ -4,8 +4,8 @@
 TEDAVILER = [
 {
  "slug": "botoks", "grup": "Enjeksiyon uygulamaları", "ad": "Botoks",
- "baslik": "Botoks (Botulinum Toksini) Ankara: Nedir, Ne Kadar Kalıcı, Yan Etkileri",
- "aciklama": "Botoks nedir, nasıl uygulanır, etkisi ne zaman başlar ve ne kadar sürer? Kimler için uygun değildir, olası yan etkileri nelerdir? Ankara'dan tarafsız bilgilendirme.",
+ "baslik": "Botoks Ankara: Nedir, Ne Kadar Kalıcı, Yan Etkileri",
+ "aciklama": "Botoks nedir, etkisi ne zaman başlar ve ne kadar sürer, kimlere uygun değildir, yan etkileri nelerdir? Ankara'da hekim tarafından hazırlanan rehber.",
  "ozet": "Mimik kaslarını geçici olarak gevşeterek alın, kaş arası ve göz kenarı çizgilerini yumuşatır.",
  "etki": "Birkaç gün ile iki hafta içinde", "sure": "Çoğu kişide 3 ila 4 ay", "yapamaz": "Sarkma ve hacim kaybını düzeltmez",
  "nedir": "Halk arasında botoks olarak bilinen uygulamada botulinum toksini tip A adlı bir protein, çok küçük dozlarda belirli mimik kaslarına enjekte edilir. Bu madde sinirden kasa giden kasılma sinyalini geçici olarak azaltır. Kas daha az kasıldığında, o kasın yıllar içinde ciltte oluşturduğu çizgiler yumuşar. Etki kalıcı değildir; sinir uçları zamanla yeni bağlantılar kurar ve kas birkaç ay içinde eski gücüne döner.",

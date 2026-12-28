@@ -113,7 +113,8 @@ KISI = {
 YAZAR = {"@type": "Person", "@id": KISI_ID, "name": AD, "url": SITE + '/ozgecmis.html'}
 
 KAYNAK_UYG = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kaynaklar_uyg.py'))['KAYNAK']
-UYG_GUNCELLEME = '2026-12-10'  # uygulama sayfalarının son gözden geçirme tarihi
+EK_BOLUM = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ek_bolumler.py'))['EK']
+UYG_GUNCELLEME = '2026-12-28'  # uygulama sayfalarının son gözden geçirme tarihi
 
 YT_KANAL = 'UCLjer8fIlHCnFLVrXM0GbYA'
 # YouTube'daki başlığı sitede farklı göstermek için: video kimliği → başlık
@@ -703,6 +704,7 @@ def treatment(t):
   <div class="warnbox"><p><b>Acil durumda:</b> uygulamadan sonra nefes darlığı, yutma güçlüğü, hızla yayılan şişlik, şiddetli ağrı, ciltte solukluk ya da morarma veya görme bozukluğu olursa beklemeden 112'yi arayın ya da en yakın acil servise başvurun.</p></div>
   <h2 id="sonrasi">Uygulama sonrası nelere dikkat edilmeli?</h2>
   {ul(t['sonrasi'])}
+  {''.join(f'<h2 id="{b["id"]}">{e(b["h2"])}</h2>' + link_temizle(b['html']) for b in EK_BOLUM.get(slug, []))}
   <h2 id="ankara">Ankara'da {e(adl)} yaptırmayı düşünüyorsanız</h2>
   <p>Ankara'da {e(adl)} için karar vermeden önce yalnızca fiyata ya da sosyal medyadaki görsellere bakmak yerine, uygulamanın kim tarafından, nerede ve hangi ürünle yapılacağını sormanız önemlidir.</p>
   <p>Muayenehanem Çankaya'dadır: {ADRES_METIN}. <a href="{HARITA}" target="_blank" rel="noopener">Google Haritalar'da yol tarifi</a></p>
@@ -716,7 +718,7 @@ def treatment(t):
   </section>
  </article>
  <aside class="side" aria-label="Sayfa yan menüsü">
-  <div class="box"><h3>Bu sayfada</h3><ol><li><a href="#nedir">Nedir?</a></li><li><a href="#nasil">Nasıl uygulanır?</a></li><li><a href="#kimler">Kimler için uygun?</a></li><li><a href="#uygun-degil">Kimler için uygun değil?</a></li><li><a href="#arti-eksi">Artıları ve eksileri</a></li><li><a href="#yan-etkiler">Olası yan etkiler</a></li><li><a href="#sonrasi">Uygulama sonrası</a></li><li><a href="#ankara">Ankara'da {e(adl)}</a></li>{'<li><a href="#kaynaklar">Kaynaklar</a></li>' if KAYNAK_UYG.get(slug) else ''}<li><a href="#sss">Sık sorulan sorular</a></li></ol></div>
+  <div class="box"><h3>Bu sayfada</h3><ol><li><a href="#nedir">Nedir?</a></li><li><a href="#nasil">Nasıl uygulanır?</a></li><li><a href="#kimler">Kimler için uygun?</a></li><li><a href="#uygun-degil">Kimler için uygun değil?</a></li><li><a href="#arti-eksi">Artıları ve eksileri</a></li><li><a href="#yan-etkiler">Olası yan etkiler</a></li><li><a href="#sonrasi">Uygulama sonrası</a></li>{''.join(f'<li><a href="#{b["id"]}">{e(b["kisa"])}</a></li>' for b in EK_BOLUM.get(slug, []))}<li><a href="#ankara">Ankara'da {e(adl)}</a></li>{'<li><a href="#kaynaklar">Kaynaklar</a></li>' if KAYNAK_UYG.get(slug) else ''}<li><a href="#sss">Sık sorulan sorular</a></li></ol></div>
   {f'<div class="box"><h3>{e(t["grup"])}</h3><ul>{benzer_html}</ul></div>' if benzer else ''}
   {konu_yazilari(slug)}
   <div class="box soft"><h3>Aklınıza takılan bir şey mi var?</h3><p>Bu uygulamayla ilgili sorunuzu WhatsApp'tan ya da formdan iletebilirsiniz.</p><a class="wabtn" data-wa href="#" target="_blank" rel="noopener">{WA}WhatsApp'tan yaz</a></div>

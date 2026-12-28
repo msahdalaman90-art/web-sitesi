@@ -24,7 +24,7 @@ HARITA = 'https://maps.google.com/?cid=4412768080414819847'
 GEO = {"@type": "GeoCoordinates", "latitude": 39.9143726, "longitude": 32.868859}
 SITE = 'https://drmehmetsahdalaman.com'
 AD = 'Uzm. Dr. Mehmet Şahdalaman'
-ROL = 'Aile hekimliği uzmanı, medikal estetik sertifikalı hekim'
+ROL = 'Medikal estetik sertifikalı hekim'
 EPOSTA = os.environ.get('SITE_EPOSTA', '')  # iletişim adresi ortam değişkeninden okunur
 AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 try:
@@ -96,8 +96,8 @@ YT_VIDEOLAR = [
 KISI_ID = SITE + '/ozgecmis.html#kisi'
 KISI = {
     "@type": "Person", "@id": KISI_ID, "name": "Mehmet Şahdalaman", "honorificPrefix": "Uzm. Dr.",
-    "jobTitle": "Aile Hekimliği Uzmanı", "url": SITE + '/ozgecmis.html', "image": SITE + '/img/doktor.jpg',
-    "knowsAbout": ["Medikal estetik", "Botulinum toksini", "Dermal dolgu", "Sıvı yüz germe", "Aile hekimliği"],
+    "jobTitle": "Medikal estetik sertifikalı hekim", "url": SITE + '/ozgecmis.html', "image": SITE + '/img/doktor.jpg',
+    "knowsAbout": ["Medikal estetik", "Botulinum toksini", "Dermal dolgu", "Sıvı yüz germe"],
     "sameAs": ["https://www.doktorsitesi.com/mehmet-sahdalaman/sertifikali-medikal-estetik/ankara", "https://avesis.ogu.edu.tr/2552", "https://www.instagram.com/uzmdrmehmetsah/", "https://www.youtube.com/@sahdalaman", "https://www.linkedin.com/in/mehmet-%C5%9Fahdalaman-609371279/"],
     "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Hacettepe Üniversitesi Tıp Fakültesi"},
                  {"@type": "CollegeOrUniversity", "name": "Eskişehir Osmangazi Üniversitesi Tıp Fakültesi"}],
@@ -473,7 +473,7 @@ def index():
     ld = [{
         "@context": "https://schema.org", "@type": "Physician", "@id": SITE + '/#hekim', "name": AD, "url": SITE + '/', "founder": {"@id": KISI_ID}, "employee": KISI,
         "image": SITE + '/img/doktor.jpg', "logo": SITE + '/img/logo.png', "medicalSpecialty": "https://schema.org/PrimaryCare", "hasMap": "https://maps.google.com/?cid=4412768080414819847",
-        "description": "Ankara'da aile hekimliği uzmanı ve medikal estetik sertifikalı hekim. Botoks, dolgu, sıvı yüz germe ve diğer uygulamalar hakkında tarafsız bilgilendirme.",
+        "description": "Ankara'da medikal estetik sertifikalı hekim. Botoks, dolgu, sıvı yüz germe ve diğer uygulamalar hakkında tarafsız bilgilendirme.",
         "address": ADRES, "geo": GEO, "telephone": "+90 538 207 05 32",
         "sameAs": ["https://maps.google.com/?cid=4412768080414819847", "https://www.doktorsitesi.com/mehmet-sahdalaman/sertifikali-medikal-estetik/ankara", "https://avesis.ogu.edu.tr/2552", "https://www.instagram.com/uzmdrmehmetsah/", "https://www.youtube.com/@sahdalaman", "https://www.linkedin.com/in/mehmet-%C5%9Fahdalaman-609371279/"],
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Hacettepe Üniversitesi Tıp Fakültesi"},
@@ -483,14 +483,14 @@ def index():
                            "recognizedBy": {"@type": "GovernmentOrganization", "name": "T.C. Sağlık Bakanlığı"}}],
         **({"email": EPOSTA} if EPOSTA else {}), "telephone": "+90 538 207 05 32", "areaServed": "Ankara"}]
     s = head(f'{AD} | Ankara Medikal Estetik Bilgilendirme',
-             "Uzm. Dr. Mehmet Şahdalaman, Ankara'da aile hekimliği uzmanı ve medikal estetik sertifikalı hekim. Botoks, dolgu ve sıvı yüz germe hakkında bilimsel, tarafsız bilgiler.",
+             "Uzm. Dr. Mehmet Şahdalaman, Ankara'da medikal estetik sertifikalı hekim. Botoks, dolgu ve sıvı yüz germe hakkında bilimsel, tarafsız bilgiler.",
              'index.html', ld, ana=True)
     s += nav('ana')
     s += f'''<main id="icerik">
 <section class="hero" aria-labelledby="h1">
  <picture><source media="(max-width:760px)" srcset="img/hero-mobil.jpg"><img src="img/hero.jpg" alt="{AD}" width="1672" height="941" fetchpriority="high"></picture>
  <div class="wrap"><div class="txt">
-  <p class="who">{AD} · Aile hekimliği uzmanı, medikal estetik sertifikalı hekim · Ankara</p>
+  <p class="who">{AD} · Medikal estetik sertifikalı hekim · Ankara</p>
   <h1 id="h1">Ankara'da medikal estetik: doğru bilgi, gerçekçi beklenti</h1>
   <p>Medikal estetik sertifikalı bir hekim olarak botoks, dolgu ve sıvı yüz germe gibi uygulamaların etkilerini, sınırlarını ve risklerini sade bir dille anlatıyorum.</p>
   <p>Amacım, karar verirken elinizde doğru bilgi olması.</p>
@@ -863,7 +863,7 @@ def icerik_ilkeleri():
 <li><b>Sade dil:</b> Tıbbi terimler açıklanır; terimler için ayrıca bir <a href="sozluk.html">sözlük</a> bulunur.</li>
 </ul>
 <h2 id="sorumluluk">Kim yayımlıyor?</h2>
-<p>Sitedeki içerikler, aile hekimliği uzmanı ve T.C. Sağlık Bakanlığı Estetik ve Kozmetik Uygulamaları Sertifikası sahibi {AD} sorumluluğunda yayımlanır. Eğitim ve mesleki geçmişim <a href="ozgecmis.html">detaylı özgeçmiş</a> sayfasında, belgelerimle birlikte yer alıyor.</p>
+<p>Sitedeki içerikler, T.C. Sağlık Bakanlığı Estetik ve Kozmetik Uygulamaları Sertifikası sahibi {AD} sorumluluğunda yayımlanır. Eğitim ve mesleki geçmişim <a href="ozgecmis.html">detaylı özgeçmiş</a> sayfasında, belgelerimle birlikte yer alıyor.</p>
 <h2 id="guncelleme">Güncelleme ve düzeltme</h2>
 <p>Tıbbi bilgi zamanla değişir. Yeni çalışmalar ya da düzenlemeler çıktığında ilgili içerikler gözden geçirilir. Bir sayfada hata ya da eksik gördüğünüzü düşünüyorsanız <a href="/#iletisim">iletişim formundan</a> bildirebilirsiniz; gerekli düzeltme yapılır.</p>
 </article></div>
@@ -882,7 +882,7 @@ def sitemap():
     write('sitemap.xml', xml)
     write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 
-    llms = [f'# {AD}', '', f'> {AD}, Ankara\'da çalışan aile hekimliği uzmanı ve T.C. Sağlık Bakanlığı Estetik ve Kozmetik Uygulamaları Sertifikası sahibi bir hekimdir. Bu site medikal estetik uygulamaları hakkında kaynaklı, tarafsız bilgilendirme içerir; fiyat ya da kampanya bilgisi içermez.', '',
+    llms = [f'# {AD}', '', f'> {AD}, Ankara\'da çalışan, T.C. Sağlık Bakanlığı Estetik ve Kozmetik Uygulamaları Sertifikası sahibi bir hekimdir. Bu site medikal estetik uygulamaları hakkında kaynaklı, tarafsız bilgilendirme içerir; fiyat ya da kampanya bilgisi içermez.', '',
             '## Hekim', f'- [Detaylı özgeçmiş]({SITE}/ozgecmis.html): eğitim (Hacettepe Üniversitesi Tıp Fakültesi 2016; Eskişehir Osmangazi Üniversitesi Aile Hekimliği uzmanlığı 2020), sertifika ve belgeler',
             f'- [İçerik ilkeleri]({SITE}/icerik-ilkeleri.html): içeriklerin hangi kaynaklara ve ilkelere göre hazırlandığı', '',
             '## Uygulama rehberleri'] + [f'- [{t["ad"]}]({SITE}/{t["slug"]}.html): {t["ozet"]}' for t in T] + ['',
@@ -1092,7 +1092,7 @@ def blog_post(y):
   {f'<p class="tags">İlgili uygulama sayfaları: {tags}</p>' if tags else ''}
   {sss_html}
   <section class="kaynak" id="kaynaklar" aria-labelledby="h-kay"><h2 id="h-kay">Kaynaklar</h2><ol>{kay}</ol></section>
-  <div class="infobox"><p>Ben {AD}; aile hekimliği uzmanı ve medikal estetik sertifikalı bir hekimim. Bu yazı yalnızca genel bilgilendirme amacıyla hazırlanmıştır (<a href="icerik-ilkeleri.html">içerik ilkeleri</a>); tanı, tedavi önerisi ya da bir uygulamaya davet değildir ve muayenenin yerini tutmaz. Kendi durumunuz için mutlaka yüz yüze bir hekim değerlendirmesi alın. Acil bir belirti yaşıyorsanız 112'yi arayın ya da en yakın acil servise başvurun.</p></div>
+  <div class="infobox"><p>Ben {AD}; medikal estetik sertifikalı bir hekimim. Bu yazı yalnızca genel bilgilendirme amacıyla hazırlanmıştır (<a href="icerik-ilkeleri.html">içerik ilkeleri</a>); tanı, tedavi önerisi ya da bir uygulamaya davet değildir ve muayenenin yerini tutmaz. Kendi durumunuz için mutlaka yüz yüze bir hekim değerlendirmesi alın. Acil bir belirti yaşıyorsanız 112'yi arayın ya da en yakın acil servise başvurun.</p></div>
   <div class="author"><img src="img/doktor-kucuk.jpg" alt="" width="58" height="58" loading="lazy"><p><b>{AD}</b>{ROL}, Ankara</p></div>
  </article>
  {ilgili_html}

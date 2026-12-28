@@ -19,7 +19,7 @@ TEDAVILER = [
 },
 {
  "slug": "dermapen", "grup": "Cilt yenileme", "ad": "Dermapen",
- "baslik": "Dermapen (Mikroiğneleme) Ankara: Akne İzi, Gözenek ve Cilt Yenileme",
+ "baslik": "Dermapen (Mikro İğneleme) Ankara: Akne İzi Tedavisi ve Cilt Yenileme",
  "aciklama": "Dermapen nedir, akne izi ve gözeneklerde ne kadar etkilidir, kaç seans gerekir, iyileşme süreci nasıldır? Tarafsız bilgilendirme.",
  "ozet": "Çok ince iğnelerle ciltte mikro kanallar açarak kolajen üretimini uyarır; akne izi ve gözenek görünümünde kullanılır.",
  "etki": "Birkaç seans sonra", "sure": "Kür sonrası aylarca", "yapamaz": "Tek seansta belirgin sonuç vermez",

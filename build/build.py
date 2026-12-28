@@ -681,7 +681,7 @@ def treatment(t):
 </section>
 <div class="wrap page">
  <article class="art">
-  <h2 id="nedir">{e(ad)} nedir?</h2>
+  {_ust_rehber(slug)}<h2 id="nedir">{e(ad)} nedir?</h2>
   <p>{e(t['nedir'])}</p>
   <h2 id="nasil">Nasıl uygulanır?</h2>
   <p>{e(t['nasil'])}</p>
@@ -698,6 +698,7 @@ def treatment(t):
   {ul(t['sonrasi'])}
   <h2 id="ankara">Ankara'da {e(adl)} yaptırmayı düşünüyorsanız</h2>
   <p>Ankara'da {e(adl)} için karar vermeden önce yalnızca fiyata ya da sosyal medyadaki görsellere bakmak yerine, uygulamanın kim tarafından, nerede ve hangi ürünle yapılacağını sormanız önemlidir.</p>
+  <p>Muayenehanem Çankaya'dadır: {ADRES_METIN}. <a href="{HARITA}" target="_blank" rel="noopener">Google Haritalar'da yol tarifi</a></p>
   {ul(['Uygulamanın Sağlık Bakanlığı ruhsatlı bir sağlık kuruluşunda ve yetkili bir hekim tarafından yapıldığından emin olun', 'Kullanılacak ürünün adını ve Türkiye\'de onaylı olup olmadığını sorun', 'Muayenede beklentinizi, sağlık geçmişinizi ve kullandığınız ilaçları konuşun', 'Olası yan etkiler ve bir sorun olursa kime, nasıl ulaşacağınız hakkında bilgi alın', 'Kontrol randevusunun planlanıp planlanmadığını sorun'])}
   <div class="infobox"><p>Bu sayfa genel bilgilendirme amaçlıdır; muayene ve kişisel değerlendirmenin yerini tutmaz. Süreler ve etkiler kişiye, kullanılan ürüne ve uygulama tekniğine göre değişir.</p></div>
   {kaynak_html(slug)}
@@ -1107,6 +1108,15 @@ def blog_index():
 '''
     s += foot()
     write('blog.html', s)
+
+_UST = {'masseter-botoksu': ('botoks', 'botoks', 'Botoksun'), 'terleme-botoksu': ('botoks', 'botoks', 'Botoksun'),
+        'goz-alti-isik-dolgusu': ('dolgu', 'dolgu', 'Dolgu uygulamalarının'), 'ameliyatsiz-burun-estetigi': ('dolgu', 'dolgu', 'Dolgu uygulamalarının')}
+def _ust_rehber(slug):
+    if slug not in _UST:
+        return ''
+    hedef, ad, ilg = _UST[slug]
+    return (f'<p class="ana-rehber">Bu uygulama bir {ad} uygulamasıdır. {ilg} genel olarak ne olduğu, etki süresi, '
+            f'riskleri ve kimlere uygun olmadığı <a href="{hedef}.html">Ankara\'da {ad} rehberinde</a> bir arada anlatılıyor.</p>\n  ')
 
 def statik_kopyala():
     if not STATIK or os.path.abspath(STATIK) == os.path.abspath(O):

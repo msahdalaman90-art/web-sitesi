@@ -16,7 +16,7 @@ YAZI = {
 <li><strong>Bölgesel dökülme:</strong> Saçkıran (alopesi areata), saçlı deri mantar enfeksiyonu ya da saçın sürekli gerilmesine bağlı dökülme.</li>
 <li><strong>Sistemik nedenler:</strong> Beslenme eksiklikleri, tiroit gibi hormonal hastalıklar ve bağışıklık sistemi hastalıkları.</li>
 </ul>
-<p>Aynı derleme, değerlendirmenin ayrıntılı bir öykü ve muayeneyle, gerektiğinde hedefe yönelik tahlillerle yapılmasını öneriyor. Aile hekimi olarak benim de ilk adımım bu oluyor; çünkü örneğin demir eksikliği ya da tiroit sorunu olan birinde, saç derisine ne uygulanırsa uygulansın altta yatan neden düzelmeden kalıcı bir iyileşme beklemek gerçekçi değildir.</p>'''},
+<p>Aynı derleme, değerlendirmenin ayrıntılı bir öykü ve muayeneyle, gerektiğinde hedefe yönelik tahlillerle yapılmasını öneriyor. Hekim olarak benim de ilk adımım bu oluyor; çünkü örneğin demir eksikliği ya da tiroit sorunu olan birinde, saç derisine ne uygulanırsa uygulansın altta yatan neden düzelmeden kalıcı bir iyileşme beklemek gerçekçi değildir.</p>'''},
     {"h2": "Eksozom saç için nasıl kullanılıyor?", "html": '''<p>Halk arasında egzozom olarak da aranan eksozom ürünleri saç dökülmesinde genellikle iki şekilde uygulanır:</p>
 <ul>
 <li>Saç derisine <a href="sozluk.html#mikroigneleme">mikroiğneleme</a> yapıldıktan sonra ürünün sürülmesi,</li>

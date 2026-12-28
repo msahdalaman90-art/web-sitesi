@@ -26,7 +26,7 @@ YAZI = {
 <li>Ailede benzer dökülme var mı? Kullanılan ilaçlar neler?</li>
 </ul>
 <p>AAD, takviyelerin ancak tahlilde bir eksiklik gösterildiğinde kullanılmasını önerir; örneğin gereksiz demir alımının zararlı olabileceğini hatırlatır. Saçkıran ya da saç derisinde kızarıklık, kepeklenme, yara gibi bulgular varsa dermatoloji değerlendirmesi gerekir.</p>
-<p>Aile hekimliği açısından bakınca, saç dökülmesi çoğu zaman bir belirtidir; tek başına bir hastalık değildir. Yorgunluk, çarpıntı, kilo değişikliği, adet düzensizliği ya da yoğun diyet öyküsü gibi ipuçları, dökülmenin arkasındaki nedeni bulmada en az saç derisinin görünümü kadar önemlidir. Ankara'da ya da başka bir şehirde, mezoterapi için başvurduğunuz merkezde bu sorular sorulmuyorsa, önce aile hekiminizle ya da bir dermatologla görüşmenizi öneririm.</p>"""},
+<p>Hekim gözüyle bakınca, saç dökülmesi çoğu zaman bir belirtidir; tek başına bir hastalık değildir. Yorgunluk, çarpıntı, kilo değişikliği, adet düzensizliği ya da yoğun diyet öyküsü gibi ipuçları, dökülmenin arkasındaki nedeni bulmada en az saç derisinin görünümü kadar önemlidir. Ankara'da ya da başka bir şehirde, mezoterapi için başvurduğunuz merkezde bu sorular sorulmuyorsa, önce aile hekiminizle ya da bir dermatologla görüşmenizi öneririm.</p>"""},
     {"h2": "Saç mezoterapisi nedir?", "html": """<p><a href="sozluk.html#mezoterapi">Mezoterapi</a>, etken madde içeren karışımların saç derisine çok ince iğnelerle, küçük miktarlarda enjekte edilmesidir. Burada önemli bir nokta var: Mezoterapi bir <strong>uygulama yöntemidir</strong>, tek bir tedavi değildir. Ne enjekte edildiği, sonucu ve riski belirler.</p>
 <p>Saç mezoterapisinde kullanılan karışımlar kabaca ikiye ayrılabilir:</p>
 <ul>

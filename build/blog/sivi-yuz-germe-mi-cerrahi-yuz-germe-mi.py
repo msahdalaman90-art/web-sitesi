@@ -10,7 +10,7 @@ YAZI = {
   "bolumler": [
     {"h2": "Aynı soruya iki farklı cevap değil", "html": """<p>Muayenede sık sık şu soruyla karşılaşıyorum: "Ameliyat yerine sıvı yüz germe yaptırsam olur mu?" Bu sorunun dürüst cevabı çoğu zaman "yüzünüzdeki sorunun ne olduğuna bağlı" oluyor.</p>
 <p>İki yöntem çoğu zaman birbirinin yerine geçebilecek seçenekler gibi anlatılıyor. Oysa <a href="sivi-yuz-germe.html">sıvı yüz germe</a> kaybolan hacmi yerine koymayı, cerrahi yüz germe ise sarkmış dokuyu yeniden konumlandırıp fazla deriyi almayı hedefler. Biri hacim, diğeri fazlalık ve sarkma sorununa yöneliktir.</p>
-<p>Bir aile hekimi ve medikal estetik sertifikalı bir hekim olarak ben cerrahi yüz germe yapmıyorum. Bu yazıyı, Ankara'da bu iki seçenek arasında kalan okurların doğru soruları sorabilmesi için yazıyorum; cerrahi kararı her zaman bir plastik cerrahla birlikte verilmelidir.</p>"""},
+<p>Medikal estetik sertifikalı bir hekim olarak ben cerrahi yüz germe yapmıyorum. Bu yazıyı, Ankara'da bu iki seçenek arasında kalan okurların doğru soruları sorabilmesi için yazıyorum; cerrahi kararı her zaman bir plastik cerrahla birlikte verilmelidir.</p>"""},
     {"h2": "Yüzde değişen ne: hacim mi, sarkma mı?", "html": """<p>Hangi yöntemin daha anlamlı olduğunu anlamak için yüzde neyin değiştiğine bakmak gerekir. Yüz yaşlanması tek bir katmanda olmaz. Cilt kolajen ve elastin kaybederek incelir, derin yağ dokusu azalır, yüzeysel yağ dokusu aşağı doğru yer değiştirir, kas tonusu ve kemik yapısı da değişir (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8894069/" target="_blank" rel="noopener">Li ve ark., 2022</a>).</p>
 <p>Basitleştirerek söylersem:</p>
 <ul>

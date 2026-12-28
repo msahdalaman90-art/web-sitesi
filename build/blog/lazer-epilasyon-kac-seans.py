@@ -29,7 +29,7 @@ YAZI = {
     },
     {
       "h2": "Kimlerde etkisi sınırlı kalabilir?",
-      "html": "<ul>\n<li>Beyaz, gri, açık sarı ya da kızıl kılları olanlar</li>\n<li>Hormonal nedenlere bağlı aşırı kıllanması olanlar (bu durumda önce hekim değerlendirmesi gerekir)</li>\n<li>Koyu tenli kişiler: Lazer ve ayarlar dikkatle seçilmelidir; yanık ve renk değişikliği riski daha yüksektir</li>\n</ul>\n<p>Polikistik over sendromu gibi hormonal durumlarda, bazı ilaç kullanımlarında ya da yüzde erkek tipi kıllanmada sonuç daha sınırlı kalabilir ve daha fazla seans gerekebilir. Böyle durumlarda altta yatan nedenin değerlendirilmesi ve gerekirse tedavi edilmesi, lazerin etkisini de destekler. Aile hekimliği uzmanı olarak bu tür durumları önce sağlık açısından ele almayı önemsiyorum.</p>"
+      "html": "<ul>\n<li>Beyaz, gri, açık sarı ya da kızıl kılları olanlar</li>\n<li>Hormonal nedenlere bağlı aşırı kıllanması olanlar (bu durumda önce hekim değerlendirmesi gerekir)</li>\n<li>Koyu tenli kişiler: Lazer ve ayarlar dikkatle seçilmelidir; yanık ve renk değişikliği riski daha yüksektir</li>\n</ul>\n<p>Polikistik over sendromu gibi hormonal durumlarda, bazı ilaç kullanımlarında ya da yüzde erkek tipi kıllanmada sonuç daha sınırlı kalabilir ve daha fazla seans gerekebilir. Böyle durumlarda altta yatan nedenin değerlendirilmesi ve gerekirse tedavi edilmesi, lazerin etkisini de destekler. Bir hekim olarak bu tür durumları önce sağlık açısından ele almayı önemsiyorum.</p>"
     },
     {
       "h2": "Bölgeye göre farklılıklar",

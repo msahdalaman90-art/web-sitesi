@@ -78,6 +78,7 @@ def _foot(L):
   <div><h3>{e(L['nav_iletisim'])}</h3><ul><li><a href="https://maps.google.com/?cid=4412768080414819847" target="_blank" rel="noopener">Seyranbağları, Bağlar Cd. No:77/A, 06690 Çankaya/Ankara</a></li><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>: {e(L['tel'])}</li><li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram</a></li><li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">YouTube</a></li></ul></div>
  </div>
  <div class="copy">© <span data-yil>{BUGUN.year}</span> {AD}. {e(L['f_haklar'])}<span class="cerez-wrap">, <button type="button" data-cerez>{e(L['f_cerez'])}</button></span></div>
+ {editor_satiri(*{'en': ('Last updated', 'Site editor', 'Phone'), 'de': ('Zuletzt aktualisiert', 'Verantwortlich für die Website', 'Telefon'), 'ru': ('Последнее обновление', 'Редактор сайта', 'Телефон')}[L['kod'].strip('/')])}
 </footer>
 <a class="wafloat" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp">{WA}</a>
 <div class="cookie" id="cookie" role="dialog" aria-live="polite" hidden>

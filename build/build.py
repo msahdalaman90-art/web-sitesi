@@ -290,6 +290,21 @@ def nav(aktif=''):
 </header>
 '''
 
+def son_guncelleme():
+    d = datetime.date.fromisoformat(UYG_GUNCELLEME)
+    try:
+        if YAYIN: d = max(d, YAYIN[0]['_tarih'])
+    except NameError:
+        pass
+    return d
+
+def editor_satiri(etiket_tarih='Son güncelleme', etiket_ed='Site editörü', tel_etiket='Telefon'):
+    d = son_guncelleme()
+    tarih = f'{d.day} {AYLAR[d.month - 1]} {d.year}' if etiket_tarih == 'Son güncelleme' else d.isoformat()
+    ep = f' · <a href="mailto:{EPOSTA}">{EPOSTA}</a>' if EPOSTA else ''
+    return (f'<p class="editor">{etiket_tarih}: <time datetime="{d.isoformat()}">{tarih}</time> · '
+            f'{etiket_ed}: {AD} · {tel_etiket}/WhatsApp: <a href="tel:+905382070532">0538 207 05 32</a>{ep}</p>')
+
 def foot():
     one = ['botoks', 'dolgu', 'sivi-yuz-germe', 'genclik-asisi', 'somon-dna', 'mezoterapi', 'lazer']
     li = ''.join(f'<li><a href="{s}.html">{e(BYSLUG[s]["ad"])}</a></li>' for s in one)
@@ -304,17 +319,9 @@ def foot():
   <div><h3>İletişim</h3><ul><li><a href="{HARITA}" target="_blank" rel="noopener">{ADRES_METIN}</a></li><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>: <span data-tel></span></li>{f'<li><a href="mailto:{EPOSTA}">{EPOSTA}</a></li>' if EPOSTA else ''}<li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram</a></li><li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">YouTube</a></li><li><a href="/#iletisim">Soru ve bilgi formu</a></li></ul></div>
  </div>
  <div class="copy">© <span data-yil>{BUGUN.year}</span> {AD}. Tüm hakları saklıdır.<span class="cerez-wrap">, <button type="button" data-cerez>çerez tercihleri</button></span></div>
+ {editor_satiri()}
 </footer>
 <a class="wafloat" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">{WA}</a>
-<dialog class="gmodal" id="gmodal" aria-labelledby="gm-h">
- <div class="gm-head">
-  <div><h2 id="gm-h">Google yorumları</h2><p class="gm-sum"><b>{GOOGLE_PUAN}</b><span class="gb-s" aria-hidden="true">★★★★★</span><span>{GOOGLE_YORUM} yorum</span></p></div>
-  <a class="btn gm-yaz" href="https://search.google.com/local/writereview?placeid={GOOGLE_PLACE_ID}" target="_blank" rel="noopener" data-gyorum="yaz">Yorum yaz</a>
-  <button type="button" class="gm-x" aria-label="Yorumları kapat">×</button>
- </div>
- <div class="gm-list" id="gm-list"><p class="gm-yuk">Yorumlar yükleniyor…</p></div>
- <p class="gm-foot">Bu yorumlar, Google İşletme Profilimde yayımlanan yorumlardan değiştirilmeden aktarılmıştır; isimler gizlilik için kısaltılmıştır. Güncel puanı ve yorumların tamamını Google'da görebilirsiniz. <a href="https://search.google.com/local/reviews?placeid={GOOGLE_PLACE_ID}" target="_blank" rel="noopener">Tümünü Google'da görün</a></p>
-</dialog>
 <dialog class="gmodal igmodal" id="igmodal" aria-label="Instagram videosu">
  <div class="gm-head"><div><h2 id="igm-h">Instagram</h2></div><a class="btn gm-yaz" id="igm-ac" href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram'da aç</a><button type="button" class="gm-x" aria-label="Videoyu kapat">×</button></div>
  <div class="igm-body"></div>
@@ -1167,7 +1174,6 @@ def google_yorumlari():
 if __name__ == '__main__':
     os.makedirs(O, exist_ok=True)
     statik_kopyala()
-    print('google yorumu', google_yorumlari())
     for y in YAYIN:
         blog_post(y)
     blog_index()

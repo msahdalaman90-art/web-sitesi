@@ -1136,7 +1136,7 @@ def blog_index():
     write('blog.html', s)
 
 _UST = {'masseter-botoksu': ('botoks', 'botoks', 'Botoksun'), 'terleme-botoksu': ('botoks', 'botoks', 'Botoksun'),
-        'goz-alti-isik-dolgusu': ('dolgu', 'dolgu', 'Dolgu uygulamalarının'), 'ameliyatsiz-burun-estetigi': ('dolgu', 'dolgu', 'Dolgu uygulamalarının')}
+        'goz-alti-isik-dolgusu': ('dolgu', 'dolgu', 'Dolgu uygulamalarının'), 'dudak-dolgusu': ('dolgu', 'dolgu', 'Dolgu uygulamalarının'), 'cene-dolgusu': ('dolgu', 'dolgu', 'Dolgu uygulamalarının'), 'ameliyatsiz-burun-estetigi': ('dolgu', 'dolgu', 'Dolgu uygulamalarının')}
 def _ust_rehber(slug):
     if slug not in _UST:
         return ''

@@ -3,6 +3,30 @@
 # Henüz yayımlanmamış blog yazılarına giden bağlantılar build sırasında düz metne çevrilir.
 
 EK = {
+"dudak-dolgusu": [
+ {"id": "dogal-sonuc", "h2": "Doğal sonuç neye bağlıdır?", "kisa": "Doğal sonuç", "html": """
+<p>Dudak dolgusunda doğal görünümü belirleyen şey yalnızca ürünün miktarı değildir; dudağın yüzün geri kalanıyla oranı, üst ve alt dudak arasındaki denge ve dudak sınırının korunması da önemlidir. Pek çok yüzde alt dudak üst dudaktan biraz daha doludur ve bu oran korunduğunda sonuç daha doğal algılanır.</p>
+<ul class="list">
+<li><strong>Az ve kademeli:</strong> İlk uygulamada sınırlı miktarla başlayıp gerekirse birkaç hafta sonra eklemek, fazla dolgu riskini azaltır.</li>
+<li><strong>Hedefi netleştirmek:</strong> Amaç hacim mi, sınır belirginliği mi, nemli görünüm mü, asimetrinin düzeltilmesi mi? Her biri farklı bir planlama gerektirir.</li>
+<li><strong>Tekrar eden uygulamalar:</strong> Önceki dolgu tamamen çözülmeden üst üste yapılan uygulamalar, dudak sınırının dışına taşma ve "ördek dudak" denen görünümle ilişkilendirilir.</li>
+</ul>
+<p>Bu konuyu ayrıntılı olarak <a href="dudak-dolgusu-dogal-gorunum.html">dudak dolgusunda doğal oranlar, aşırı dolgu ve kayma</a> yazısında anlattım. Dudak dışındaki bölgeler için genel bilgiler <a href="dolgu.html">dolgu uygulamaları</a> sayfasında.</p>
+"""},
+ {"id": "iyilesme", "h2": "Şişlik, morarma ve iyileşme süreci", "kisa": "İyileşme süreci", "html": """
+<p>Dudaklar damarı ve sinir ucu bol bir bölge olduğu için uygulamadan sonra şişlik ve hassasiyet beklenen bir durumdur. Şişlik çoğu zaman ilk 1–2 gün en belirgindir ve birkaç gün içinde azalır; morarma olursa genellikle bir hafta içinde solar. Dudakların son hâlini alması ve dolgunun dokuya yerleşmesi için yaklaşık iki hafta beklemek gerekir; bu nedenle sonucun değerlendirilmesi ve olası eklemeler kontroldeki muayeneyle yapılır.</p>
+<p>Uygulamadan sonraki ilk günlerde dudaklara bastırmamak, yoğun spor, sauna ve çok sıcak ortamlardan kaçınmak önerilir. İyileşme sürecindeki normal ve anormal durumları <a href="dudak-dolgusu-sonrasi-sislik.html">dudak dolgusu sonrası şişlik</a> yazısında ayrıca ele aldım.</p>
+"""},
+ {"id": "acil", "h2": "Hangi belirtiler acildir?", "kisa": "Acil belirtiler", "html": """
+<p>Dudak dolgusunun nadir ama ciddi riski, ürünün bir damarı tıkaması ya da dışarıdan sıkıştırmasıdır (damar tıkanıklığı). Bu durum uygulama sırasında ya da kısa süre sonra ortaya çıkabilir ve erken fark edilip tedavi edilmesi önemlidir.</p>
+<p>Uygulamadan sonra <strong>şiddetli ve giderek artan ağrı, ciltte solukluk, beyazlama, morumsu ağ gibi renk değişikliği, soğukluk ya da görmede herhangi bir bozulma</strong> olursa beklemeden uygulamayı yapan hekime ulaşın; ulaşamıyorsanız 112'yi arayın ya da en yakın acil servise başvurun. Hyaluronik asit dolgular, hiyalüronidaz adlı enzimle eritilebilir; bu da acil durumda hekimin elindeki önemli bir seçenektir.</p>
+<p>Ayrıntılar için <a href="dolgu-sonrasi-acil-belirtiler.html">dolgu sonrası acil belirtiler</a> ve <a href="sivi-yuz-germe-hiyaluronidaz-ile-eritme.html">hiyalüronidaz ile dolgunun eritilmesi</a> yazılarına bakabilirsiniz.</p>
+"""},
+ {"id": "ucuk", "h2": "Uçuk geçmişi olanlar ne yapmalı?", "kisa": "Uçuk geçmişi", "html": """
+<p>Dudak dolgusu, uçuk virüsünü taşıyan kişilerde uçuğun yeniden ortaya çıkmasını tetikleyebilir. Aktif bir uçuk varken dudak dolgusu yapılmaz; uçuk tamamen iyileşene kadar beklenir. Sık uçuk çıkan kişilerde uygulama öncesinde koruyucu bir tedavinin gerekip gerekmediğini muayenede hekimle konuşmak gerekir.</p>
+<p>Bu konuyu <a href="dudak-dolgusu-ve-ucuk.html">dudak dolgusu ve uçuk</a> yazısında ayrıntılı olarak anlattım. Terimlerin açıklamaları için <a href="sozluk.html">medikal estetik sözlüğüne</a>, genel sorular için <a href="sik-sorulan-sorular.html">sık sorulan sorular</a> sayfasına bakabilirsiniz.</p>
+"""},
+],
 "botoks": [
  {"id": "bolgeler", "h2": "Botoks hangi bölgelerde kullanılır?", "kisa": "Uygulama bölgeleri", "html": """
 <p>Estetik amaçla en sık uygulanan bölgeler, mimikle derinleşen üst yüz çizgileridir. Her bölgenin kendine özgü bir dengesi vardır; aynı doz ve aynı nokta herkese uymaz.</p>

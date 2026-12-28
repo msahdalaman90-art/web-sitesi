@@ -6,7 +6,7 @@ TEDAVILER = [
 "grup": "Enjeksiyon uygulamaları",
 "ad": "Dudak dolgusu",
 "baslik": "Dudak Dolgusu Ankara: Nasıl Yapılır, Ne Kadar Kalıcı, Riskleri",
-"aciklama": "Hyaluronik asit dudak dolgusu nedir, nasıl uygulanır, ne kadar kalıcıdır, kimlere uygun değildir ve hangi belirtiler acildir? Ankara'dan tarafsız bilgilendirme.",
+"aciklama": "Dudak dolgusu nasıl yapılır, ne kadar kalıcıdır, şişlik ne kadar sürer, kimlere uygun değildir ve hangi belirtiler acildir? Ankara'da hekim rehberi.",
 "ozet": "Hyaluronik asitle dudaklara hacim, sınır belirginliği ve nem kazandırmayı ya da asimetriyi dengelemeyi amaçlar.",
 "etki": "Hemen görülür, şişlik 3–7 günde iner",
 "sure": "Ürüne göre yaklaşık 6 ila 12 ay",

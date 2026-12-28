@@ -556,6 +556,26 @@ def index():
  </div>
 </section>
 
+<section class="band ankara-me" id="medikal-estetik-ankara" aria-labelledby="h-me">
+ <div class="wrap">
+  <h2 class="sec-title" id="h-me">Ankara'da medikal estetik: kısaca bilmeniz gerekenler</h2>
+  <div class="me-grid">
+   <div>
+    <h3>Medikal estetik nedir?</h3>
+    <p>Medikal estetik; botoks, dolgu, sıvı yüz germe, cilt kalitesine yönelik enjeksiyonlar ve cihaz uygulamaları gibi ameliyat gerektirmeyen ya da çok az girişim içeren işlemleri kapsar. Amaç yüzü değiştirmek değil, kişinin kendi yüz yapısıyla uyumlu, ölçülü bir iyileşme sağlamaktır. Her uygulamanın bir etki süresi, sınırı ve riski vardır; hiçbiri cerrahinin yerini tam olarak tutmaz.</p>
+   </div>
+   <div>
+    <h3>Kim, nerede uygulamalı?</h3>
+    <p>Bu işlemler tıbbi uygulamalardır ve mevzuata göre hekim tarafından, ruhsatlı bir sağlık kuruluşunda yapılır; güzellik salonları sağlık kuruluşu değildir. Uygulamadan önce muayene, kullanılacak ürünün adı ve olası yan etkiler konuşulmalıdır. Nelere dikkat etmeniz gerektiğini <a href="ankarada-medikal-estetik-hekim-secimi.html">medikal estetik hekimi seçerken nelere dikkat etmeli</a> yazısında topladım.</p>
+   </div>
+   <div>
+    <h3>Bu site ne sunar?</h3>
+    <p>Bu site bilgilendirme amaçlıdır: <a href="uygulamalar.html">{len(T)} uygulamanın</a> ne yaptığını ve neyi yapamadığını, {say(TOPLAM)} soru ve cevapla birlikte bilimsel kaynaklara dayanarak anlatıyorum. İçeriklerin nasıl hazırlandığını <a href="icerik-ilkeleri.html">içerik ilkeleri</a> sayfasında, eğitim ve sertifikalarımı <a href="ozgecmis.html">özgeçmişimde</a>, terimleri <a href="sozluk.html">sözlükte</a> bulabilirsiniz. Muayenehanem Çankaya'da, Seyranbağları'ndadır.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="band" id="videolar" aria-labelledby="h-vid">
  <div class="wrap">
   <h2 class="sec-title" id="h-vid">Videolar</h2>
@@ -572,7 +592,7 @@ def index():
  <div class="wrap bm-grid">
   <div class="bm-sol">
    <p class="bm-k">Bilgi merkezi</p>
-   <h2 id="h-faq">Merak ettikleriniz, bilimsel yanıtlar.</h2>
+   <h2 id="h-faq">Medikal estetik hakkında merak edilenler</h2>
    <p class="bm-sayi">{say(TOPLAM)}</p>
    <p class="bm-alt">{len(T)} medikal estetik uygulaması hakkında soru ve cevap.</p>
    <a class="bm-btn" href="sik-sorulan-sorular.html">Tüm soruları inceleyin <span aria-hidden="true">→</span></a>
@@ -626,7 +646,7 @@ def index():
  <div class="wrap">
   <div class="dj-box">
    <p class="dj-k">Dijital platformlar</p>
-   <h2 id="h-dij">Dijital dünyada da bir aradayız.</h2>
+   <h2 id="h-dij">Instagram ve YouTube'da bilgilendirici videolar</h2>
    <p class="dj-alt">Bilgilendirici içerikler ve güncel paylaşımlar.</p>
    <ul class="dj-list">
     <li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener"><span class="dj-c">{IG}</span><span class="dj-l">Instagram</span></a></li>

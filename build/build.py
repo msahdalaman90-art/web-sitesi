@@ -1015,6 +1015,25 @@ def link_temizle(h):
     h = _re.sub(r'<a href="(https?://[^"]+)"(?![^>]*target=)', r'<a href="\1" target="_blank" rel="noopener"', h)
     return h
 
+_DURAK = set('ve ile mi mı mu mü ne bir bu için nasıl neden kimlere sonrası öncesi nedir kadar olur gerekir değil uygun arasında ne zaman'.split())
+def _kelimeler(y):
+    return {w for w in _re.findall(r"[a-zçğıöşü]{4,}", (y['baslik'] + ' ' + y['slug'].replace('-', ' ')).lower()) if w not in _DURAK}
+
+def benzer_yazilar(y, n=5):
+    """Konu benzerliğine göre ilgili yazılar: aynı ana uygulama > ortak uygulamalar > aynı kategori > başlık kelime benzerliği."""
+    ilg = y.get('ilgili', []); ana = ilg[0] if ilg else None; kw = _kelimeler(y)
+    def puan(x):
+        xi = x.get('ilgili', [])
+        p = 0
+        if ana and xi and xi[0] == ana: p += 6
+        p += 2 * len(set(xi) & set(ilg))
+        if x['konu'] == y['konu']: p += 1
+        p += 1.5 * len(kw & _kelimeler(x))
+        return p
+    adaylar = [x for x in YAYIN if x['slug'] != y['slug']]
+    adaylar.sort(key=lambda x: (-puan(x), -x['_tarih'].toordinal()))
+    return adaylar[:n]
+
 def blog_post(y):
     slug = y['slug']; url = f'{SITE}/{slug}.html'
     bol = ''
@@ -1030,9 +1049,7 @@ def blog_post(y):
     kay = ''.join(f'<li><a href="{e(k["url"])}" target="_blank" rel="noopener">{e(k["ad"])}</a></li>' for k in y.get('kaynaklar', []))
     ilg = [BYSLUG[s] for s in y.get('ilgili', []) if s in BYSLUG]
     tags = ''.join(f'<a href="{t["slug"]}.html">{e(t["ad"])}</a>' for t in ilg)
-    diger = [x for x in YAYIN if x['slug'] != slug and (set(x.get('ilgili', [])) & set(y.get('ilgili', [])) or x['konu'] == y['konu'])][:4]
-    if len(diger) < 3:
-        diger += [x for x in YAYIN if x['slug'] != slug and x not in diger][:3 - len(diger)]
+    diger = benzer_yazilar(y, 5)
     diger_html = ''.join(f'<li><a href="{x["slug"]}.html">{e(x["baslik"])}</a></li>' for x in diger)
     _kul = {post_kapak(y, set()).rsplit('/', 1)[1][:-5]}
     ilgili_html = ('<section class="ilgili-y" aria-labelledby="h-ilg"><h2 id="h-ilg">İlgili yazılar</h2><div class="pk-list">'

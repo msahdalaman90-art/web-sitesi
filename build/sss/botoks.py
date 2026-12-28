@@ -51,5 +51,4 @@ SSS = [
 ("Güzellik merkezinde botoks yaptırabilir miyim?", "Hayır. Botoks bir ilaç uygulamasıdır ve yalnızca yetkili hekimler tarafından ruhsatlı sağlık kuruluşlarında yapılmalıdır."),
 ("Kullanılan ürünün orijinal olup olmadığını nasıl anlarım?", "Uygulamayı yapan hekime ürünün adını ve kutusunu sorabilirsiniz. Onaylı ürünler Türkiye'de ilaç takip sistemiyle izlenir; çok düşük fiyat teklifleri dikkat edilmesi gereken bir işarettir."),
 ("Botoks sonucumu beğenmezsem ne olur?", "Botoksu eriten bir ilaç yoktur, ancak etki geçicidir ve birkaç ay içinde kendiliğinden geçer. Asimetri gibi durumlar kontrolde küçük dozlarla dengelenebilir."),
-("Botoks hakkında aklıma takılan bir soru olursa ne yapmalıyım?", "Bu sayfadaki bilgiler genel bilgilendirme amaçlıdır. Kendi durumunuzla ilgili sorularınızı muayene sırasında hekiminize sorun ya da sitedeki form veya WhatsApp üzerinden iletebilirsiniz."),
 ]

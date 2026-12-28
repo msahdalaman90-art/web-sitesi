@@ -106,8 +106,8 @@ TED = {
  yan_etkiler=["Schwellung, Blutergüsse, Druckempfindlichkeit", "Gelegentlich Asymmetrie oder kleine tastbare Knötchen", "Sehr selten, aber schwerwiegend: Gefäßverschluss"],
  sonrasi=["Am ersten Tag kein Make-up und keine Gesichtsmassage", "In den ersten Tagen Sauna, Dampfbad und intensiven Sport meiden", "Den Kontrolltermin wahrnehmen; eventuelle Nachbesserungen werden dann geplant"]),
 "genclik-asisi": dict(
- ad="Skinbooster", baslik="Skinbooster in Ankara: Feuchtigkeit, Ausstrahlung und Hautqualität",
- aciklama="Was Skinbooster (in der Türkei oft „Jugendspritze“ genannt) enthalten, was sie leisten können und was nicht, wie viele Sitzungen nötig sind und für wen sie nicht geeignet sind.",
+ ad="Skinbooster", baslik="„Gençlik aşısı“ auf Deutsch: Skinbooster – Wirkung, Sitzungen, Grenzen",
+ aciklama="„Gençlik aşısı“ heißt auf Deutsch Skinbooster (wörtlich „Jugendspritze“). Was Skinbooster enthalten, was sie leisten können und was nicht, wie viele Sitzungen nötig sind und für wen sie nicht geeignet sind.",
  kisa="Injektionen für Hautqualität und Feuchtigkeit.",
  ozet="Unterstützt Feuchtigkeit, Ausstrahlung und Elastizität mit Hyaluronsäure-Produkten, die mit feinen Nadeln in die Haut injiziert werden.",
  etki="Nach einigen Sitzungen sichtbar", sure="Etwa 6 Monate; mit Auffrischungen länger", yapamaz="Gibt kein Volumen und glättet keine Falten",
@@ -120,8 +120,8 @@ TED = {
  yan_etkiler=["Rötung und kleine Erhebungen an den Einstichstellen (1 bis 2 Tage)", "Blutergüsse", "Gelegentlich Infektion oder kleine Knötchen"],
  sonrasi=["Am ersten Tag kein Make-up auftragen", "Einige Tage Sauna, Dampfbad und Sonne meiden", "Sonnenschutz verwenden"]),
 "somon-dna": dict(
- ad="Lachs-DNA (Polynukleotide)", baslik="Lachs-DNA (PDRN, Polynukleotide) in Ankara: Was die Studienlage sagt",
- aciklama="Was Lachs-DNA-Produkte enthalten, wofür sie eingesetzt werden, wie viele Sitzungen nötig sind, für wen sie nicht geeignet sind und wie stark die Evidenz ist.",
+ ad="Lachs-DNA (Polynukleotide)", baslik="„Somon DNA“ auf Deutsch: Lachs-DNA (PDRN, Polynukleotide) – Studienlage",
+ aciklama="„Somon DNA“ heißt auf Deutsch Lachs-DNA (Polynukleotide, PDRN). Was diese Produkte enthalten, wofür sie eingesetzt werden, wie viele Sitzungen nötig sind, für wen sie nicht geeignet sind und wie stark die Evidenz ist.",
  kisa="Polynukleotide und Hauterneuerung.",
  ozet="Soll mit Produkten, die aus Lachs gewonnene DNA-Fragmente (Polynukleotide, PDRN) enthalten, Hautreparatur und Hautqualität unterstützen.",
  etki="Meist nach 2 bis 3 Sitzungen", sure="Einige Monate; Auffrischungen sind nötig", yapamaz="Hebt keine Erschlaffung und gibt kein Volumen",

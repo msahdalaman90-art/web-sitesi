@@ -273,9 +273,9 @@ def nav(aktif=''):
     cur = lambda x: ' aria-current="page"' if aktif == x else ''
     return f'''<header class="hdr">
  <div class="wrap">
-  <a class="logo" href="index.html"><img src="img/logo-beyaz.png" alt="{AD}, Medikal Estetik" width="420" height="134"></a>
+  <a class="logo" href="/"><img src="img/logo-beyaz.png" alt="{AD}, Medikal Estetik" width="420" height="134"></a>
   <nav class="menu" id="menu" aria-label="Ana menü">
-   <a href="index.html#hakkimda">Hakkımda</a>
+   <a href="/#hakkimda">Hakkımda</a>
    <div class="dd"><button type="button" aria-expanded="false" aria-controls="p-uyg"{cur('uyg')}>Uygulamalar {CHEV}</button>
     <div class="panel" id="p-uyg"><div class="cols">{gruplar}</div><a class="all" href="uygulamalar.html">Tüm uygulamalara genel bakış</a></div></div>
    <div class="dd"><button type="button" aria-expanded="false" aria-controls="p-sss"{cur('sss')}>Sık sorulan sorular {CHEV}</button>
@@ -283,7 +283,7 @@ def nav(aktif=''):
    <a href="sozluk.html"{cur('soz')}>Sözlük</a>
    <a href="videolar.html">Videolar</a>
    <a href="blog.html"{cur('blog')}>Blog</a>
-   <a href="index.html#iletisim">İletişim</a>
+   <a href="/#iletisim">İletişim</a>
   </nav>
   {dil_secici('tr', _AKTIF_YOL)}
   <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu" data-ac="Menü" data-kapat="Kapat">Menü</button>
@@ -301,8 +301,8 @@ def foot():
    <p>Bu sitedeki yazı, video ve cevaplar genel bilgilendirme amaçlıdır; tanı, tedavi önerisi ya da bir işleme davet değildir. Kendi durumunuz için yüz yüze muayene olun.</p>
   </div>
   <div><h3>Uygulamalar</h3><ul>{li}<li><a href="uygulamalar.html">Tüm uygulamalar</a></li></ul></div>
-  <div><h3>Bilgi</h3><ul><li><a href="sik-sorulan-sorular.html">Sık sorulan sorular</a></li><li><a href="sozluk.html">Medikal estetik sözlüğü</a></li><li><a href="index.html#hakkimda">Hakkımda</a></li><li><a href="ozgecmis.html">Detaylı özgeçmiş</a></li><li><a href="videolar.html">Videolar</a></li><li><a href="blog.html">Blog</a></li><li><a href="icerik-ilkeleri.html">İçerik ilkeleri</a></li><li><a href="kvkk.html">KVKK ve çerez politikası</a></li></ul></div>
-  <div><h3>İletişim</h3><ul><li><a href="{HARITA}" target="_blank" rel="noopener">{ADRES_METIN}</a></li><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>: <span data-tel></span></li>{f'<li><a href="mailto:{EPOSTA}">{EPOSTA}</a></li>' if EPOSTA else ''}<li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram</a></li><li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">YouTube</a></li><li><a href="index.html#iletisim">Soru ve bilgi formu</a></li></ul></div>
+  <div><h3>Bilgi</h3><ul><li><a href="sik-sorulan-sorular.html">Sık sorulan sorular</a></li><li><a href="sozluk.html">Medikal estetik sözlüğü</a></li><li><a href="/#hakkimda">Hakkımda</a></li><li><a href="ozgecmis.html">Detaylı özgeçmiş</a></li><li><a href="videolar.html">Videolar</a></li><li><a href="blog.html">Blog</a></li><li><a href="icerik-ilkeleri.html">İçerik ilkeleri</a></li><li><a href="kvkk.html">KVKK ve çerez politikası</a></li></ul></div>
+  <div><h3>İletişim</h3><ul><li><a href="{HARITA}" target="_blank" rel="noopener">{ADRES_METIN}</a></li><li><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>: <span data-tel></span></li>{f'<li><a href="mailto:{EPOSTA}">{EPOSTA}</a></li>' if EPOSTA else ''}<li><a data-ig href="https://www.instagram.com/uzmdrmehmetsah/" target="_blank" rel="noopener">Instagram</a></li><li><a data-yt href="https://www.youtube.com/@sahdalaman" target="_blank" rel="noopener">YouTube</a></li><li><a href="/#iletisim">Soru ve bilgi formu</a></li></ul></div>
  </div>
  <div class="copy">© <span data-yil>{BUGUN.year}</span> {AD}. Tüm hakları saklıdır.<span class="cerez-wrap">, <button type="button" data-cerez>çerez tercihleri</button></span></div>
 </footer>
@@ -409,7 +409,7 @@ def videolar_sayfa():
     s = head(f'Videolar | {AD}', 'Botoks, dolgu, sıvı yüz germe ve diğer medikal estetik konularında kısa bilgilendirici videolar.', 'videolar.html')
     s += nav()
     s += f'''<main id="icerik">
-<section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">Videolar</li></ol><h1>Video arşivi</h1><p class="lead">Medikal estetik uygulamaları ve en çok sorulan sorular hakkında kısa, bilgilendirici videolar.</p></div></section>
+<section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="/">Anasayfa</a></li><li aria-current="page">Videolar</li></ol><h1>Video arşivi</h1><p class="lead">Medikal estetik uygulamaları ve en çok sorulan sorular hakkında kısa, bilgilendirici videolar.</p></div></section>
 <section class="band" id="videolar"><div class="wrap">
   <h2 class="vid-kaynak">YouTube</h2>
   {f'<div class="vid-one">{uz}</div>' if uz else ''}
@@ -449,7 +449,7 @@ def uygulamalar_sayfa():
     s = head(f'Medikal Estetik Uygulamaları (Tümü) | {AD}', f'Botoks, dolgu, sıvı yüz germe ve diğer {len(T)} medikal estetik uygulaması hakkında ayrıntılı bilgi: ne yapar, ne yapamaz, sık sorulan sorular.', 'uygulamalar.html')
     s += nav()
     s += f'''<main id="icerik">
-<section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">Uygulamalar</li></ol><h1>Medikal estetik uygulamaları</h1><p class="lead">{len(T)} uygulama, {len(GR)} kategoride. Her uygulamanın ne yaptığını ve neyi yapamadığını bilmek, gerçekçi bir beklentiyle karar vermenin ilk adımı.</p></div></section>
+<section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="/">Anasayfa</a></li><li aria-current="page">Uygulamalar</li></ol><h1>Medikal estetik uygulamaları</h1><p class="lead">{len(T)} uygulama, {len(GR)} kategoride. Her uygulamanın ne yaptığını ve neyi yapamadığını bilmek, gerçekçi bir beklentiyle karar vermenin ilk adımı.</p></div></section>
 <section class="band ivory uyg-tum"><div class="wrap">{tum_kartlar()}</div></section>
 </main>
 '''
@@ -483,7 +483,7 @@ def index():
                           {"@type": "EducationalOccupationalCredential", "name": "Estetik ve Kozmetik Uygulamaları Sertifikası", "dateCreated": "2026",
                            "recognizedBy": {"@type": "GovernmentOrganization", "name": "T.C. Sağlık Bakanlığı"}}],
         **({"email": EPOSTA} if EPOSTA else {}), "telephone": "+90 538 207 05 32", "areaServed": "Ankara"}]
-    s = head(f'{AD} | Medikal Estetik Bilgilendirme, Ankara',
+    s = head(f'{AD} | Ankara Medikal Estetik Bilgilendirme',
              "Uzm. Dr. Mehmet Şahdalaman, Ankara'da aile hekimliği uzmanı ve medikal estetik sertifikalı hekim. Botoks, dolgu ve sıvı yüz germe hakkında bilimsel, tarafsız bilgiler.",
              'index.html', ld, ana=True)
     s += nav('ana')
@@ -653,9 +653,9 @@ def treatment(t):
     n = len(t['sss'])
     if n:
         faq = (f'<div class="search">{ARA}<input type="search" id="faq-ara" placeholder="Sorularda arayın, örneğin: ne kadar kalıcı" aria-label="{e(ad)} sorularında arayın"></div>'
-               f'<div class="qlist" id="faq-list">{qitems(t["sss"])}<p class="empty" hidden>Aramanızla eşleşen soru bulunamadı. Farklı bir kelime deneyin ya da sorunuzu <a href="index.html#iletisim">formdan</a> veya WhatsApp\'tan iletin.</p></div>')
+               f'<div class="qlist" id="faq-list">{qitems(t["sss"])}<p class="empty" hidden>Aramanızla eşleşen soru bulunamadı. Farklı bir kelime deneyin ya da sorunuzu <a href="/#iletisim">formdan</a> veya WhatsApp\'tan iletin.</p></div>')
     else:
-        faq = f'<div class="qlist"><p class="empty">{e(ad)} hakkındaki sorular hazırlanıyor. Merak ettiğiniz bir şey varsa <a href="index.html#iletisim">formdan</a> ya da WhatsApp\'tan sorabilirsiniz.</p></div>'
+        faq = f'<div class="qlist"><p class="empty">{e(ad)} hakkındaki sorular hazırlanıyor. Merak ettiğiniz bir şey varsa <a href="/#iletisim">formdan</a> ya da WhatsApp\'tan sorabilirsiniz.</p></div>'
     ld = [
         {"@context": "https://schema.org", "@type": "MedicalWebPage", "name": t['baslik'], "description": t['aciklama'], "url": url, "inLanguage": "tr",
          "lastReviewed": UYG_GUNCELLEME, "about": {"@type": "MedicalProcedure", "name": ad},
@@ -673,7 +673,7 @@ def treatment(t):
     s += f'''<main id="icerik">
 <section class="phero">
  <div class="wrap">
-  <ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li><a href="uygulamalar.html">Uygulamalar</a></li><li aria-current="page">{e(ad)}</li></ol>
+  <ol class="crumbs"><li><a href="/">Anasayfa</a></li><li><a href="uygulamalar.html">Uygulamalar</a></li><li aria-current="page">{e(ad)}</li></ol>
   <h1>Ankara'da {e(adl)}</h1>
   <p class="lead">{e(t['ozet'])} Bu sayfada {e(adl)} hakkında Ankara'dan bir hekim olarak bilmeniz gerekenleri tarafsız bir dille anlatıyorum.</p>
   <dl class="facts"><div><dt>Etkisi ne zaman görülür?</dt><dd>{e(t['etki'])}</dd></div><div><dt>Ne kadar sürer?</dt><dd>{e(t['sure'])}</dd></div><div><dt>Neyi yapamaz?</dt><dd>{e(t['yapamaz'])}</dd></div></dl>
@@ -740,7 +740,7 @@ def sss_page():
     s += f'''<main id="icerik">
 <section class="phero">
  <div class="wrap">
-  <ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">Sık sorulan sorular</li></ol>
+  <ol class="crumbs"><li><a href="/">Anasayfa</a></li><li aria-current="page">Sık sorulan sorular</li></ol>
   <h1>Sık sorulan sorular</h1>
   <p class="lead">{len(T)} uygulama hakkında {say(TOPLAM)} soru ve cevap. Bir uygulama seçin ya da aşağıdaki kutuya yazarak tüm sorularda arayın.</p>
   <div class="search" style="max-width:720px;margin:26px 0 0">{ARA}<input type="search" id="ara" placeholder="Tüm sorularda arayın, örneğin: hamilelikte yapılır mı" aria-label="Tüm sorularda arayın"></div>
@@ -752,7 +752,7 @@ def sss_page():
  <div id="paneller">
   <p class="results" id="sonuc" hidden></p>
   {panels}
-  <p class="empty" id="bos" hidden>Aramanızla eşleşen soru bulunamadı. Farklı bir kelime deneyin ya da sorunuzu <a href="index.html#iletisim">formdan</a> veya WhatsApp'tan iletin.</p>
+  <p class="empty" id="bos" hidden>Aramanızla eşleşen soru bulunamadı. Farklı bir kelime deneyin ya da sorunuzu <a href="/#iletisim">formdan</a> veya WhatsApp'tan iletin.</p>
  </div>
 </div>
 </main>
@@ -765,10 +765,10 @@ def kvkk():
     s = head('KVKK Aydınlatma Metni ve Çerez Politikası | ' + AD, 'Kişisel verilerin korunması hakkında aydınlatma metni ve çerez politikası.', 'kvkk.html')
     s += nav()
     s += f'''<main id="icerik">
-<section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">KVKK ve çerez politikası</li></ol><h1>KVKK aydınlatma metni ve çerez politikası</h1><p class="meta">Son güncelleme {TARIH}.</p></div></section>
+<section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="/">Anasayfa</a></li><li aria-current="page">KVKK ve çerez politikası</li></ol><h1>KVKK aydınlatma metni ve çerez politikası</h1><p class="meta">Son güncelleme {TARIH}.</p></div></section>
 <div class="wrap page"><article class="art">
 <h2 id="sorumlu">Veri sorumlusu</h2>
-<p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu {AD}'dır (Ankara). Başvurularınız için {f'e-posta: <a href="mailto:{EPOSTA}">{EPOSTA}</a>' if EPOSTA else '<a href="index.html#iletisim">iletişim formunu</a> kullanabilirsiniz'}.</p>
+<p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu {AD}'dır (Ankara). Başvurularınız için {f'e-posta: <a href="mailto:{EPOSTA}">{EPOSTA}</a>' if EPOSTA else '<a href="/#iletisim">iletişim formunu</a> kullanabilirsiniz'}.</p>
 <h2 id="veriler">Hangi verileri işliyorum?</h2>
 <ul class="list"><li><b>Soru ve bilgi formu:</b> adınız soyadınız, telefon numaranız ya da e-posta adresiniz, seçtiğiniz konu, mesajınız ve onay kutularına ilişkin tercihiniz.</li><li><b>WhatsApp:</b> telefon numaranız ve yazışma içeriği.</li><li><b>Onay verirseniz:</b> siteyi nasıl kullandığınıza dair istatistiksel bilgiler (Google Analytics).</li></ul>
 <p>Form ve WhatsApp yalnızca uygulamalar hakkında <b>genel bilgi</b> içindir. Bu kanallardan sağlık verisi (hastalık, ilaç, tahlil bilgisi vb.), kimlik numarası ya da fotoğraf istenmez; formda dosya ya da fotoğraf yükleme alanı yoktur. Mesajınızda yine de sağlık bilgisi yer alırsa, bu bilgi hekimlik sır saklama yükümlülüğü kapsamında yalnızca sorunuzu yanıtlamak için kullanılır, başka bir amaçla işlenmez ve aşağıdaki saklama süresi sonunda silinir. Muayene, tanı ve tedavi önerisi bu kanallar üzerinden yapılmaz.</p>
@@ -783,10 +783,10 @@ def kvkk():
 <p>Form ve WhatsApp mesajları, sorunuz yanıtlandıktan sonra en geç 6 ay içinde silinir. Yasal bir saklama yükümlülüğü doğması halinde ilgili mevzuatta öngörülen süre uygulanır. Süre sona erdiğinde verileriniz silinir, yok edilir ya da anonim hale getirilir.</p>
 <h2 id="haklar">Haklarınız ve başvuru</h2>
 <p>KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, şartları oluştuğunda silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme haklarına sahipsiniz. Açık rızanızı dilediğiniz zaman geri alabilirsiniz; geri alma, o tarihe kadar yapılan işlemleri etkilemez.</p>
-<p>Başvurularınızı {f'<a href="mailto:{EPOSTA}">{EPOSTA}</a> adresine' if EPOSTA else '<a href="index.html#iletisim">iletişim formu</a> aracılığıyla'} yazılı olarak iletebilirsiniz. Başvurunuz, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>
+<p>Başvurularınızı {f'<a href="mailto:{EPOSTA}">{EPOSTA}</a> adresine' if EPOSTA else '<a href="/#iletisim">iletişim formu</a> aracılığıyla'} yazılı olarak iletebilirsiniz. Başvurunuz, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>
 <h2 id="cerezler">Çerez politikası</h2>
 <p>Bu site, tercihinizi hatırlamak için tarayıcınızda küçük bir kayıt tutar. Onay vermeniz halinde, sitenin nasıl kullanıldığını anlamak için Google Analytics çerezleri kullanılır; bu çerezler sağlık bilgisi toplamaz, reklam ve kişiselleştirme amacıyla kullanılmaz. Onay vermezseniz analiz çerezleri hiç yüklenmez. Tercihinizi sayfanın en altındaki "çerez tercihleri" bağlantısından istediğiniz zaman değiştirebilirsiniz.</p>
-</article><aside class="side"><div class="box soft"><h3>Sorunuz mu var?</h3><p>Kişisel verilerinizle ilgili her türlü soru için e-posta ile yazabilirsiniz.</p><a class="btn" href="{f'mailto:{EPOSTA}' if EPOSTA else 'index.html#iletisim'}">{'E-posta gönder' if EPOSTA else 'Formdan yazın'}</a></div></aside></div>
+</article><aside class="side"><div class="box soft"><h3>Sorunuz mu var?</h3><p>Kişisel verilerinizle ilgili her türlü soru için e-posta ile yazabilirsiniz.</p><a class="btn" href="{f'mailto:{EPOSTA}' if EPOSTA else '/#iletisim'}">{'E-posta gönder' if EPOSTA else 'Formdan yazın'}</a></div></aside></div>
 </main>
 '''
     s += foot()
@@ -798,7 +798,7 @@ def ozgecmis():
     s = head('Detaylı Özgeçmiş | ' + AD, AD + ' – eğitim, uzmanlık, akademik çalışmalar ve Estetik ve Kozmetik Uygulamaları Sertifikası.', 'ozgecmis.html', jsonld=[ld])
     s += nav()
     s += f'''<main id="icerik">
-<section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">Detaylı özgeçmiş</li></ol><h1>Detaylı özgeçmiş</h1><p class="lead">{AD} – Medikal Estetik, Ankara</p></div></section>
+<section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="/">Anasayfa</a></li><li aria-current="page">Detaylı özgeçmiş</li></ol><h1>Detaylı özgeçmiş</h1><p class="lead">{AD} – Medikal Estetik, Ankara</p></div></section>
 <div class="wrap page"><article class="art cv">
 <h2 id="egitim">Eğitim ve yetkinlikler</h2>
 <ol class="cv-list">
@@ -807,7 +807,7 @@ def ozgecmis():
  <li><span class="cv-y">2020</span><div><strong>Eskişehir Osmangazi Üniversitesi Tıp Fakültesi</strong><p>Aile Hekimliği Anabilim Dalı – Aile Hekimliği Uzmanlık Belgesi</p></div></li>
  <li><span class="cv-y">2026</span><div><strong>T.C. Sağlık Bakanlığı, Sağlık Hizmetleri Genel Müdürlüğü</strong><p>Estetik ve Kozmetik Uygulamaları Sertifikası (eğitim programı: 20.04.2026 – 07.05.2026; tescil tarihi: 18.05.2026)</p></div></li>
 </ol>
-<p><a href="index.html#yetkinlikler">Belgeleri görüntüleyin</a></p>
+<p><a href="/#yetkinlikler">Belgeleri görüntüleyin</a></p>
 <h2 id="uzmanlik">Uzmanlık eğitimi ve akademik çalışmalar</h2>
 <p>2016 yılında Hacettepe Üniversitesi Tıp Fakültesinden mezun oldum. Uzmanlık eğitimimi Eskişehir Osmangazi Üniversitesi Tıp Fakültesi Aile Hekimliği Anabilim Dalında tamamlayarak 2020 yılında Aile Hekimliği Uzmanı unvanını aldım.</p>
 <p>Uzmanlık eğitimim süresince koruyucu hekimlik, kronik hastalıkların yönetimi ve bütüncül hasta değerlendirmesi alanlarında çalışmalar yürüttüm. Uzmanlık tezimi, 65 yaş üzerindeki bireylerde çoklu ilaç kullanımı ve uygunsuz ilaç kullanımı üzerine hazırladım.</p>
@@ -823,7 +823,7 @@ def ozgecmis():
 <p>Bu web sitesini, medikal estetik uygulamaları hakkında doğru ve anlaşılır bilgiye ulaşmak isteyen bireyler için hazırladım. Amacım, uygulamaların olası faydalarını, risklerini ve sınırlılıklarını bilimsel ve tarafsız bir bakış açısıyla aktarmaktır.</p>
 <p>Mesleki çalışmalarımı Ankara'da sürdürmekteyim.</p>
 <blockquote>Her yüz kendine özgüdür. Doğru yaklaşım, doğru bilgi ve gerçekçi beklentilerle başlar.</blockquote>
-</article><aside class="side"><div class="box soft"><h3>İletişim</h3><p>Medikal estetik uygulamalarıyla ilgili sorularınızı iletebilirsiniz.</p><a class="btn" href="index.html#iletisim">İletişim</a></div></aside></div>
+</article><aside class="side"><div class="box soft"><h3>İletişim</h3><p>Medikal estetik uygulamalarıyla ilgili sorularınızı iletebilirsiniz.</p><a class="btn" href="/#iletisim">İletişim</a></div></aside></div>
 </main>
 '''
     s += foot()
@@ -832,7 +832,7 @@ def ozgecmis():
 def notfound():
     s = head('Sayfa bulunamadı | ' + AD, 'Aradığınız sayfa bulunamadı.', '404.html')
     s += nav()
-    s += '''<main id="icerik"><section class="phero"><div class="wrap"><h1>Aradığınız sayfa bulunamadı</h1><p class="lead">Adres değişmiş ya da yanlış yazılmış olabilir. Anasayfaya dönebilir ya da sık sorulan sorularda arama yapabilirsiniz.</p><p style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="index.html">Anasayfa</a><a class="btn line" href="sik-sorulan-sorular.html">Sık sorulan sorular</a></p></div></section></main>
+    s += '''<main id="icerik"><section class="phero"><div class="wrap"><h1>Aradığınız sayfa bulunamadı</h1><p class="lead">Adres değişmiş ya da yanlış yazılmış olabilir. Anasayfaya dönebilir ya da sık sorulan sorularda arama yapabilirsiniz.</p><p style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="/">Anasayfa</a><a class="btn line" href="sik-sorulan-sorular.html">Sık sorulan sorular</a></p></div></section></main>
 '''
     s += foot()
     write('404.html', s)
@@ -841,7 +841,7 @@ def icerik_ilkeleri():
     s = head('Bu sitedeki bilgiler nasıl hazırlanıyor? | ' + AD, 'Bu sitedeki uygulama sayfaları, sık sorulan sorular ve blog yazılarının hangi ilkelerle ve hangi kaynaklara dayanarak hazırlandığı.', 'icerik-ilkeleri.html')
     s += nav()
     s += f"""<main id="icerik">
-<section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">İçerik ilkeleri</li></ol><h1>Bu sitedeki bilgiler nasıl hazırlanıyor?</h1><p class="lead">Sağlıkla ilgili bir bilgiye güvenebilmek için o bilginin nereden geldiğini bilmek gerekir. Bu sayfada sitedeki içeriklerin hangi ilkelerle hazırlandığını açıklıyorum.</p><p class="meta">Son güncelleme {TARIH}.</p></div></section>
+<section class="phero"><div class="wrap"><ol class="crumbs"><li><a href="/">Anasayfa</a></li><li aria-current="page">İçerik ilkeleri</li></ol><h1>Bu sitedeki bilgiler nasıl hazırlanıyor?</h1><p class="lead">Sağlıkla ilgili bir bilgiye güvenebilmek için o bilginin nereden geldiğini bilmek gerekir. Bu sayfada sitedeki içeriklerin hangi ilkelerle hazırlandığını açıklıyorum.</p><p class="meta">Son güncelleme {TARIH}.</p></div></section>
 <div class="wrap page"><article class="art">
 <h2 id="amac">Sitenin amacı</h2>
 <p>Bu site bir bilgilendirme sitesidir. Amacı, medikal estetik uygulamalarının ne olduğunu, kimlere uygun olabileceğini, sınırlarını ve risklerini tarafsız bir dille anlatmaktır. Sitedeki bilgiler tanı ya da tedavi önerisi değildir ve muayenenin yerini tutmaz.</p>
@@ -865,7 +865,7 @@ def icerik_ilkeleri():
 <h2 id="sorumluluk">Kim yayımlıyor?</h2>
 <p>Sitedeki içerikler, aile hekimliği uzmanı ve T.C. Sağlık Bakanlığı Estetik ve Kozmetik Uygulamaları Sertifikası sahibi {AD} sorumluluğunda yayımlanır. Eğitim ve mesleki geçmişim <a href="ozgecmis.html">detaylı özgeçmiş</a> sayfasında, belgelerimle birlikte yer alıyor.</p>
 <h2 id="guncelleme">Güncelleme ve düzeltme</h2>
-<p>Tıbbi bilgi zamanla değişir. Yeni çalışmalar ya da düzenlemeler çıktığında ilgili içerikler gözden geçirilir. Bir sayfada hata ya da eksik gördüğünüzü düşünüyorsanız <a href="index.html#iletisim">iletişim formundan</a> bildirebilirsiniz; gerekli düzeltme yapılır.</p>
+<p>Tıbbi bilgi zamanla değişir. Yeni çalışmalar ya da düzenlemeler çıktığında ilgili içerikler gözden geçirilir. Bir sayfada hata ya da eksik gördüğünüzü düşünüyorsanız <a href="/#iletisim">iletişim formundan</a> bildirebilirsiniz; gerekli düzeltme yapılır.</p>
 </article></div>
 </main>
 """
@@ -923,7 +923,7 @@ def sozluk():
     s += f'''<main id="icerik">
 <section class="phero">
  <div class="wrap">
-  <ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">Sözlük</li></ol>
+  <ol class="crumbs"><li><a href="/">Anasayfa</a></li><li aria-current="page">Sözlük</li></ol>
   <h1>Medikal estetik sözlüğü</h1>
   <p class="lead">Muayenede, broşürlerde ve internette karşınıza çıkan {len(terms)} terimin sade bir dille açıklaması. Harfe tıklayın ya da aradığınız terimi yazın.</p>
   <div class="search" style="max-width:720px;margin:26px 0 0">{ARA}<input type="search" id="sozluk-ara" placeholder="Terim arayın, örneğin: hyaluronik asit" aria-label="Sözlükte arayın"></div>
@@ -933,7 +933,7 @@ def sozluk():
 <div class="wrap glossary">
  <p class="results" id="soz-sonuc" hidden></p>
  {body}
- <p class="empty" id="soz-bos" hidden>Aradığınız terim sözlükte yok. Sorunuzu <a href="index.html#iletisim">formdan</a> ya da WhatsApp'tan iletebilirsiniz; sözlüğe eklerim.</p>
+ <p class="empty" id="soz-bos" hidden>Aradığınız terim sözlükte yok. Sorunuzu <a href="/#iletisim">formdan</a> ya da WhatsApp'tan iletebilirsiniz; sözlüğe eklerim.</p>
 </div>
 </main>
 '''
@@ -1062,7 +1062,7 @@ def blog_post(y):
     s += f'''<main id="icerik">
 <section class="phero">
  <div class="wrap">
-  <ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li><a href="blog.html">Blog</a></li><li aria-current="page">{e(y['konu'])}</li></ol>
+  <ol class="crumbs"><li><a href="/">Anasayfa</a></li><li><a href="blog.html">Blog</a></li><li aria-current="page">{e(y['konu'])}</li></ol>
   <h1>{e(y['baslik'])}</h1>
   <p class="lead">{e(y['ozet'])}</p>
   <p class="meta">Yazan {AD}. Yayın tarihi <time datetime="{y['tarih']}">{tarih_tr(y['_tarih'])}</time>.</p>
@@ -1082,7 +1082,7 @@ def blog_post(y):
  <aside class="side" aria-label="Yazı yan menüsü">
   <div class="box"><h3>Bu yazıda</h3><ol>{toc}</ol></div>
   {f'<div class="box"><h3>Diğer yazılar</h3><ul>{diger_html}</ul></div>' if diger else ''}
-  <div class="box soft"><h3>Aklınıza takılan bir şey mi var?</h3><p>Bu konudaki sorunuzu WhatsApp'tan ya da <a href="index.html#iletisim">formdan</a> iletebilirsiniz.</p><a class="wabtn" data-wa href="#" target="_blank" rel="noopener">{WA}WhatsApp'tan yaz</a></div>
+  <div class="box soft"><h3>Aklınıza takılan bir şey mi var?</h3><p>Bu konudaki sorunuzu WhatsApp'tan ya da <a href="/#iletisim">formdan</a> iletebilirsiniz.</p><a class="wabtn" data-wa href="#" target="_blank" rel="noopener">{WA}WhatsApp'tan yaz</a></div>
  </aside>
 </div>
 </main>
@@ -1099,7 +1099,7 @@ def blog_index():
     kart = ''.join(post_kart(y) for y in YAYIN) or '<p>Yazılar çok yakında burada olacak.</p>'
     s += f'''<main id="icerik">
 <section class="phero"><div class="wrap">
- <ol class="crumbs"><li><a href="index.html">Anasayfa</a></li><li aria-current="page">Blog</li></ol>
+ <ol class="crumbs"><li><a href="/">Anasayfa</a></li><li aria-current="page">Blog</li></ol>
  <h1>Blog</h1>
  <p class="lead">Medikal estetik uygulamaları hakkında, bilimsel kaynaklara dayanan bilgilendirme yazıları. Her yazıda artıları, eksileri ve riskleri aynı açıklıkla anlatıyorum.</p>
 </div></section>

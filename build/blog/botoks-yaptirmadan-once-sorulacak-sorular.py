@@ -70,7 +70,7 @@ YAZI = {
 <li>Olası yan etkiler neler, acil bir durumda ne yapmalıyım?</li>
 <li>Kontrol ne zaman, rötuş gerekirse nasıl planlanır?</li>
 </ul>
-<p>Daha fazla bilgi için <a href="botoks.html#sss">botoks sayfasındaki sık sorulan sorular</a> ve <a href="sik-sorulan-sorular.html#botoks">genel sık sorulan sorular</a> bölümüne göz atabilirsiniz. Genel bir sorunuz olursa <a href="index.html#iletisim">iletişim</a> bölümünden iletebilirsiniz; ancak unutmayın, bu yazı bilgilendirme amaçlıdır ve muayenenin yerini tutmaz.</p>"""},
+<p>Daha fazla bilgi için <a href="botoks.html#sss">botoks sayfasındaki sık sorulan sorular</a> ve <a href="sik-sorulan-sorular.html#botoks">genel sık sorulan sorular</a> bölümüne göz atabilirsiniz. Genel bir sorunuz olursa <a href="/#iletisim">iletişim</a> bölümünden iletebilirsiniz; ancak unutmayın, bu yazı bilgilendirme amaçlıdır ve muayenenin yerini tutmaz.</p>"""},
   ],
   "sss": [
     ("Botoks yaptırmadan önce ürünün kutusunu görmek istemem doğru mu?", "Evet, oldukça doğal bir istektir. Ürün adını ve kutusunu görmek, ileride hangi ürünle ve ne dozda uygulama yapıldığını bilmenizi de sağlar."),

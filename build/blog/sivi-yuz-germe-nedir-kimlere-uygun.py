@@ -74,7 +74,7 @@ YAZI = {
 <li>Bir komplikasyon olursa nasıl ve ne kadar hızlı müdahale edilir?</li>
 <li>Kontrol muayenesi ne zaman yapılacak?</li>
 </ul>
-<p>Hekim seçimiyle ilgili daha ayrıntılı bir rehberi <a href="ankarada-medikal-estetik-hekim-secimi.html">Ankara'da medikal estetik hekimi seçimi</a> yazısında bulabilirsiniz. Merak ettiğiniz diğer konular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne de göz atabilirsiniz. Bu yazı genel bilgilendirme amaçlıdır ve muayenenin yerini tutmaz; sorularınızı <a href="index.html#iletisim">iletişim formu</a> üzerinden iletebilirsiniz.</p>"""},
+<p>Hekim seçimiyle ilgili daha ayrıntılı bir rehberi <a href="ankarada-medikal-estetik-hekim-secimi.html">Ankara'da medikal estetik hekimi seçimi</a> yazısında bulabilirsiniz. Merak ettiğiniz diğer konular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne de göz atabilirsiniz. Bu yazı genel bilgilendirme amaçlıdır ve muayenenin yerini tutmaz; sorularınızı <a href="/#iletisim">iletişim formu</a> üzerinden iletebilirsiniz.</p>"""},
   ],
   "sss": [
     ("Sıvı yüz germe cildi gerçekten gerer mi?", "Hayır. Cilt kesilmez ve fazla deri alınmaz. Destek noktalarına hacim eklenerek dokular desteklenir; bu bazı kişilerde hafif bir kalkma etkisi yaratabilir ama cerrahi germeyle aynı değildir."),

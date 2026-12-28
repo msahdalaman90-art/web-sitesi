@@ -45,7 +45,7 @@ YAZI = {
 <li>Kısa aralıklarla "biraz daha" isteğine karşı temkinli olun.</li>
 <li>Birkaç yıl önceki fotoğraflarınızla bugünkü yüzünüzü karşılaştırın; hedef o yüze benzemek olmalı, başka bir yüze değil.</li>
 </ul>
-<p>Diğer sorular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne bakabilir, <a href="index.html#iletisim">iletişim</a> sayfasından bize ulaşabilirsiniz.</p>"""},
+<p>Diğer sorular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne bakabilir, <a href="/#iletisim">iletişim</a> sayfasından bize ulaşabilirsiniz.</p>"""},
   ],
   "sss": [
     ("Sıvı yüz germe yüzü şişirilmiş gösterir mi?", "Ölçülü ve yüzün bütününe göre planlandığında genellikle göstermez. Şişirilmiş görünüm çoğunlukla fazla ürün, yanlış bölge seçimi ya da kısa aralıklarla tekrarlanan uygulamalarla ilişkilidir."),

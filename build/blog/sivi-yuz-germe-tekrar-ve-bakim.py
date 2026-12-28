@@ -45,7 +45,7 @@ YAZI = {
 <li>Yüzünüzün yaşla birlikte değişmesinin doğal olduğunu, her değişikliğin dolguyla karşılanması gerekmediğini akılda tutun.</li>
 <li>Uygulamadan sonra ağrı, renk değişikliği ya da görme sorunu gibi acil belirtilerde beklemeden 112'yi arayın ya da acil servise başvurun; ayrıntılar <a href="dolgu-sonrasi-acil-belirtiler.html">dolgu sonrası acil belirtiler</a> yazısında.</li>
 </ul>
-<p>Ankara'da sıvı yüz germe sonrası bakımla ilgili sorularınız için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne bakabilir, aklınıza takılanları <a href="index.html#iletisim">iletişim formu</a> üzerinden iletebilirsiniz.</p>"""},
+<p>Ankara'da sıvı yüz germe sonrası bakımla ilgili sorularınız için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne bakabilir, aklınıza takılanları <a href="/#iletisim">iletişim formu</a> üzerinden iletebilirsiniz.</p>"""},
   ],
   "sss": [
     ("Sıvı yüz germeden sonra ne zaman tekrar yaptırmalıyım?", "Bunun sabit bir takvimi yoktur. Bakım kararı, kullanılan ürüne, bölgeye ve yüzün o günkü durumuna göre yapılan yeni bir değerlendirmeyle verilir."),

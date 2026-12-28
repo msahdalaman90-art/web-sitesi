@@ -55,7 +55,7 @@ YAZI = {
 <li>Bu bölgenin damar açısından risk düzeyi nedir?</li>
 <li>Bir sorun olursa size nasıl ulaşabilirim?</li>
 </ul>
-<p>"Bizde kanül kullanılıyor, hiç risk yok" gibi kesin ifadelere temkinle yaklaşın; dürüst bir yanıt, riskin azaltılabileceğini ama sıfırlanamayacağını söyler. Hekim seçimiyle ilgili önerileri <a href="ankarada-medikal-estetik-hekim-secimi.html">Ankara'da medikal estetik hekimi seçimi</a> yazısında topladım. Diğer sorular için <a href="sik-sorulan-sorular.html#dolgu">dolgu sık sorulan sorular</a> bölümüne bakabilir, <a href="index.html#iletisim">iletişim</a> sayfasından bize ulaşabilirsiniz.</p>"""},
+<p>"Bizde kanül kullanılıyor, hiç risk yok" gibi kesin ifadelere temkinle yaklaşın; dürüst bir yanıt, riskin azaltılabileceğini ama sıfırlanamayacağını söyler. Hekim seçimiyle ilgili önerileri <a href="ankarada-medikal-estetik-hekim-secimi.html">Ankara'da medikal estetik hekimi seçimi</a> yazısında topladım. Diğer sorular için <a href="sik-sorulan-sorular.html#dolgu">dolgu sık sorulan sorular</a> bölümüne bakabilir, <a href="/#iletisim">iletişim</a> sayfasından bize ulaşabilirsiniz.</p>"""},
   ],
   "sss": [
     ("Kanülle yapılan dolgu risksiz midir?", "Hayır. Büyük bir çalışmada kanülle damar tıkanıklığı oranı iğneye göre daha düşük bulunmuştur, ancak kanülle de tıkanıklık bildirilmiştir. Kılavuzlar kanülün otomatik olarak güvenli kabul edilmemesi gerektiğini vurgular."),

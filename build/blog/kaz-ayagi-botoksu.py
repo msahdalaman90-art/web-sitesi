@@ -57,7 +57,7 @@ YAZI = {
 </ul>
 <p>İlk birkaç gün etkinin iki tarafta farklı hızlarda başlaması normal olabilir; asimetri hakkında yorum yapmak için iki haftalık süreyi beklemek daha doğrudur.</p>"""},
     {"h2": "Kısacası", "html": """<p>Kaz ayağı botoksu, gülerken belirginleşen göz kenarı çizgilerini yumuşatmak için iyi bilinen bir yöntemdir. Doğal sonucun anahtarı, gülüşün sıcaklığını koruyan ölçülü bir doz ve doğru yerleşimdir. Derin çizgilerde, cilt incelmesinde ya da göz altı çukurluğunda ise başka yaklaşımlar gerekebilir.</p>
-<p>Alın ve kaş bölgesi için <a href="alin-botoksu-dogal-sonuc.html">alın botoksu ve doğal sonuç</a> yazısına, uygulama öncesi için <a href="botoks-yaptirmadan-once-sorulacak-sorular.html">botoks yaptırmadan önce sorulacak sorular</a> yazısına ve <a href="sik-sorulan-sorular.html#botoks">botoks SSS</a> bölümüne bakabilirsiniz. Sorularınızı <a href="index.html#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
+<p>Alın ve kaş bölgesi için <a href="alin-botoksu-dogal-sonuc.html">alın botoksu ve doğal sonuç</a> yazısına, uygulama öncesi için <a href="botoks-yaptirmadan-once-sorulacak-sorular.html">botoks yaptırmadan önce sorulacak sorular</a> yazısına ve <a href="sik-sorulan-sorular.html#botoks">botoks SSS</a> bölümüne bakabilirsiniz. Sorularınızı <a href="/#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
   ],
   "sss": [
     ("Kaz ayağı botoksu gülüşümü dondurur mu?", "Ölçülü dozda ve doğru yerleşimle amaç çizgileri yumuşatırken göz kenarındaki doğal hareketi bir miktar korumaktır. Fazla doz ya da çok aşağıya yapılan uygulama gülüşte geçici değişikliğe yol açabilir."),

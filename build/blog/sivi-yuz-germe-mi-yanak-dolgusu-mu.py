@@ -53,7 +53,7 @@ YAZI = {
 <li>Daha önce tek bölgeye uygulama yaptırdım mı, sonuçtan memnun kaldım mı?</li>
 <li>Kademeli ve ölçülü bir değişimi mi tercih ediyorum?</li>
 </ul>
-<p>Sıvı yüz germenin genel çerçevesi için <a href="sivi-yuz-germe-nedir-kimlere-uygun.html">sıvı yüz germe nedir, kimlere uygun</a> yazısına, diğer sorular için <a href="sik-sorulan-sorular.html#dolgu">dolgu SSS</a> bölümüne bakabilirsiniz. Sorularınızı <a href="index.html#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
+<p>Sıvı yüz germenin genel çerçevesi için <a href="sivi-yuz-germe-nedir-kimlere-uygun.html">sıvı yüz germe nedir, kimlere uygun</a> yazısına, diğer sorular için <a href="sik-sorulan-sorular.html#dolgu">dolgu SSS</a> bölümüne bakabilirsiniz. Sorularınızı <a href="/#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
   ],
   "sss": [
     ("Yanak dolgusu ile sıvı yüz germede aynı ürün mü kullanılır?", "Çoğu zaman evet; her ikisinde de genellikle hyaluronik asit dolgular kullanılır. Fark, tek bir bölgenin mi yoksa yüzün bütün olarak mı planlandığıdır."),

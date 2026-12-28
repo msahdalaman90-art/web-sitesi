@@ -54,7 +54,7 @@ YAZI = {
 <li>Sonuçlar kişiden kişiye ve kullanılan karışıma göre çok değişir.</li>
 <li>Kür bittikten sonra etki zamanla azalabilir; androgenetik dökülme ilerleyici bir süreçtir.</li>
 </ul>
-<p>Mezoterapi düşünüyorsanız, hangi karışımın kullanılacağını ve bu karışım için hangi kanıtın bulunduğunu sormanızı öneririm. Diğer sorular için <a href="sik-sorulan-sorular.html#mezoterapi">mezoterapi sık sorulan sorular</a> bölümüne bakabilir, <a href="index.html#iletisim">iletişim</a> sayfasından bize yazabilirsiniz.</p>"""},
+<p>Mezoterapi düşünüyorsanız, hangi karışımın kullanılacağını ve bu karışım için hangi kanıtın bulunduğunu sormanızı öneririm. Diğer sorular için <a href="sik-sorulan-sorular.html#mezoterapi">mezoterapi sık sorulan sorular</a> bölümüne bakabilir, <a href="/#iletisim">iletişim</a> sayfasından bize yazabilirsiniz.</p>"""},
   ],
   "sss": [
     ("Saç mezoterapisi dökülmeyi durdurur mu?", "Bazı kişilerde, özellikle örüntülü saç dökülmesinde destekleyici olabilir; ancak dökülmenin nedenini tedavi etmez. Kanıtlar küçük çalışmalara dayanır ve sonuçlar kişiden kişiye değişir."),

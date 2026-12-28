@@ -79,7 +79,7 @@ YAZI = {
 <li>Birkaç haftadan uzun süren, büyüyen ya da ağrılı bir sertlik</li>
 <li>Haftalar sonra, örneğin bir grip ya da diş enfeksiyonu sonrasında ortaya çıkan <a href="sozluk.html#gecikmis-sislik">gecikmiş şişlik</a></li>
 </ul>
-<p>Sık sorulan diğer sorular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne bakabilir, sorularınızı <a href="index.html#iletisim">iletişim formu</a> üzerinden iletebilirsiniz. Bu yazı genel bilgilendirme amaçlıdır ve muayenenin yerini tutmaz.</p>"""},
+<p>Sık sorulan diğer sorular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne bakabilir, sorularınızı <a href="/#iletisim">iletişim formu</a> üzerinden iletebilirsiniz. Bu yazı genel bilgilendirme amaçlıdır ve muayenenin yerini tutmaz.</p>"""},
   ],
   "sss": [
     ("Sıvı yüz germeden sonra ertesi gün işe gidebilir miyim?", "Çoğu kişi kısa sürede günlük hayatına döner; ancak birden fazla bölge yapıldığında şişlik ve morarma birkaç gün görünür olabilir. Önemli bir etkinliğiniz varsa işlemi ona göre planlamanız önerilir."),

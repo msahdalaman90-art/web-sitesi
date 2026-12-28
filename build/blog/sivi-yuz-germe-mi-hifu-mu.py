@@ -50,7 +50,7 @@ YAZI = {
 <li><strong>Her ikisi de varsa:</strong> Kademeli, birleşik bir plan.</li>
 <li><strong>Belirgin deri fazlalığı ve ileri sarkma varsa:</strong> İki yöntem de sınırlı kalır; cerrahi değerlendirme önerilir.</li>
 </ul>
-<p>Sorularınız için <a href="sik-sorulan-sorular.html#hifu">HIFU sık sorulan sorular</a> ve <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümlerine bakabilir, <a href="index.html#iletisim">iletişim</a> sayfasından bize ulaşabilirsiniz.</p>"""},
+<p>Sorularınız için <a href="sik-sorulan-sorular.html#hifu">HIFU sık sorulan sorular</a> ve <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümlerine bakabilir, <a href="/#iletisim">iletişim</a> sayfasından bize ulaşabilirsiniz.</p>"""},
   ],
   "sss": [
     ("HIFU sıvı yüz germenin yerini tutar mı?", "Hayır. HIFU hacim eklemez; gevşemiş dokuda hafif sıkılaşma sağlamayı amaçlar. Hacim kaybına bağlı çöküklükte dolgu temelli bir plan daha uygundur. İkisi farklı sorunlara yöneliktir."),

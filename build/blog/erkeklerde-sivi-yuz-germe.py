@@ -59,7 +59,7 @@ YAZI = {
 <li>Botoks için miyastenia gravis gibi kas ve sinir iletimi hastalığı olanlar</li>
 </ul>"""},
     {"h2": "Kısacası", "html": """<p>Erkeklerde sıvı yüz germenin amacı yüzü değiştirmek değil, yorgun görünümü azaltırken maskülen hatları korumaktır. Bunun için erkek yüzünün anatomisini dikkate alan, ölçülü ve kademeli bir plan önemlidir.</p>
-<p>Sıvı yüz germenin genel çerçevesi için <a href="sivi-yuz-germe-nedir-kimlere-uygun.html">sıvı yüz germe nedir, kimlere uygun</a> yazısına, diğer sorular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe SSS</a> bölümüne bakabilirsiniz. Sorularınızı <a href="index.html#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
+<p>Sıvı yüz germenin genel çerçevesi için <a href="sivi-yuz-germe-nedir-kimlere-uygun.html">sıvı yüz germe nedir, kimlere uygun</a> yazısına, diğer sorular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe SSS</a> bölümüne bakabilirsiniz. Sorularınızı <a href="/#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
   ],
   "sss": [
     ("Erkeklerde sıvı yüz germe yüzü kadınsı gösterir mi?", "Yüzün orta ve ön bölümüne fazla hacim eklemek ya da kaşları kaldıracak şekilde botoks uygulamak feminen bir görünüme yol açabilir. Erkek anatomisine uygun, ölçülü bir planla bu risk azaltılmaya çalışılır."),

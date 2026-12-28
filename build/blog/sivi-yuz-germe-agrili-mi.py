@@ -54,7 +54,7 @@ YAZI = {
 </ul>
 <p>Bu belirtilerde hemen 112'yi arayın ya da en yakın acil servise başvurun. Lidokainli ürünlerin bu tür bir ağrıyı bir süre maskeleyebileceğini de akılda tutmak gerekir; bu nedenle renk değişikliği gibi diğer belirtiler de aynı önemi taşır. Ayrıntılar için <a href="dolgu-sonrasi-acil-belirtiler.html">dolgu sonrası acil belirtiler</a> yazısına bakabilirsiniz.</p>"""},
     {"h2": "Kısacası", "html": """<p>Sıvı yüz germe çoğu kişi için katlanılabilir bir işlemdir; lidokainli ürünler, uyuşturucu krem ve uygun teknikle rahatsızlık önemli ölçüde azaltılabilir. Yine de beklenmedik şiddette ağrı her zaman ciddiye alınmalıdır. Ağrı korkusu nedeniyle karar vermekte zorlanıyorsanız, önce yalnızca muayene ve planlama için görüşüp uygulamayı daha sonraya bırakmak da tamamen makul bir yoldur.</p>
-<p>Diğer sorular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe SSS</a> bölümüne ve <a href="dolgu.html#sss">dolgu sık sorulan sorular</a> kısmına göz atabilirsiniz. Merak ettiklerinizi <a href="index.html#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
+<p>Diğer sorular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe SSS</a> bölümüne ve <a href="dolgu.html#sss">dolgu sık sorulan sorular</a> kısmına göz atabilirsiniz. Merak ettiklerinizi <a href="/#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
   ],
   "sss": [
     ("Sıvı yüz germe için genel anestezi gerekir mi?", "Hayır. Genellikle ürünün içindeki lidokain, uyuşturucu krem ve gerekirse bölgesel uyuşturma yeterlidir. İşlem sırasında uyanıksınız ve iletişim kurabilirsiniz."),

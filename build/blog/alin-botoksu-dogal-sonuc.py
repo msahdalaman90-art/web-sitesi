@@ -49,7 +49,7 @@ YAZI = {
 <li>İlk 4 saat uzanmamanız ve bölgeye masaj yapmamanız önerilir.</li>
 <li>Etki birkaç gün ile iki hafta içinde oturur; kontrol için yaklaşık iki hafta sonrası uygundur.</li>
 </ul>
-<p>Çok seyrek olarak yutma, konuşma ya da nefes almada güçlük gelişirse bu acil bir durumdur; 112'yi arayın ya da en yakın acil servise başvurun. Uygulamadan önce sorulabilecek sorular için <a href="botoks-yaptirmadan-once-sorulacak-sorular.html">botoks yaptırmadan önce sorulacak sorular</a> yazısına, diğer merak edilenler için <a href="sik-sorulan-sorular.html#botoks">botoks SSS</a> bölümüne bakabilirsiniz. Sorularınızı <a href="index.html#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
+<p>Çok seyrek olarak yutma, konuşma ya da nefes almada güçlük gelişirse bu acil bir durumdur; 112'yi arayın ya da en yakın acil servise başvurun. Uygulamadan önce sorulabilecek sorular için <a href="botoks-yaptirmadan-once-sorulacak-sorular.html">botoks yaptırmadan önce sorulacak sorular</a> yazısına, diğer merak edilenler için <a href="sik-sorulan-sorular.html#botoks">botoks SSS</a> bölümüne bakabilirsiniz. Sorularınızı <a href="/#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
   ],
   "sss": [
     ("Alın botoksundan sonra kaşlarımı kaldırabilir miyim?", "Doz ve dağılıma bağlıdır. Doğal sonuç hedeflendiğinde çizgiler yumuşarken kaşlar genellikle bir miktar hareket edebilir. Tamamen hareketsiz bir alın çoğu kişi için hedef değildir."),

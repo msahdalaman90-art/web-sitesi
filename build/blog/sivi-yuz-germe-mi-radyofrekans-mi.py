@@ -50,7 +50,7 @@ YAZI = {
 <li><strong>Akne izi ve gözenek sorunu olanlar:</strong> Mikroiğneli radyofrekans gibi cilt yenileyici yöntemler</li>
 <li><strong>Belirgin deri fazlalığı olanlar:</strong> Her iki yöntem de sınırlı kalır; cerrahi değerlendirme</li>
 </ul>
-<p>Sorularınız için <a href="sik-sorulan-sorular.html#radyofrekans">radyofrekans sık sorulan sorular</a> bölümüne bakabilir, Ankara'da yüz yüze değerlendirme için <a href="index.html#iletisim">iletişim</a> sayfasından bize ulaşabilirsiniz.</p>"""},
+<p>Sorularınız için <a href="sik-sorulan-sorular.html#radyofrekans">radyofrekans sık sorulan sorular</a> bölümüne bakabilir, Ankara'da yüz yüze değerlendirme için <a href="/#iletisim">iletişim</a> sayfasından bize ulaşabilirsiniz.</p>"""},
   ],
   "sss": [
     ("Radyofrekans yüzdeki çökmeyi düzeltir mi?", "Hayır. Radyofrekans hacim eklemez; cildi ısıtarak kolajen üretimini uyarır ve hafif sıkılaşma sağlamayı amaçlar. Hacim kaybına bağlı çöküklükte dolgu temelli bir plan daha uygundur."),

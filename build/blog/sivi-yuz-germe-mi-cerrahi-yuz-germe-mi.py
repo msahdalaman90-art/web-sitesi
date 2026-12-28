@@ -70,7 +70,7 @@ YAZI = {
 <li>Sağlık durumum ameliyata uygun mu?</li>
 <li>Beklentim gerçekçi mi?</li>
 </ul>
-<p>Bu soruların cevabı kişiden kişiye değişir. Muayene, cevapları birlikte netleştirmek için en uygun ortamdır. Sıvı yüz germe ile ilgili sık sorulan sorulara <a href="sik-sorulan-sorular.html#sivi-yuz-germe">buradan</a> ulaşabilir, sorularınızı <a href="index.html#iletisim">iletişim formu</a> üzerinden iletebilirsiniz. Bu yazı genel bilgilendirme amaçlıdır ve muayenenin yerini tutmaz.</p>"""},
+<p>Bu soruların cevabı kişiden kişiye değişir. Muayene, cevapları birlikte netleştirmek için en uygun ortamdır. Sıvı yüz germe ile ilgili sık sorulan sorulara <a href="sik-sorulan-sorular.html#sivi-yuz-germe">buradan</a> ulaşabilir, sorularınızı <a href="/#iletisim">iletişim formu</a> üzerinden iletebilirsiniz. Bu yazı genel bilgilendirme amaçlıdır ve muayenenin yerini tutmaz.</p>"""},
   ],
   "sss": [
     ("Sıvı yüz germe cerrahi yüz germenin yerini tutar mı?", "Belirgin deri fazlalığı ve ileri sarkmada tutmaz. Sıvı yüz germe hacim ekleyerek destek sağlar; fazla deriyi almaz ve sonucu daha sınırlı ve geçicidir."),

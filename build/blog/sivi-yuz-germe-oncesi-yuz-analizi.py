@@ -55,7 +55,7 @@ YAZI = {
 <li>Hangi amaçla kullanılacakları, nerede ve nasıl saklanacakları size açıklanmalıdır.</li>
 <li>Tanıtım ya da paylaşım amacıyla kullanılmaları ayrı bir izne bağlıdır; bu izni vermeme hakkınız vardır.</li>
 </ul>
-<p>Ankara'da sıvı yüz germe öncesi analizle ilgili diğer sorular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne bakabilir, aklınıza takılanları <a href="index.html#iletisim">iletişim formu</a> üzerinden iletebilirsiniz.</p>"""},
+<p>Ankara'da sıvı yüz germe öncesi analizle ilgili diğer sorular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne bakabilir, aklınıza takılanları <a href="/#iletisim">iletişim formu</a> üzerinden iletebilirsiniz.</p>"""},
   ],
   "sss": [
     ("Yüz analizi ne kadar sürer?", "Süre kişiye göre değişir. Sağlık geçmişinin konuşulması, yüzün dururken ve hareket halinde incelenmesi, fotoğraf çekimi ve beklentilerin konuşulması için yeterli zaman ayrılması önemlidir."),

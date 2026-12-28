@@ -51,7 +51,7 @@ YAZI = {
 <li>Uçuk benzeri küçük, ağrılı kabarcıklar</li>
 <li>Beklenenden uzun süren ya da artan koyulaşma</li>
 </ul>
-<p>Akne izlerinde peeling ile mikroiğnelemenin birlikte kullanımını <a href="dermapen-ve-akne-izleri.html">dermapen ve akne izleri</a> yazısında anlattım. Ankara'da kış aylarında peeling planlıyorsanız, diğer sorular için <a href="sik-sorulan-sorular.html#kimyasal-peeling">kimyasal peeling sık sorulan sorular</a> bölümüne bakabilir, sorularınızı <a href="index.html#iletisim">iletişim formu</a> üzerinden iletebilirsiniz.</p>"""},
+<p>Akne izlerinde peeling ile mikroiğnelemenin birlikte kullanımını <a href="dermapen-ve-akne-izleri.html">dermapen ve akne izleri</a> yazısında anlattım. Ankara'da kış aylarında peeling planlıyorsanız, diğer sorular için <a href="sik-sorulan-sorular.html#kimyasal-peeling">kimyasal peeling sık sorulan sorular</a> bölümüne bakabilir, sorularınızı <a href="/#iletisim">iletişim formu</a> üzerinden iletebilirsiniz.</p>"""},
   ],
   "sss": [
     ("Kimyasal peeling sadece kışın mı yapılır?", "Hayır. Peeling yılın her döneminde yapılabilir. Kış, güneşe maruz kalma süresi genellikle daha kısa olduğu için sıkça tercih edilir; ancak hangi mevsimde olursa olsun güneş koruması gerekir."),

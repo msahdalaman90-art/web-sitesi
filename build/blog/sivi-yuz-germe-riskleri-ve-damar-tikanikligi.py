@@ -54,7 +54,7 @@ YAZI = {
 <li>İşlemden sonra hekiminize mesai dışında nasıl ulaşacağınızı öğrenin.</li>
 <li>İnternetten dolgu almayın, kendi kendinize uygulamayın.</li>
 </ul>
-<p>Hekim seçerken nelere dikkat edebileceğinizi <a href="ankarada-medikal-estetik-hekim-secimi.html">Ankara'da medikal estetik hekimi seçimi</a> yazısında topladım. Diğer sorularınız için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne bakabilir, <a href="index.html#iletisim">iletişim</a> sayfasından bize yazabilirsiniz.</p>"""},
+<p>Hekim seçerken nelere dikkat edebileceğinizi <a href="ankarada-medikal-estetik-hekim-secimi.html">Ankara'da medikal estetik hekimi seçimi</a> yazısında topladım. Diğer sorularınız için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne bakabilir, <a href="/#iletisim">iletişim</a> sayfasından bize yazabilirsiniz.</p>"""},
   ],
   "sss": [
     ("Sıvı yüz germede damar tıkanıklığı ne kadar sık görülür?", "Seyrektir. Geniş bir geriye dönük çalışmada ortalama birkaç bin şırınga uygulamada bir olgu bildirilmiştir. Ancak deneyimli hekimlerde bile görülebildiği için önlemler ve acil plan her zaman önemlidir."),

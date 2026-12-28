@@ -57,7 +57,7 @@ YAZI = {
 </ul>
 <p>Uzun vadeli bakım planını <a href="sivi-yuz-germe-tekrar-ve-bakim.html">sıvı yüz germede tekrar ve bakım</a> yazısında ayrıca anlatacağım.</p>"""},
     {"h2": "Kısa bir hatırlatma ve acil belirtiler", "html": """<p>Ürünün kalıcılığı kadar güvenliği de önemlidir. Kalıcı dolgular, sorun çıktığında çıkarılması zor olduğu için sıvı yüz germede genellikle tercih edilmez. Hyaluronik asit dolguların bir avantajı, gerektiğinde <a href="sozluk.html#hyaluronidaz">hyalüronidaz</a> ile eritilebilmesidir.</p>
-<p>Uygulama sonrasında şiddetli ağrı, ciltte solukluk ya da morumsu renk değişikliği veya görme bozukluğu olursa beklemeden 112'yi arayın ya da en yakın acil servise başvurun. Ayrıntılar için <a href="dolgu-sonrasi-acil-belirtiler.html">dolgu sonrası acil belirtiler</a> yazısına, diğer sorular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe SSS</a> bölümüne bakabilirsiniz. Sorularınızı <a href="index.html#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
+<p>Uygulama sonrasında şiddetli ağrı, ciltte solukluk ya da morumsu renk değişikliği veya görme bozukluğu olursa beklemeden 112'yi arayın ya da en yakın acil servise başvurun. Ayrıntılar için <a href="dolgu-sonrasi-acil-belirtiler.html">dolgu sonrası acil belirtiler</a> yazısına, diğer sorular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe SSS</a> bölümüne bakabilirsiniz. Sorularınızı <a href="/#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
   ],
   "sss": [
     ("Sıvı yüz germe kaç yıl kalıcı?", "Kalıcı değildir. Hyaluronik asit dolgular bölgeye göre genellikle yaklaşık 6 ila 18 ay, kolajen uyarıcı ürünler yaklaşık 1 ila 2 yıl, botoks ise yaklaşık 3 ila 4 ay etkilidir. Süreler kişiden kişiye değişir."),

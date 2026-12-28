@@ -66,7 +66,7 @@ YAZI = {
 <li>Kullanılacak ürün ruhsatlı mı, ambalajı açılmamış mı?</li>
 <li>Daha önce yaptırdığım dolgular plana nasıl etki eder?</li>
 </ul>
-<p>Daha önce hangi ürünü yaptırdığınızı bilmiyorsanız bunu da söyleyin; bu bilgi plan açısından önemlidir. Sıvı yüz germenin genel çerçevesi için <a href="sivi-yuz-germe-nedir-kimlere-uygun.html">sıvı yüz germe nedir, kimlere uygun</a> yazısına, ürünlerle ilgili diğer sorular için <a href="sik-sorulan-sorular.html#kolajen-asisi">kolajen aşısı</a> ve <a href="dolgu.html#sss">dolgu</a> sık sorulan sorularına bakabilirsiniz. Bu yazı genel bilgilendirme amaçlıdır; sorularınızı <a href="index.html#iletisim">iletişim formu</a> üzerinden iletebilirsiniz.</p>"""},
+<p>Daha önce hangi ürünü yaptırdığınızı bilmiyorsanız bunu da söyleyin; bu bilgi plan açısından önemlidir. Sıvı yüz germenin genel çerçevesi için <a href="sivi-yuz-germe-nedir-kimlere-uygun.html">sıvı yüz germe nedir, kimlere uygun</a> yazısına, ürünlerle ilgili diğer sorular için <a href="sik-sorulan-sorular.html#kolajen-asisi">kolajen aşısı</a> ve <a href="dolgu.html#sss">dolgu</a> sık sorulan sorularına bakabilirsiniz. Bu yazı genel bilgilendirme amaçlıdır; sorularınızı <a href="/#iletisim">iletişim formu</a> üzerinden iletebilirsiniz.</p>"""},
   ],
   "sss": [
     ("Sıvı yüz germede en sık hangi ürün kullanılır?", "Temel olarak hyaluronik asit dolgular kullanılır. Uygun kişilerde cilt kalitesi ya da yaygın hacim kaybı için CaHA veya PLLA gibi kolajen uyarıcı ürünler plana eklenebilir."),

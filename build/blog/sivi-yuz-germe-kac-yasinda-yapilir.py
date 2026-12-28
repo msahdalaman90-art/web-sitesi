@@ -53,7 +53,7 @@ YAZI = {
 </ul>
 <p>Çok seyrek ama ciddi bir risk her yaşta aynıdır: ürünün bir damarı tıkaması (<a href="sozluk.html#damar-tikanikligi-vaskuler-okluzyon">damar tıkanıklığı</a>). Uygulama sırasında ya da sonrasında şiddetli ağrı, ciltte solukluk ya da morumsu renk değişikliği, görme bozukluğu olursa beklemeden 112'yi arayın ya da en yakın acil servise başvurun. Ayrıntılar <a href="dolgu-sonrasi-acil-belirtiler.html">dolgu sonrası acil belirtiler</a> yazısında.</p>"""},
     {"h2": "Kısacası: yaşınızı değil, yüzünüzü konuşun", "html": """<p>Sıvı yüz germe kararı, doğum tarihinden çok yüzdeki bulgulara, sağlık durumunuza ve beklentilerinize göre verilmelidir. Bazen otuzlu yaşlarda tek bir bölgeye küçük bir dokunuş, bazen ellili yaşlarda kademeli bir plan, bazen de hiç uygulama yapmamak en doğru yanıttır.</p>
-<p>Yöntemin genel çerçevesi için <a href="sivi-yuz-germe-nedir-kimlere-uygun.html">sıvı yüz germe nedir, kimlere uygun</a> yazısına, sık sorulan sorular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe SSS</a> bölümüne göz atabilirsiniz. Aklınızdaki soruları <a href="index.html#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
+<p>Yöntemin genel çerçevesi için <a href="sivi-yuz-germe-nedir-kimlere-uygun.html">sıvı yüz germe nedir, kimlere uygun</a> yazısına, sık sorulan sorular için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe SSS</a> bölümüne göz atabilirsiniz. Aklınızdaki soruları <a href="/#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
   ],
   "sss": [
     ("Sıvı yüz germe için en uygun yaş kaçtır?", "Tıbben tanımlanmış tek bir ideal yaş yoktur. Belirleyici olan yüzdeki hacim kaybının, sarkmanın ve cilt kalitesinin durumu ile kişinin sağlık durumu ve beklentisidir."),

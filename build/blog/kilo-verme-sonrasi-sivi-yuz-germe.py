@@ -44,7 +44,7 @@ YAZI = {
 <li>Yeterli protein almak ve dengeli beslenmek</li>
 <li>Her gün güneş koruyucu kullanmak; çünkü güneş hasarı cildin esnekliğini daha da azaltır</li>
 </ul>
-<p>Uygulamadan sonra şiddetli ağrı, ciltte solukluk ya da morumsu renk değişikliği veya görme bozukluğu olursa beklemeden 112'yi arayın ya da acil servise başvurun. Ankara'da kilo kaybı sonrası yüz değişiklikleriyle ilgili sorularınız için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne bakabilir, sorularınızı <a href="index.html#iletisim">iletişim formu</a> üzerinden iletebilirsiniz.</p>"""},
+<p>Uygulamadan sonra şiddetli ağrı, ciltte solukluk ya da morumsu renk değişikliği veya görme bozukluğu olursa beklemeden 112'yi arayın ya da acil servise başvurun. Ankara'da kilo kaybı sonrası yüz değişiklikleriyle ilgili sorularınız için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne bakabilir, sorularınızı <a href="/#iletisim">iletişim formu</a> üzerinden iletebilirsiniz.</p>"""},
   ],
   "sss": [
     ("\"Ozempic yüzü\" ilaca özgü bir yan etki mi?", "Hayır. Bu ifade tıbbi bir terim değildir. Yüzdeki çökme ve sarkma, ilaçla, cerrahiyle ya da diyetle olsun, hızlı ve fazla kilo kaybından sonra görülebilir."),

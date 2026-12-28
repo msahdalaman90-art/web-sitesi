@@ -55,7 +55,7 @@ YAZI = {
 </ul>
 <p>Kullandığınız tüm ilaçları ve daha önceki botoks uygulamalarınızı hekiminize söylemeniz önemlidir. Uygulamadan önce sorulabilecek sorular için <a href="botoks-yaptirmadan-once-sorulacak-sorular.html">botoks yaptırmadan önce sorulacak sorular</a> yazısına bakabilirsiniz.</p>"""},
     {"h2": "Kısacası", "html": """<p>Masseter botoksu, diş sıkmaya bağlı ağrı ve yükü bazı kişilerde azaltabilir ve kas kaynaklı alt yüz genişliğinde incelme sağlayabilir. Ancak sıkmanın nedenini tedavi etmez; diş, çene eklemi, uyku ve ilaç gibi etkenlerin ayrıca ele alınması gerekir. En sağlıklı yaklaşım çoğu zaman diş hekimiyle birlikte yürütülen bir plandır.</p>
-<p>Daha fazla bilgi için <a href="masseter-botoksu.html#sss">masseter botoksu sık sorulan sorular</a> ve <a href="sik-sorulan-sorular.html#masseter-botoksu">SSS</a> bölümüne, erkeklerde alt yüz planlaması için <a href="erkeklerde-sivi-yuz-germe.html">erkeklerde sıvı yüz germe</a> yazısına bakabilirsiniz. Sorularınızı <a href="index.html#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
+<p>Daha fazla bilgi için <a href="masseter-botoksu.html#sss">masseter botoksu sık sorulan sorular</a> ve <a href="sik-sorulan-sorular.html#masseter-botoksu">SSS</a> bölümüne, erkeklerde alt yüz planlaması için <a href="erkeklerde-sivi-yuz-germe.html">erkeklerde sıvı yüz germe</a> yazısına bakabilirsiniz. Sorularınızı <a href="/#iletisim">iletişim</a> sayfasından iletebilirsiniz.</p>"""},
   ],
   "sss": [
     ("Masseter botoksu diş sıkmayı tamamen geçirir mi?", "Hayır. Kasın gücünü geçici olarak azaltarak sıkmanın yol açtığı ağrı ve yükü hafifletebilir, ancak sıkma alışkanlığını ve nedenini ortadan kaldırmaz."),

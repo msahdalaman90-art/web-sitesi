@@ -49,7 +49,7 @@ YAZI = {
 <li>Kontrolsüz diyabet ya da yara iyileşmesi sorunları</li>
 </ul>
 <p>En sık yan etkiler 1 ila 3 gün süren kızarıklık, hafif şişlik ve kuruluktur. Seyrek olarak enfeksiyon, akne alevlenmesi ya da koyulaşma görülebilir. Tam ve arkadaşlarının derlemesinde, alın ve şakak gibi kemiğe yakın ince bölgelerde iz oluşumu bildirildiği ve bu bölgelerde daha dikkatli olunması gerektiği de not edilir.</p>
-<p>Uygulamadan sonra ilk gün makyaj yapılmaması, birkaç gün aktif içerikli ürünlere ara verilmesi ve düzenli güneş koruyucu kullanılması önerilir. Güneş korumasının neden bu kadar önemli olduğunu <a href="estetik-uygulamalarda-gunes-korumasi.html">estetik uygulamalarda güneş koruması</a> yazısında anlattım. Diğer sorular için <a href="dermapen.html#sss">dermapen sık sorulan sorular</a> bölümüne bakabilir, sorularınızı <a href="index.html#iletisim">iletişim formu</a> üzerinden iletebilirsiniz.</p>"""},
+<p>Uygulamadan sonra ilk gün makyaj yapılmaması, birkaç gün aktif içerikli ürünlere ara verilmesi ve düzenli güneş koruyucu kullanılması önerilir. Güneş korumasının neden bu kadar önemli olduğunu <a href="estetik-uygulamalarda-gunes-korumasi.html">estetik uygulamalarda güneş koruması</a> yazısında anlattım. Diğer sorular için <a href="dermapen.html#sss">dermapen sık sorulan sorular</a> bölümüne bakabilir, sorularınızı <a href="/#iletisim">iletişim formu</a> üzerinden iletebilirsiniz.</p>"""},
   ],
   "sss": [
     ("Dermapen akne izlerini tamamen yok eder mi?", "Hayır. Dermapen akne izlerinin belirginliğini azaltmayı amaçlar; izlerin tamamen kaybolması beklenmez. İyileşmenin derecesi iz tipine ve kişinin cilt yanıtına göre değişir."),

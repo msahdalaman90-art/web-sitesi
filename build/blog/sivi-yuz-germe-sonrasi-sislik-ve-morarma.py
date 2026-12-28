@@ -51,7 +51,7 @@ YAZI = {
 </ul>
 <p>Bu ayrımı evde kesin olarak yapmak her zaman mümkün değildir. Emin değilseniz fotoğraf çekip saatini not edin ve beklemeden hekiminize ulaşın. Gereksiz bir telefon, geç kalınmış bir müdahaleden her zaman iyidir.</p>"""},
     {"h2": "Kontrol muayenesi ve sabır", "html": """<p>Şişlik indikçe yüzün görünümü de değişir. İlk günlerde "fazla olmuş" ya da "asimetrik" görünen bir alan, iki hafta sonra dengeye gelebilir. Bu nedenle erken dönemde ek uygulama yapılmaz; <a href="sozluk.html#kontrol-muayenesi">kontrol muayenesinde</a> sonuç birlikte değerlendirilir.</p>
-<p>Önemli bir etkinlik, düğün ya da fotoğraf çekimi planlıyorsanız, işlemi en az iki üç hafta öncesine almak akıllıca olur. Sorularınız için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne bakabilir, <a href="index.html#iletisim">iletişim</a> sayfasından bize ulaşabilirsiniz. Ankara dışından gelen ve kontrole kolayca dönemeyecek olanların, iletişim kanallarını işlemden önce netleştirmesini öneririm.</p>"""},
+<p>Önemli bir etkinlik, düğün ya da fotoğraf çekimi planlıyorsanız, işlemi en az iki üç hafta öncesine almak akıllıca olur. Sorularınız için <a href="sik-sorulan-sorular.html#sivi-yuz-germe">sıvı yüz germe sık sorulan sorular</a> bölümüne bakabilir, <a href="/#iletisim">iletişim</a> sayfasından bize ulaşabilirsiniz. Ankara dışından gelen ve kontrole kolayca dönemeyecek olanların, iletişim kanallarını işlemden önce netleştirmesini öneririm.</p>"""},
   ],
   "sss": [
     ("Sıvı yüz germe sonrası şişlik ne kadar sürer?", "Şişlik çoğunlukla ilk 1–3 gün en belirgindir, ilk hafta içinde belirgin biçimde azalır ve büyük kısmı iki hafta içinde iner. Dudak ve göz çevresinde biraz daha uzun sürebilir."),

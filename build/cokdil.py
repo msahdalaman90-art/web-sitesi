@@ -37,9 +37,8 @@ def _head(L, title, desc, yol, tr_yol, ld=()):
 <meta property="og:image" content="{SITE}/img/hero.jpg">
 <meta name="theme-color" content="#0a1020">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="preload" href="/img/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/img/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v={VER_CSS}">
 {ldh}</head>
 <body>

@@ -4,7 +4,7 @@
 TEDAVILER = [
 {
  "slug": "botoks", "grup": "Enjeksiyon uygulamaları", "ad": "Botoks",
- "baslik": "Botoks Ankara: Nedir, Ne Kadar Kalıcı, Yan Etkileri",
+ "baslik": "Ankara Botoks: Nedir, Ne Kadar Kalıcı, Yan Etkileri",
  "aciklama": "Botoks nedir, etkisi ne zaman başlar ve ne kadar sürer, kimlere uygun değildir, yan etkileri nelerdir? Ankara'da hekim tarafından hazırlanan rehber.",
  "ozet": "Mimik kaslarını geçici olarak gevşeterek alın, kaş arası ve göz kenarı çizgilerini yumuşatır.",
  "etki": "Birkaç gün ile iki hafta içinde", "sure": "Çoğu kişide 3 ila 4 ay", "yapamaz": "Sarkma ve hacim kaybını düzeltmez",
@@ -19,7 +19,7 @@ TEDAVILER = [
 },
 {
  "slug": "masseter-botoksu", "grup": "Enjeksiyon uygulamaları", "ad": "Masseter botoksu",
- "baslik": "Masseter Botoksu (Diş Sıkma Botoksu) Ankara: Etkisi, Süresi, Riskleri",
+ "baslik": "Ankara Masseter Botoksu (Diş Sıkma Botoksu): Etkisi, Süresi, Riskleri",
  "aciklama": "Diş sıkma ve gıcırdatma için masseter botoksu nedir, çene hattını inceltir mi, ne kadar sürer, riskleri nelerdir? Tarafsız bilgilendirme.",
  "ozet": "Diş sıkma ve gıcırdatmaya bağlı büyümüş çene kasını gevşetir; çene hattı da incelebilir.",
  "etki": "Kas gevşemesi 1 ila 2 haftada, incelme birkaç haftada", "sure": "Yaklaşık 4 ila 6 ay", "yapamaz": "Diş sıkmanın nedenini ortadan kaldırmaz",
@@ -34,7 +34,7 @@ TEDAVILER = [
 },
 {
  "slug": "terleme-botoksu", "grup": "Enjeksiyon uygulamaları", "ad": "Terleme botoksu",
- "baslik": "Terleme Botoksu (Aşırı Terleme Tedavisi) Ankara: Koltuk Altı, El, Ayak",
+ "baslik": "Ankara Terleme Botoksu (Aşırı Terleme Tedavisi): Koltuk Altı, El, Ayak",
  "aciklama": "Aşırı terleme (hiperhidroz) için botoks nasıl uygulanır, ne kadar süre etkili olur, yan etkileri nelerdir? Tarafsız bilgilendirme.",
  "ozet": "Koltuk altı, avuç içi ya da ayak tabanındaki aşırı terlemeyi ter bezlerine giden sinyali azaltarak geçici olarak azaltır.",
  "etki": "Birkaç gün ile iki hafta içinde", "sure": "Çoğu kişide 6 ay ve üzeri", "yapamaz": "Kalıcı çözüm değildir, tekrar gerekir",
@@ -49,7 +49,7 @@ TEDAVILER = [
 },
 {
  "slug": "dolgu", "grup": "Enjeksiyon uygulamaları", "ad": "Dolgu uygulamaları",
- "baslik": "Dolgu (Hyaluronik Asit) Ankara: Dudak, Elmacık, Çene, Jawline Dolgusu",
+ "baslik": "Ankara Dolgu (Hyaluronik Asit): Dudak, Elmacık, Çene, Jawline Dolgusu",
  "aciklama": "Hyaluronik asit dolgu nedir, dudak, elmacık, çene ve jawline dolgusu ne kadar kalıcıdır, eritilebilir mi, riskleri nelerdir? Tarafsız bilgilendirme.",
  "ozet": "Çoğunlukla hyaluronik asitle dudak, elmacık, çene, jawline ve derin çizgilerde kaybolan hacmi destekler.",
  "etki": "Hemen görülür, şişlik birkaç günde iner", "sure": "Ürün ve bölgeye göre yaklaşık 6 ila 18 ay", "yapamaz": "Mimik çizgilerini durdurmaz",
@@ -64,7 +64,7 @@ TEDAVILER = [
 },
 {
  "slug": "goz-alti-isik-dolgusu", "grup": "Enjeksiyon uygulamaları", "ad": "Göz altı ışık dolgusu",
- "baslik": "Göz Altı Işık Dolgusu Ankara: Kimlere Uygun, Ne Kadar Kalıcı, Riskleri",
+ "baslik": "Ankara Göz Altı Işık Dolgusu: Kimlere Uygun, Ne Kadar Kalıcı, Riskleri",
  "aciklama": "Göz altı ışık dolgusu nedir, göz altı çukurluğu ve morluğu düzeltir mi, kimlere uygun değildir? Tarafsız bilgilendirme.",
  "ozet": "Göz altındaki çukurluğu ve buna bağlı gölgeyi hyaluronik asit dolguyla yumuşatır.",
  "etki": "Hemen, şişlik birkaç günde iner", "sure": "Yaklaşık 9 ila 12 ay, bazen daha uzun", "yapamaz": "Torbalanmayı ve pigment kaynaklı morluğu gidermez",
@@ -79,7 +79,7 @@ TEDAVILER = [
 },
 {
  "slug": "ameliyatsiz-burun-estetigi", "grup": "Enjeksiyon uygulamaları", "ad": "Ameliyatsız burun estetiği",
- "baslik": "Ameliyatsız Burun Estetiği (Dolgu ile) Ankara: Neyi Düzeltir, Riskleri",
+ "baslik": "Ankara Ameliyatsız Burun Estetiği (Dolgu ile): Neyi Düzeltir, Riskleri",
  "aciklama": "Dolgu ile ameliyatsız burun estetiği nedir, burun kemeri ve ucu nasıl düzeltilir, neyi yapamaz, riskleri nelerdir? Tarafsız bilgilendirme.",
  "ozet": "Burun sırtındaki küçük kemer ya da çukurlukları dolguyla kamufle eder, burun ucunu hafifçe destekler.",
  "etki": "Hemen", "sure": "Yaklaşık 9 ila 12 ay", "yapamaz": "Burnu küçültmez, nefes sorununu çözmez",
@@ -94,7 +94,7 @@ TEDAVILER = [
 },
 {
  "slug": "sivi-yuz-germe", "grup": "Enjeksiyon uygulamaları", "ad": "Sıvı yüz germe",
- "baslik": "Sıvı Yüz Germe (Liquid Facelift) Ankara: Nedir, Kimlere Uygun, Sınırları",
+ "baslik": "Ankara Sıvı Yüz Germe (Liquid Facelift): Nedir, Kimlere Uygun, Sınırları",
  "aciklama": "Sıvı yüz germe nedir, cerrahi yüz germenin yerini tutar mı, kimlere uygundur, ne kadar sürer? Tarafsız bilgilendirme.",
  "ozet": "Dolgu ve gerektiğinde botoksun birlikte planlandığı, yüzü bütün olarak destekleyen ameliyatsız bir yaklaşım.",
  "etki": "Planlamaya göre tek ya da birkaç seansta", "sure": "Kullanılan ürünlere bağlı, aylarla sınırlı", "yapamaz": "Belirgin deri fazlalığında cerrahinin yerini tutmaz",

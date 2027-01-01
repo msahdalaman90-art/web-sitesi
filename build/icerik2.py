@@ -4,7 +4,7 @@
 TEDAVILER = [
 {
  "slug": "genclik-asisi", "grup": "Cilt kalitesi ve gençleştirme", "ad": "Gençlik aşısı",
- "baslik": "Gençlik Aşısı (Skin Booster) Ankara: Nedir, Kaç Seans, Ne Kadar Sürer",
+ "baslik": "Ankara Gençlik Aşısı (Skin Booster): Nedir, Kaç Seans, Ne Kadar Sürer",
  "aciklama": "Gençlik aşısı (skin booster) nedir, cilde ne kazandırır, kaç seans uygulanır, kimlere uygun değildir? Tarafsız bilgilendirme.",
  "ozet": "Cilde ince iğneyle verilen hyaluronik asit içerikli ürünlerle nem, parlaklık ve elastikiyeti destekler.",
  "etki": "Birkaç seans sonra belirginleşir", "sure": "Yaklaşık 6 ay, bakım seansıyla uzar", "yapamaz": "Hacim vermez, kırışıklığı silmez",
@@ -19,7 +19,7 @@ TEDAVILER = [
 },
 {
  "slug": "somon-dna", "grup": "Cilt kalitesi ve gençleştirme", "ad": "Somon DNA",
- "baslik": "Somon DNA (Polinükleotid, PDRN) Ankara: Nedir, Ne İşe Yarar, Kaç Seans",
+ "baslik": "Ankara Somon DNA (Polinükleotid, PDRN): Nedir, Ne İşe Yarar, Kaç Seans",
  "aciklama": "Somon DNA (polinükleotid, PDRN) nedir, cilde ne yapar, göz altında kullanılır mı, kaç seans uygulanır? Tarafsız bilgilendirme.",
  "ozet": "Somon kaynaklı DNA parçaları (polinükleotid, PDRN) içeren ürünlerle cilt onarımını ve cilt kalitesini desteklemeyi amaçlar.",
  "etki": "Genellikle 2 ila 3 seans sonrasında", "sure": "Birkaç ay, bakım seansı gerekir", "yapamaz": "Sarkmayı toparlamaz, hacim vermez",
@@ -34,7 +34,7 @@ TEDAVILER = [
 },
 {
  "slug": "kolajen-asisi", "grup": "Cilt kalitesi ve gençleştirme", "ad": "Kolajen aşısı (PLLA, CaHA)",
- "baslik": "Kolajen Aşısı (PLLA, CaHA, Biyostimülatör) Ankara: Etkisi, Süresi, Riskleri",
+ "baslik": "Ankara Kolajen Aşısı (PLLA, CaHA, Biyostimülatör): Etkisi, Süresi, Riskleri",
  "aciklama": "Kolajen aşısı nedir, PLLA ve CaHA nasıl etki eder, sonuç ne zaman görülür, ne kadar kalıcıdır? Tarafsız bilgilendirme.",
  "ozet": "Poli-L-laktik asit ya da kalsiyum hidroksiapatit gibi maddelerle cildin kendi kolajen üretimini uyarır.",
  "etki": "Aylar içinde yavaş yavaş", "sure": "Ürüne göre 1 ila 2 yıl", "yapamaz": "Anında sonuç vermez",
@@ -49,7 +49,7 @@ TEDAVILER = [
 },
 {
  "slug": "eksozom", "grup": "Cilt kalitesi ve gençleştirme", "ad": "Eksozom",
- "baslik": "Eksozom Tedavisi Ankara: Nedir, Ne Kadar Etkili, Bilinmesi Gerekenler",
+ "baslik": "Ankara Eksozom Tedavisi: Nedir, Ne Kadar Etkili, Bilinmesi Gerekenler",
  "aciklama": "Eksozom tedavisi nedir, cilt ve saç için ne kadar etkilidir, bilimsel kanıtlar ne durumda, kimler için uygun değildir? Tarafsız bilgilendirme.",
  "ozet": "Hücrelerin salgıladığı küçük keseciklerden elde edilen ürünlerle cilt yenilenmesini desteklemeyi amaçlar. Bilimsel kanıtlar henüz sınırlıdır.",
  "etki": "Kür sonrasında", "sure": "Ürüne ve kişiye göre değişir", "yapamaz": "Kanıt düzeyi dolgu ve botoks kadar güçlü değildir",
@@ -64,7 +64,7 @@ TEDAVILER = [
 },
 {
  "slug": "mezoterapi", "grup": "Cilt kalitesi ve gençleştirme", "ad": "Mezoterapi",
- "baslik": "Mezoterapi Ankara: Yüz, Saç ve Bölgesel Mezoterapi",
+ "baslik": "Ankara Mezoterapi: Yüz, Saç ve Bölgesel Mezoterapi",
  "aciklama": "Mezoterapi nedir, yüz, saç ve bölgesel incelme için nasıl uygulanır, kaç seans gerekir, ne beklenmeli? Tarafsız bilgilendirme.",
  "ozet": "Yüz, saç derisi ya da belirli vücut bölgelerine çok küçük miktarlarda vitamin, mineral ve etken madde karışımları uygulanır.",
  "etki": "Seanslar ilerledikçe", "sure": "Kür ve bakım seanslarına bağlı", "yapamaz": "Kilo verdirmez; saç dökülmesinin nedenini tedavi etmez",
@@ -79,7 +79,7 @@ TEDAVILER = [
 },
 {
  "slug": "prp", "grup": "Cilt kalitesi ve gençleştirme", "ad": "PRP",
- "baslik": "PRP (Trombositten Zengin Plazma) Ankara: Yüz ve Saç İçin PRP",
+ "baslik": "Ankara PRP (Trombositten Zengin Plazma): Yüz ve Saç İçin PRP",
  "aciklama": "PRP nedir, yüz gençleştirme ve saç dökülmesinde nasıl uygulanır, kaç seans gerekir, kimler için uygun değildir? Tarafsız bilgilendirme.",
  "ozet": "Kişinin kendi kanından ayrıştırılan trombositten zengin plazma yüz ya da saç derisine uygulanır.",
  "etki": "Birkaç seans sonra", "sure": "Kür ve bakım seanslarına bağlı", "yapamaz": "Kırışıklık ve hacim kaybında tek başına yetersizdir",
@@ -94,7 +94,7 @@ TEDAVILER = [
 },
 {
  "slug": "cene-alti-yag-eritme", "grup": "Cilt kalitesi ve gençleştirme", "ad": "Çene altı yağ eritme (lipoliz)",
- "baslik": "Çene Altı Yağ Eritme (Lipoliz İğnesi) Ankara: Nasıl Uygulanır, Riskleri",
+ "baslik": "Ankara Çene Altı Yağ Eritme (Lipoliz İğnesi): Nasıl Uygulanır, Riskleri",
  "aciklama": "Çene altı yağ eritme iğnesi (lipoliz) nedir, kaç seans gerekir, sonuç kalıcı mıdır, riskleri nelerdir? Tarafsız bilgilendirme.",
  "ozet": "Çene altı gibi küçük bölgelerdeki inatçı yağ dokusuna enjeksiyonla yağ hücrelerini parçalayan maddeler uygulanır.",
  "etki": "Birkaç seans ve haftalar içinde", "sure": "Kilo korunursa uzun süreli", "yapamaz": "Kilo verdirmez, sarkık deriyi toplamaz",

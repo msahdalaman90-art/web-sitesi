@@ -189,7 +189,7 @@ IG_VIDEOLAR = [
 
 # ---------- blog yazıları: yalnızca tarihi gelmiş olanlar yayımlanır ----------
 TUM_YAZI = []
-_temiz_baslik = runpy.run_path(os.path.join(B, 'baslik_temiz.py'))['temiz']
+_temiz_baslik = runpy.run_path(os.path.join(B, 'baslik_temiz.py'))['temiz']; _GAL = json.load(open(os.path.join(B, 'galeri.json'), encoding='utf-8')) if os.path.exists(os.path.join(B, 'galeri.json')) else {}; galeri_html = lambda slug: ('<h2 id="galeri">Uygulamalardan görseller</h2><style>.galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:14px 0 6px}.galeri figure{margin:0}.galeri img{width:100%;height:auto;border-radius:10px;display:block}.galeri figcaption{font-size:.85em;opacity:.75;margin-top:6px}</style><div class="galeri">' + ''.join(f'<figure><img src="img/galeri/{g["dosya"]}" alt="{e(g["alt"])}" width="{g["w"]}" height="{g["h"]}" loading="lazy"><figcaption>{e(g["alt"])}</figcaption></figure>' for g in _GAL[slug]) + '</div><p class="meta">Görseller bilgilendirme amaçlıdır; sonuçlar kişiden kişiye değişir.</p>') if _GAL.get(slug) else ''
 _bd = os.path.join(B, 'blog')
 if os.path.isdir(_bd):
     for f in sorted(os.listdir(_bd)):
@@ -725,7 +725,7 @@ def treatment(t):
   <h2 id="sonrasi">Uygulama sonrası nelere dikkat edilmeli?</h2>
   {ul(t['sonrasi'])}
   {''.join(f'<h2 id="{b["id"]}">{e(b["h2"])}</h2>' + link_temizle(b['html']) for b in EK_BOLUM.get(slug, []))}
-  <h2 id="ankara">Ankara'da {e(adl)} yaptırmayı düşünüyorsanız</h2>
+  {galeri_html(slug)}<h2 id="ankara">Ankara'da {e(adl)} yaptırmayı düşünüyorsanız</h2>
   <p>Ankara'da {e(adl)} için karar vermeden önce yalnızca fiyata ya da sosyal medyadaki görsellere bakmak yerine, uygulamanın kim tarafından, nerede ve hangi ürünle yapılacağını sormanız önemlidir.</p>
   <p>Muayenehanem Çankaya'dadır: {ADRES_METIN}. <a href="{HARITA}" target="_blank" rel="noopener">Google Haritalar'da yol tarifi</a></p>
   {ul(['Uygulamanın Sağlık Bakanlığı ruhsatlı bir sağlık kuruluşunda ve yetkili bir hekim tarafından yapıldığından emin olun', 'Kullanılacak ürünün adını ve Türkiye\'de onaylı olup olmadığını sorun', 'Muayenede beklentinizi, sağlık geçmişinizi ve kullandığınız ilaçları konuşun', 'Olası yan etkiler ve bir sorun olursa kime, nasıl ulaşacağınız hakkında bilgi alın', 'Kontrol randevusunun planlanıp planlanmadığını sorun'])}

@@ -1116,7 +1116,7 @@ def blog_post(y):
 </section>
 <div class="wrap page">
  <article class="art">
-  {f'<p class="ana-rehber">Bu yazı, <a href="{ilg[0]["slug"]}.html">{e(ilg[0]["ad"])} rehberinin</a> bir parçasıdır. Uygulamanın ne olduğu, kimlere uygun olduğu, riskleri ve sık sorulan sorular o sayfada bir arada.</p>' if ilg else ''}
+  {f'<p class="ana-rehber">Bu yazı, <a href="{ilg[0]["slug"]}.html">{e(ilg[0]["ad"])} rehberinin</a> bir parçasıdır. Uygulamanın ne olduğu, kimlere uygun olduğu, riskleri ve sık sorulan sorular o sayfada bir arada.</p>' if ilg and y.get('konu') != 'Hasta bilgilendirme' else ''}
   {bol}
   {f'<p class="tags">İlgili uygulama sayfaları: {tags}</p>' if tags else ''}
   {sss_html}

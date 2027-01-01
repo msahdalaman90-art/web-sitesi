@@ -490,7 +490,7 @@ def index():
                           {"@type": "EducationalOccupationalCredential", "name": "Estetik ve Kozmetik Uygulamaları Sertifikası", "dateCreated": "2026",
                            "recognizedBy": {"@type": "GovernmentOrganization", "name": "T.C. Sağlık Bakanlığı"}}],
         **({"email": EPOSTA} if EPOSTA else {}), "telephone": "+90 538 207 05 32", "areaServed": "Ankara"}]
-    s = head(f'{AD} | Ankara Medikal Estetik Bilgilendirme',
+    s = head(f'{AD} | Ankara Medikal Estetik, Çankaya',
              "Uzm. Dr. Mehmet Şahdalaman, Ankara'da medikal estetik sertifikalı hekim. Botoks, dolgu ve sıvı yüz germe hakkında bilimsel, tarafsız bilgiler.",
              'index.html', ld, ana=True)
     s += nav('ana')

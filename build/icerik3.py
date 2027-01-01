@@ -4,7 +4,7 @@
 TEDAVILER = [
 {
  "slug": "kimyasal-peeling", "grup": "Cilt yenileme", "ad": "Kimyasal peeling",
- "baslik": "Kimyasal Peeling Ankara: Leke, Akne İzi ve Cilt Yenileme İçin Peeling",
+ "baslik": "Ankara Kimyasal Peeling: Leke, Akne İzi ve Cilt Yenileme İçin Peeling",
  "aciklama": "Kimyasal peeling nedir, leke ve akne izinde nasıl kullanılır, soyulma ne kadar sürer, kimler için uygun değildir? Tarafsız bilgilendirme.",
  "ozet": "Cildin üst katmanını kontrollü olarak soyarak leke, akne izi ve cilt dokusunu iyileştirmeyi amaçlar.",
  "etki": "Soyulma bittikten sonra, birkaç seansta artar", "sure": "Güneşten korunmaya bağlı", "yapamaz": "Derin skarları ve sarkmayı düzeltmez",
@@ -19,7 +19,7 @@ TEDAVILER = [
 },
 {
  "slug": "dermapen", "grup": "Cilt yenileme", "ad": "Dermapen",
- "baslik": "Dermapen (Mikro İğneleme) Ankara: Akne İzi Tedavisi ve Cilt Yenileme",
+ "baslik": "Ankara Dermapen (Mikro İğneleme): Akne İzi Tedavisi ve Cilt Yenileme",
  "aciklama": "Dermapen nedir, akne izi ve gözeneklerde ne kadar etkilidir, kaç seans gerekir, iyileşme süreci nasıldır? Tarafsız bilgilendirme.",
  "ozet": "Çok ince iğnelerle ciltte mikro kanallar açarak kolajen üretimini uyarır; akne izi ve gözenek görünümünde kullanılır.",
  "etki": "Birkaç seans sonra", "sure": "Kür sonrası aylarca", "yapamaz": "Tek seansta belirgin sonuç vermez",
@@ -34,7 +34,7 @@ TEDAVILER = [
 },
 {
  "slug": "medikal-cilt-bakimi", "grup": "Cilt yenileme", "ad": "Medikal cilt bakımı",
- "baslik": "Medikal Cilt Bakımı Ankara: Hekim Kontrolünde Cilt Bakımı Nedir",
+ "baslik": "Ankara Medikal Cilt Bakımı: Hekim Kontrolünde Cilt Bakımı Nedir",
  "aciklama": "Medikal cilt bakımı nedir, güzellik salonundaki bakımdan farkı nedir, ne sıklıkla yapılmalıdır? Tarafsız bilgilendirme.",
  "ozet": "Temizleme, ölü deri arındırma ve nemlendirmeyi birleştiren, hekim kontrolündeki cilt bakımıdır.",
  "etki": "Hemen", "sure": "Birkaç hafta", "yapamaz": "Kalıcı yapısal değişiklik sağlamaz",
@@ -49,7 +49,7 @@ TEDAVILER = [
 },
 {
  "slug": "lazer", "grup": "Cihaz uygulamaları", "ad": "Lazer uygulamaları",
- "baslik": "Lazer Uygulamaları Ankara: Lazer Epilasyon, Leke ve Kılcal Damar Lazeri",
+ "baslik": "Ankara Lazer Uygulamaları: Lazer Epilasyon, Leke ve Kılcal Damar Lazeri",
  "aciklama": "Lazer epilasyon, leke lazeri ve kılcal damar lazeri nasıl çalışır, kaç seans gerekir, kimler için uygun değildir? Tarafsız bilgilendirme.",
  "ozet": "Epilasyon, leke, kılcal damar ve cilt yenileme için farklı dalga boylarında lazer ve ışık sistemleri kullanılır.",
  "etki": "Seanslar ilerledikçe", "sure": "Uygulamaya göre değişir", "yapamaz": "Her cilt tipine ve renge aynı sonucu vermez",
@@ -64,7 +64,7 @@ TEDAVILER = [
 },
 {
  "slug": "hifu", "grup": "Cihaz uygulamaları", "ad": "HIFU",
- "baslik": "HIFU (Odaklanmış Ultrason) Ankara: Yüz Germe Etkisi, Kimlere Uygun",
+ "baslik": "Ankara HIFU (Odaklanmış Ultrason): Yüz Germe Etkisi, Kimlere Uygun",
  "aciklama": "HIFU nedir, yüz ve boyunda nasıl sıkılaşma sağlar, sonuç ne zaman görülür, ne kadar sürer? Tarafsız bilgilendirme.",
  "ozet": "Odaklanmış ultrason enerjisiyle cildin derin katmanlarını ısıtarak hafif sıkılaşma sağlamayı amaçlar.",
  "etki": "2 ila 3 ay içinde yavaş yavaş", "sure": "Yaklaşık 1 yıl", "yapamaz": "Belirgin sarkmada cerrahinin yerini tutmaz",
@@ -79,7 +79,7 @@ TEDAVILER = [
 },
 {
  "slug": "radyofrekans", "grup": "Cihaz uygulamaları", "ad": "Radyofrekans",
- "baslik": "Radyofrekans ve Mikroiğneli Radyofrekans Ankara: Cilt Sıkılaştırma",
+ "baslik": "Ankara Radyofrekans ve Mikroiğneli Radyofrekans: Cilt Sıkılaştırma",
  "aciklama": "Radyofrekans ve mikroiğneli radyofrekans nedir, cilt sıkılaştırma ve akne izinde nasıl kullanılır, kaç seans gerekir? Tarafsız bilgilendirme.",
  "ozet": "Radyofrekans enerjisiyle, gerekirse mikroiğnelerle birlikte, cildi ısıtarak kolajen üretimini uyarır.",
  "etki": "Seanslar sonrasında, aylar içinde", "sure": "Bakım seanslarına bağlı", "yapamaz": "Hacim kaybını yerine koymaz",
@@ -94,7 +94,7 @@ TEDAVILER = [
 },
 {
  "slug": "ip-aski", "grup": "İple uygulamalar", "ad": "İp askı (Fransız askı, ceylan göz)",
- "baslik": "İp Askı (Fransız Askı, Ceylan Göz) Ankara: Nasıl Yapılır, Ne Kadar Sürer",
+ "baslik": "Ankara İp Askı (Fransız Askı, Ceylan Göz): Nasıl Yapılır, Ne Kadar Sürer",
  "aciklama": "İple yüz askılama, Fransız askı ve ceylan göz nedir, kimlere uygundur, ne kadar kalıcıdır, riskleri nelerdir? Tarafsız bilgilendirme.",
  "ozet": "Cilt altına yerleştirilen eriyebilen iplerle yanak, çene hattı ya da kaş kuyruğunu hafifçe yukarı destekler.",
  "etki": "Hemen, oturması birkaç hafta", "sure": "Yaklaşık 1 ila 1,5 yıl", "yapamaz": "Belirgin deri fazlalığında cerrahinin yerini tutmaz",
